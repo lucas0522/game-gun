@@ -307,7 +307,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v94 · 2026-11-28</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v95 · 2026-11-30</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -515,6 +515,27 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
   </div>
 </div>
 
+<div class="overlay" id="mapEd" hidden style="z-index:30">
+  <div class="card" role="dialog" aria-label="地圖編輯器">
+    <div class="shophead"><h1>地圖<span>編輯器</span></h1></div>
+    <p class="sub" style="margin:0 0 8px">點一下或拖曳格子:亮色 = 有建築,暗色 = 空地。街道會自動留在格子之間。</p>
+    <canvas id="edCv" width="360" height="360" style="display:block;position:static;margin:0 auto 10px;width:min(360px,100%);height:auto;aspect-ratio:1;touch-action:none;border-radius:10px;border:1px solid #3a4a68;background:#0b1220"></canvas>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+      <button class="alt" id="edFill" type="button" style="margin:0;width:auto;padding:4px 12px;font-size:12px">全部蓋滿</button>
+      <button class="alt" id="edClr" type="button" style="margin:0;width:auto;padding:4px 12px;font-size:12px">清空</button>
+      <button class="alt" id="edRnd" type="button" style="margin:0;width:auto;padding:4px 12px;font-size:12px">隨機</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;font-size:12px;opacity:.9">
+      <label>大小<select id="edN" style="width:100%;padding:6px;border-radius:8px;border:1px solid #3a4a68;background:#0d1626;color:#e6edf7"></select></label>
+      <label>風格<select id="edBase" style="width:100%;padding:6px;border-radius:8px;border:1px solid #3a4a68;background:#0d1626;color:#e6edf7"><option value="night">夜城</option><option value="town">小鎮</option><option value="metro">大都會</option><option value="harbor">港區</option></select></label>
+      <label>起始哨兵<select id="edS" style="width:100%;padding:6px;border-radius:8px;border:1px solid #3a4a68;background:#0d1626;color:#e6edf7"></select></label>
+    </div>
+    <label style="display:block;font-size:12px;opacity:.9">地圖名稱<input id="edName" maxlength="12" placeholder="幫地圖取個名字" style="display:block;width:100%;box-sizing:border-box;margin:3px 0 10px;padding:8px;border-radius:8px;border:1px solid #3a4a68;background:#0d1626;color:#e6edf7;font:inherit"></label>
+    <p id="edMsg" style="margin:0 0 8px;font-size:12px;color:#ffd24a;min-height:1.4em"></p>
+    <button class="go" id="edSave" type="button">投放地圖</button>
+    <button class="alt" id="edCancel" type="button" style="margin-top:10px">取消</button>
+  </div>
+</div>
 <div class="overlay" id="gunpick" hidden role="dialog" aria-label="選擇武器">
   <div class="card">
     <div class="shophead"><h1>選擇<span>武器</span></h1></div>
@@ -582,6 +603,14 @@ var MAPS=[
   {id:'isle',name:'休閒島',desc:'海上的小島,沒有哨兵、電量無限,可以到碼頭釣魚、到小攤買吃的。',N:6,seed:909,skip:0.7,sent:0,hide:true,
    th:{sea:'#0e5a7a',street:'#41525a',lane:'#7e919a',lot:'#2f7a52',roofA:'#c9a574',roofB:'#e8c999',wallA:'#7a5a3a',wallB:'#946f48',edge:'#e0b98a',vent:'#b8925f',win:'#ffd58a'}}
 ];
+var CMK='rotorrun.cmaps',CBASE=['night','town','metro','harbor'];
+function mkCustom(o){
+  var base=null;for(var i=0;i<MAPS.length;i++)if(MAPS[i].id===o.base)base=MAPS[i];if(!base||base.hide)base=MAPS[0];
+  var n=Math.max(4,Math.min(10,o.N|0)),cells=String(o.cells||'');if(cells.length!==n*n)cells=new Array(n*n+1).join('1');
+  return {id:String(o.id).slice(0,24),name:String(o.name||'自製地圖').slice(0,12),desc:'自製地圖'+(o.room?'(房主提供)':''),N:n,seed:(o.seed|0)||777,skip:0,sent:Math.max(0,Math.min(5,o.sent|0)),th:base.th,custom:true,room:!!o.room,base:base.id,cells:cells};
+}
+function saveCustom(){try{localStorage.setItem(CMK,JSON.stringify(MAPS.filter(function(m){return m.custom&&!m.room;}).map(function(m){return {id:m.id,name:m.name,N:m.N,seed:m.seed,sent:m.sent,base:m.base,cells:m.cells};})));}catch(e){}}
+try{(JSON.parse(localStorage.getItem(CMK)||'[]')||[]).slice(0,20).forEach(function(o){if(o&&o.id)MAPS.push(mkCustom(o));});}catch(e){}
 var MAP=MAPS[0];
 try{var sv0=JSON.parse(localStorage.getItem('rotorrun.save')||'null');if(sv0&&sv0.map)for(var mm=0;mm<MAPS.length;mm++)if(MAPS[mm].id===sv0.map)MAP=MAPS[mm];}catch(e){}
 var buildings=[];
@@ -589,6 +618,7 @@ function genCity(){
   buildings.length=0;N=MAP.N;WS=N*CELL;var rnd=mkRng(MAP.seed);
   for(var i=0;i<N;i++)for(var j=0;j<N;j++){
     if(MAP.skip&&rnd()<MAP.skip)continue;
+    if(MAP.cells&&MAP.cells.charAt(i*N+j)!=='1'){rnd();continue;}
     var bx=i*CELL+60,by=j*CELL+60,S=300,m=rnd();
     var parts=[];
     if(m<0.3)parts.push([bx,by,S,S]);
@@ -1320,7 +1350,7 @@ function startGame(){
   refreshPLF();AUTO.on=false;AUTO.chg=false;autoBtn.classList.remove('on');autoBtn.textContent='掛機';
   paused=false;pauseEl.hidden=true;quitEl.hidden=false;
   RIV=RIV&&!LV;TRN=TRN&&!LV;ARENA=ARENA&&!LV&&!RIV&&!TRN;ISLE=ISLE&&!LV&&!RIV&&!TRN&&!ARENA;
-  if(ARENA){if(MAP.id!=='arena')switchMap('arena');}else if(ISLE){if(MAP.id!=='isle')switchMap('isle');}else if(LV){if(MAP.id!==LV.map)switchMap(LV.map);}else if(MAP.id!==save.map)switchMap(save.map);
+  if(ARENA){if(MAP.id!=='arena')switchMap('arena');}else if(ISLE){if(MAP.id!=='isle')switchMap('isle');}else if(LV){if(MAP.id!==LV.map)switchMap(LV.map);}else if(MAP.id!==wantMap())switchMap(wantMap());
   reset();state='play';menu.hidden=true;over.hidden=true;
   if(LV)say('第 '+(campIdx+1)+' 關  '+LV.name+':'+lvObj(LV));if(G.rv)say('搶包裹對戰:先送滿 '+G.goal+' 件貨的人獲勝');
   if(ARENA)say(TEAM?'雙打 2 對 2:三回合兩勝!擊倒敵方兩人':DUEL?'單挑 vs '+DUEL.name+':三回合兩勝!按 J / 射擊鈕開火':'PvP 競技場:三回合兩勝!按 J / 射擊鈕開火,擊毀對手');
@@ -1382,7 +1412,7 @@ document.getElementById('rivBtn').addEventListener('click',function(){LV=null;RI
 quitEl.addEventListener('click',function(){setPause(true);document.getElementById('resume').focus();});
 document.getElementById('resume').addEventListener('click',function(){setPause(false);});
 document.getElementById('giveup').addEventListener('click',function(){paused=false;pauseEl.hidden=true;endGame('中途結束出勤');});
-document.getElementById('homeBtn').addEventListener('click',function(){LV=null;RIV=false;TRN=false;ISLE=false;ARENA=false;if(MAP.id!==save.map)switchMap(save.map);over.hidden=true;menu.hidden=false;state='menu';reset();fmtBest();});
+document.getElementById('homeBtn').addEventListener('click',function(){LV=null;RIV=false;TRN=false;ISLE=false;ARENA=false;if(MAP.id!==wantMap())switchMap(wantMap());over.hidden=true;menu.hidden=false;state='menu';reset();fmtBest();});
 var shop=document.getElementById('shop'),shopFrom=menu;
 var maps=document.getElementById('maps'),mapFrom=menu;
 var foodEl=document.getElementById('food');
@@ -2093,10 +2123,30 @@ function setMap(id){
   for(var i=0;i<MAPS.length;i++)if(MAPS[i].id===id)MAP=MAPS[i];
   save.map=MAP.id;persist();genCity();if(renderer)buildCity3D();reset();fmtBest();
 }
+var ROOMID=null;function wantMap(){return ROOMID||save.map;}
+function mapJson(m){return {id:m.id,name:m.name,N:m.N,seed:m.seed,sent:m.sent,base:m.base,cells:m.cells};}
+function roomSelect(o){
+  var m=mkCustom(Object.assign({},o,{room:true})),k=-1;for(var i=0;i<MAPS.length;i++)if(MAPS[i].id===m.id)k=i;
+  if(k>=0&&!MAPS[k].room)m=MAPS[k];else if(k>=0)MAPS[k]=m;else MAPS.push(m);
+  ROOMID=m.id;MAP=m;genCity();if(renderer)buildCity3D();reset();fmtBest();
+}
+window.__maps={
+  get cur(){return MAP.id;},
+  list:function(){return MAPS.filter(function(m){return m.custom&&!m.room;}).map(mapJson);},
+  get:function(id){for(var i=0;i<MAPS.length;i++)if(MAPS[i].id===id)return MAPS[i].custom?mapJson(MAPS[i]):null;return null;},
+  save:function(o){var m=mkCustom(Object.assign({},o,{room:false})),k=-1;for(var i=0;i<MAPS.length;i++)if(MAPS[i].id===m.id)k=i;
+    if(k>=0)MAPS[k]=m;else{if(MAPS.filter(function(q){return q.custom&&!q.room;}).length>=20)return false;MAPS.push(m);}
+    saveCustom();if(MAP.id===m.id){MAP=m;genCity();if(renderer)buildCity3D();reset();}renderMaps();return true;},
+  del:function(id){for(var i=MAPS.length-1;i>=0;i--)if(MAPS[i].id===id&&MAPS[i].custom){MAPS.splice(i,1);}saveCustom();if(MAP.id===id)setMap(MAPS[0].id);renderMaps();},
+  select:function(id){setMap(id);renderMaps();},
+  room:roomSelect,
+  clearRoom:function(){ROOMID=null;},
+  get playing(){return state==='play';}
+};
 function renderMaps(){
   var box=document.getElementById('mapItems');box.innerHTML='';
   MAPS.forEach(function(mp){
-    if(mp.hide)return;
+    if(mp.hide||mp.room)return;
     var sel=mp.id===MAP.id;
     var it=document.createElement('div');it.className='item';
     var h=document.createElement('h3');h.textContent=mp.name;h.style.color=mp.th.edge;
@@ -2109,8 +2159,11 @@ function renderMaps(){
     b.setAttribute('aria-label','選用地圖'+mp.name);
     b.addEventListener('click',function(){setMap(mp.id);beep(500,0.06,'triangle',0.04);renderMaps();});
     it.appendChild(h);it.appendChild(b);it.appendChild(p);it.appendChild(tg);
+    if(mp.custom&&!mp.room){var tg2=document.createElement('div');tg2.className='pips';
+      [['編輯',function(){if(window.__mapEd)window.__mapEd.open(mp.id);}],['刪除',function(){if(confirm('確定刪除「'+mp.name+'」?'))window.__maps.del(mp.id);}]].forEach(function(q){var bb=document.createElement('button');bb.type='button';bb.className='alt';bb.style.cssText='margin:6px 6px 0 0;width:auto;padding:4px 14px;font-size:12px';bb.textContent=q[0];bb.addEventListener('click',q[1]);tg2.appendChild(bb);});it.appendChild(tg2);}
     box.appendChild(it);
   });
+  var ad=document.createElement('div');ad.className='item';var ab=document.createElement('button');ab.type='button';ab.className='alt';ab.textContent='＋ 製作自己的地圖';ab.addEventListener('click',function(){if(window.__mapEd)window.__mapEd.open(null);});ad.appendChild(ab);box.appendChild(ad);
 }
 function openMaps(from){mapFrom=from;from.hidden=true;maps.hidden=false;renderMaps();document.getElementById('mapBack').focus();}
 document.getElementById('mapBtn').addEventListener('click',function(){openMaps(menu);});
@@ -3781,6 +3834,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v95',d:'2026-11-30',t:['新增地圖編輯器:在「選擇地圖」按「＋ 製作自己的地圖」,點格子蓋建築、選大小(4~10)/風格/起始哨兵、取名後投放;自製地圖可在個人模式選用、編輯或刪除(最多 20 張)。多人連線房主可在房間面板把「房間地圖」設成自製地圖,全房自動切換並看得到彼此']},
  {v:'v94',d:'2026-11-28',t:['新增 6 個模組:裝甲塗層(受傷 -15%)、暴擊電擊(20% 雙倍傷害)、屠龍彈(對 Boss 傷害 ×2)、節能引擎(耗電 -10%)、超載模式(主動:5 秒射速加倍)、電磁砲(主動:前方貫穿光束 6 發傷害);都可升到 3 級,在商店購買']},
  {v:'v93',d:'2026-11-28',t:['多人連線新增「房間規則」:房主可在房間面板針對 自由/闖關/對戰/休閒島/訓練場 分別開關「會受傷」與「可射擊」,所有人即時同步,遊戲中畫面上方會顯示目前規則(競技場、單挑、雙打需要互相攻擊,不受規則影響)']},
  {v:'v92',d:'2026-11-28',t:['新增 Boss:自由模式累計擊落 10 台哨兵後出現巨型 Boss(橘色、血量 30,每 2~3 秒射出三連彈、碰到扣 40% 電量),擊敗得 500 分 + 60 金幣,之後再擊落 10 台哨兵會出現更強的下一隻;HUD 顯示 Boss 血量與下一隻的進度']},
@@ -3937,6 +3991,7 @@ updBtn();setInterval(poll,1500);setTimeout(poll,600);
       <div id="mpRoom" style="font:700 13px/1.4 monospace;word-break:break-all;background:#0d1626;border:1px dashed #3a4a68;border-radius:8px;padding:8px;margin:3px 0 6px"></div>
       <div style="display:flex;gap:8px"><button class="alt" id="mpCopy" type="button" style="margin:0">複製代碼</button><button class="alt" id="mpCopyL" type="button" style="margin:0">複製邀請連結</button></div>
       <div id="mpList" style="margin:10px 0;font-size:13px;line-height:1.7"></div>
+      <div id="mpMapRow" hidden style="margin:8px 0;font-size:12.5px"><label>房間地圖(房主設定,全房使用)<select id="mpMap" style="display:block;width:100%;margin-top:3px;padding:7px;border-radius:8px;border:1px solid #3a4a68;background:#0d1626;color:#e6edf7"></select></label></div>
       <div id="mpRules" style="margin:8px 0;font-size:12.5px"></div>
       <button class="go" id="mpTeam" type="button" hidden style="margin:0 0 8px">👥 雙打 2v2(缺人 NPC 補,隨機分組)</button>
       <button class="alt" id="mpLeave" type="button" style="margin-top:0">離開房間</button>
@@ -3952,6 +4007,46 @@ updBtn();setInterval(poll,1500);setTimeout(poll,600);
 <button id="mpChatBtn" type="button" hidden aria-label="聊天" style="position:fixed;left:8px;bottom:112px;z-index:7;width:40px;height:40px;border-radius:50%;border:1px solid #3a4a68;background:rgba(10,16,30,.7);color:#fff;font-size:18px">💬</button>
 <div id="mpAsk" data-from="" style="display:none;position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:20;width:min(360px,92vw);flex-direction:column;gap:10px;background:rgba(12,20,36,.97);border:1px solid #ffd24a;border-radius:12px;padding:14px;color:#e6edf7;box-shadow:0 8px 30px rgba(0,0,0,.5)"><div id="mpAskT" style="font-weight:700"></div><div style="display:flex;gap:8px"><button class="go" id="mpAskY" type="button" style="margin:0">接受</button><button class="alt" id="mpAskN" type="button" style="margin:0">拒絕</button></div></div>
 <div id="mpBoard" style="position:fixed;top:262px;right:8px;z-index:6;pointer-events:none;font:600 11px/1.5 'IBM Plex Mono','Noto Sans TC',monospace;color:#e6edf7;background:rgba(10,16,30,.6);padding:5px 8px;border-radius:8px;display:none;max-width:42vw"></div>
+<script>
+(function(){
+var cv=document.getElementById('edCv'),c=cv.getContext('2d'),E={id:'',N:8,cells:[],name:''},down=null,TH={night:['#1a2640','#9fd8ff'],town:['#27524d','#9ff0d8'],metro:['#3a2d6b','#d0b0ff'],harbor:['#54402a','#ffcf8a']};
+function g(i){return document.getElementById(i);}
+var sn=g('edN'),ss=g('edS');
+[4,5,6,7,8,9,10].forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n+' × '+n;sn.appendChild(o);});
+[0,1,2,3,4,5].forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n+' 台';ss.appendChild(o);});
+function draw(){
+  var N=E.N,cs=cv.width/N,th=TH[g('edBase').value]||TH.night;c.fillStyle='#0f1626';c.fillRect(0,0,cv.width,cv.height);
+  for(var i=0;i<N;i++)for(var j=0;j<N;j++){var x=i*cs+cs*0.1,y=j*cs+cs*0.1,w=cs*0.8;
+    if(E.cells[i*N+j]){c.fillStyle=th[0];c.fillRect(x,y,w,w);c.fillStyle=th[1];c.globalAlpha=0.35;c.fillRect(x+w*0.15,y+w*0.15,w*0.18,w*0.18);c.fillRect(x+w*0.55,y+w*0.15,w*0.18,w*0.18);c.fillRect(x+w*0.15,y+w*0.55,w*0.18,w*0.18);c.globalAlpha=1;}
+    else{c.fillStyle='#0b1220';c.fillRect(x,y,w,w);c.strokeStyle='#26344f';c.strokeRect(x+0.5,y+0.5,w,w);}}
+}
+function cellAt(ev){var r=cv.getBoundingClientRect(),N=E.N,i=Math.floor((ev.clientX-r.left)/r.width*N),j=Math.floor((ev.clientY-r.top)/r.height*N);return (i<0||j<0||i>=N||j>=N)?-1:i*N+j;}
+cv.addEventListener('pointerdown',function(ev){var k=cellAt(ev);if(k<0)return;ev.preventDefault();cv.setPointerCapture(ev.pointerId);down=E.cells[k]?0:1;E.cells[k]=down;draw();});
+cv.addEventListener('pointermove',function(ev){if(down===null)return;var k=cellAt(ev);if(k>=0&&E.cells[k]!==down){E.cells[k]=down;draw();}});
+['pointerup','pointercancel'].forEach(function(e){cv.addEventListener(e,function(){down=null;});});
+function resize(n){var old=E.cells,on=E.N;E.N=n;E.cells=[];for(var i=0;i<n;i++)for(var j=0;j<n;j++)E.cells.push(i<on&&j<on?old[i*on+j]:1);}
+sn.addEventListener('change',function(){resize(+sn.value);draw();});
+g('edBase').addEventListener('change',draw);
+g('edFill').addEventListener('click',function(){E.cells=E.cells.map(function(){return 1;});draw();});
+g('edClr').addEventListener('click',function(){E.cells=E.cells.map(function(){return 0;});draw();});
+g('edRnd').addEventListener('click',function(){E.cells=E.cells.map(function(){return Math.random()<0.7?1:0;});draw();});
+function close(){g('mapEd').hidden=true;}
+g('edCancel').addEventListener('click',close);
+g('edSave').addEventListener('click',function(){
+  var nm=g('edName').value.replace(/[<>]/g,'').trim().slice(0,12),M=g('edMsg');
+  if(!nm){M.textContent='請先幫地圖取個名字';g('edName').focus();return;}
+  var on=E.cells.reduce(function(a,b){return a+b;},0);if(on<1){M.textContent='至少要有一棟建築';return;}
+  var o={id:E.id||('c'+Date.now().toString(36)+Math.floor(Math.random()*100)),name:nm,N:E.N,base:g('edBase').value,sent:+ss.value,seed:E.seed||Math.floor(1000+Math.random()*900000),cells:E.cells.join('')};
+  if(!window.__maps.save(o)){M.textContent='自製地圖最多 20 張,請先刪除舊的';return;}
+  window.__maps.select(o.id);close();window.__maps.renderPicked&&window.__maps.renderPicked();
+});
+window.__mapEd={open:function(id){
+  var m=id&&window.__maps.get(id);g('edMsg').textContent='';
+  if(m){E={id:m.id,N:m.N,seed:m.seed,cells:m.cells.split('').map(Number),name:m.name};g('edBase').value=m.base;ss.value=m.sent;g('edName').value=m.name;}
+  else{E={id:'',N:8,seed:0,cells:[],name:''};for(var k=0;k<64;k++)E.cells.push(Math.random()<0.7?1:0);g('edBase').value='night';ss.value=2;g('edName').value='';}
+  sn.value=E.N;g('mapEd').hidden=false;draw();g('edName').focus();}};
+})();
+</script>
 <script>
 (function(){
 var NK='rotorrun.mpname',MAXP=8;
@@ -4069,12 +4164,28 @@ function drawRules(){
       l.appendChild(i);l.appendChild(document.createTextNode(k[1]));row.appendChild(l);});
     D.appendChild(row);});
 }
+var roomMap=null,pendMap=null;
+function fillMapSel(){
+  var S=g('mpMap');if(!S||!window.__maps)return;var cur=S.value,L=window.__maps.list();S.textContent='';
+  var o=document.createElement('option');o.value='';o.textContent='各人自選地圖(預設)';S.appendChild(o);
+  L.forEach(function(m){var q=document.createElement('option');q.value=m.id;q.textContent='自製:'+m.name+'('+m.N+'×'+m.N+')';S.appendChild(q);});
+  S.value=roomMap&&L.some(function(m){return m.id===roomMap.id;})?roomMap.id:'';
+}
+function applyMap(o){
+  if(!o)return;if(window.__maps.playing){pendMap=o;return;}pendMap=null;
+  if(role==='host')window.__maps.select(o.id);else window.__maps.room(o);
+}
+function pushMap(){if(role==='host'&&joined)conns.forEach(function(c){try{if(c.open)c.send({t:'rmap',m:roomMap});}catch(e){}});}
+g('mpMap').addEventListener('change',function(){
+  var id=g('mpMap').value;roomMap=id?window.__maps.get(id):null;pushMap();if(roomMap){applyMap(roomMap);setSt('房間地圖已改成「'+roomMap.name+'」');}else setSt('房間地圖:各人自選');
+});
+setInterval(function(){if(pendMap&&!window.__maps.playing)applyMap(pendMap);},700);
 function pushRules(){if(role==='host'&&joined)conns.forEach(function(c){try{if(c.open)c.send({t:'rules',r:rules});}catch(e){}});}
 function ui(){
   g('mpIdle').hidden=joined||!!role&&!joined&&false;g('mpIn').hidden=!joined;g('mpChatBox').hidden=!joined;
   if(role&&!joined){g('mpIdle').hidden=true;}
   if(joined){g('mpRoom').textContent=roomId;}
-  g('mpTeam').hidden=!(joined&&role==='host');applyRules();drawRules();
+  g('mpTeam').hidden=!(joined&&role==='host');g('mpMapRow').hidden=!(joined&&role==='host');if(joined&&role==='host')fillMapSel();applyRules();drawRules();
 }
 function list(){
   var L=g('mpList');if(!joined){L.textContent='';listSig='';return;}
@@ -4124,7 +4235,7 @@ function host(){
     roomId=id;joined=true;states={};states[myId]=buildP();
     peer.on('connection',function(c){
       if(conns.length>=MAXP-1){c.on('open',function(){try{c.send({t:'full'});}catch(e){}setTimeout(function(){c.close();},200);});return;}
-      c.on('open',function(){conns.push(c);try{c.send({t:'rules',r:rules});}catch(e){}list();setSt('✅ 有朋友加入了!');});
+      c.on('open',function(){conns.push(c);try{c.send({t:'rules',r:rules});if(roomMap)c.send({t:'rmap',m:roomMap});}catch(e){}list();setSt('✅ 有朋友加入了!');});
       c.on('data',function(m){if(!m)return;if(m.t==='p'&&m.p&&typeof m.p==='object')states[c.peer]=m.p;
         else if(m.t==='dm'){if(m.to===myId)handleDM(c.peer,m.x);else{var tc=conns.filter(function(k){return k.peer===m.to;})[0];if(tc&&tc.open)try{tc.send({t:'dm',from:c.peer,x:m.x});}catch(e){}}}
         else if(m.t==='c'&&typeof m.x==='string'){var st=states[c.peer],nn=clean(st&&st.n),tx=m.x.slice(0,60);if(!tx.trim())return;var o={t:'chat',n:nn,x:tx,from:c.peer};addChat(nn,tx,false);conns.forEach(function(k){try{if(k.open)k.send(o);}catch(e){}});}});
@@ -4141,7 +4252,7 @@ function join(code){
     tmo=setTimeout(function(){if(!joined){setSt('⚠️ 連線逾時:代碼可能有誤、房主已離開,或雙方網路不相容(可試試同一個 Wi-Fi、關閉 VPN)。');leave(true);}},25000);
     hostConn=peer.connect(code,{reliable:true});
     hostConn.on('open',function(){clearTimeout(tmo);roomId=code;joined=true;states={};setSt('✅ 已加入房間');ui();list();});
-    hostConn.on('data',function(m){if(!m)return;if(m.t==='rules'&&m.r&&typeof m.r==='object'){rules=normR(m.r);applyRules();drawRules();}else if(m.t==='all'&&m.s&&typeof m.s==='object')states=m.s;else if(m.t==='dm')handleDM(m.from,m.x);else if(m.t==='chat'&&typeof m.x==='string')addChat(m.n,m.x,m.from===myId);else if(m.t==='full'){setSt('房間已滿(最多 '+MAXP+' 人)');leave(true);}});
+    hostConn.on('data',function(m){if(!m)return;if(m.t==='rmap'){roomMap=m.m&&typeof m.m==='object'?m.m:null;if(roomMap)applyMap(roomMap);}else if(m.t==='rules'&&m.r&&typeof m.r==='object'){rules=normR(m.r);applyRules();drawRules();}else if(m.t==='all'&&m.s&&typeof m.s==='object')states=m.s;else if(m.t==='dm')handleDM(m.from,m.x);else if(m.t==='chat'&&typeof m.x==='string')addChat(m.n,m.x,m.from===myId);else if(m.t==='full'){setSt('房間已滿(最多 '+MAXP+' 人)');leave(true);}});
     hostConn.on('close',function(){if(joined){setSt('房主已離開,房間結束');leave(true);}});
     hostConn.on('error',function(){});
   });
@@ -4149,7 +4260,7 @@ function join(code){
 function leave(keepMsg){
   clearTimeout(tmo);if(window.__duel)window.__duel.netLost();closeAsk(false);pendOut=null;
   try{conns.forEach(function(c){c.close();});if(hostConn)hostConn.close();if(peer)peer.destroy();}catch(e){}
-  peer=null;role=null;joined=false;window.__roomRules=null;conns=[];hostConn=null;states={};gh={};roomId='';logs=[];g('mpLog').textContent='';g('mpFeed').textContent='';g('mpTyping').style.display='none';
+  peer=null;role=null;joined=false;window.__roomRules=null;if(window.__maps)window.__maps.clearRoom();roomMap=null;pendMap=null;conns=[];hostConn=null;states={};gh={};roomId='';logs=[];g('mpLog').textContent='';g('mpFeed').textContent='';g('mpTyping').style.display='none';
   if(keepMsg!==true)setSt('已離開房間');ui();list();board();
 }
 function copy(t,ok){
