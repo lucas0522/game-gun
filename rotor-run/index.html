@@ -164,6 +164,8 @@ button.go:focus-visible,#boost:focus-visible{outline:2px solid var(--text);outli
 .lbstat b{color:var(--text);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .lbtip{margin:0 0 10px;min-height:1.4em;font-size:12.5px;color:var(--muted);text-align:center;transition:opacity .4s}
 .lbgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
+@media (min-width:520px){.lbgrid{grid-template-columns:repeat(3,1fr)}.lbgrid button.alt{min-height:62px}}
+#menu:not([hidden]) .lbgrid>button:nth-child(6){animation-delay:1s}
 .arenabtn{border-color:rgba(255,122,138,.6)!important;background:linear-gradient(100deg,rgba(255,77,94,.16),rgba(255,77,94,.03))!important}
 .arenabtn small{color:#ffb3bd!important}
 .lbsep{display:flex;align-items:center;gap:10px;margin:16px 0 8px;font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
@@ -307,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v96 · 2026-12-01</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v97 · 2026-12-01</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -325,10 +327,10 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
     <div class="lbsep">遊玩模式</div>
     <div class="lbgrid">
       <button class="alt" id="campBtn" type="button">闖關模式<small id="lbCampSub"></small></button>
-      <button class="alt" id="rivBtn" type="button">搶包裹對戰<small>與對手無人機競速</small></button>
+      <button class="alt" id="rivBtn" type="button">搶包裹對戰<small>與對手競速</small></button>
       <button class="alt" id="mapBtn" type="button">選擇地圖<small id="lbMapSub"></small></button>
-      <button class="alt arenabtn" id="arenaBtn" type="button">PvP 競技場<small>玩家 vs NPC 射擊對決</small></button>
-      <button class="alt" id="raceBtn" type="button">🏎 賽車場<small>選賽道、改裝賽車</small></button>
+      <button class="alt arenabtn" id="arenaBtn" type="button">PvP 競技場<small>射擊對決</small></button>
+      <button class="alt" id="raceBtn" type="button">🏎 賽車場<small>賽道與改裝</small></button>
     </div>
     <div class="lbsep">休閒</div>
     <button class="alt portal" id="isleBtn" type="button"><span class="ptt">前往另一張地圖:休閒島</span><span class="chips"><i>訓練場</i><i>釣魚</i><i>餐飲</i><i>休息區</i><i>扭蛋</i><i>餵海鷗</i><i>競速</i><i>挖寶</i></span></button>
@@ -4076,6 +4078,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v97',d:'2026-12-01',t:['大廳排版調整:遊玩模式按鈕整齊排成 3 欄 × 2 列(手機 2 欄 × 3 列),不再有落單的按鈕,說明文字縮短,整個大廳不用捲動就能看完']},
  {v:'v96',d:'2026-12-01',t:['大廳新增「🏎 賽車場」:可選 4 條賽道(夜城環道、小鎮山路、大都會高速、港區碼頭)、改裝賽車(引擎/加速/操控/抓地/氮氣各 5 級,可換車身顏色),與 3 台電腦車比賽,依名次賺金幣']},
  {v:'v95',d:'2026-11-30',t:['新增地圖編輯器:在「選擇地圖」按「＋ 製作自己的地圖」,點格子蓋建築、選大小(4~10)/風格/起始哨兵、取名後投放;自製地圖可在個人模式選用、編輯或刪除(最多 20 張)。多人連線房主可在房間面板把「房間地圖」設成自製地圖,全房自動切換並看得到彼此']},
  {v:'v94',d:'2026-11-28',t:['新增 6 個模組:裝甲塗層(受傷 -15%)、暴擊電擊(20% 雙倍傷害)、屠龍彈(對 Boss 傷害 ×2)、節能引擎(耗電 -10%)、超載模式(主動:5 秒射速加倍)、電磁砲(主動:前方貫穿光束 6 發傷害);都可升到 3 級,在商店購買']},
@@ -4533,8 +4536,8 @@ g('mpChatBtn').addEventListener('click',function(){typing(true);});
 document.addEventListener('keydown',function(e){var R=window.__rotor;
   if(e.key==='Enter'&&joined&&R&&R.state==='play'&&g('mpTyping').style.display==='none'&&document.activeElement===document.body){e.preventDefault();e.stopPropagation();typing(true);}},true);
 setInterval(function(){var R=window.__rotor;g('mpChatBtn').hidden=!(joined&&R&&R.state==='play');g('mpFeed').style.display=(joined&&R&&R.state==='play')||!g('mp').hidden?'block':'none';},400);
-var bt=document.createElement('button');bt.className='alt wide';bt.id='mpBtn';bt.type='button';
-bt.innerHTML='多人連線<small>與朋友連線競分,所有模式都能連線</small>';
+var bt=document.createElement('button');bt.className='alt';bt.id='mpBtn';bt.type='button';
+bt.innerHTML='多人連線<small>與朋友一起玩</small>';
 var nav=document.querySelector('.lbgrid');if(nav)nav.appendChild(bt);bt.addEventListener('click',open);
 // ghosts
 var lastT=0;
