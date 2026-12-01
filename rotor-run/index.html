@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v99 · 2026-12-01</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v100 · 2026-12-01</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -560,14 +560,16 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
   <div class="ropts">
     <label>圈數 <select id="raceLaps"><option>2</option><option selected>3</option><option>5</option></select></label>
     <label><input type="checkbox" id="raceAssist" checked> 操控輔助(較好開)</label>
+    <label><input type="checkbox" id="raceAtk"> 戰鬥賽車(可發射武器)</label>
     <label>對手難度 <select id="raceDiff"><option value="0.88">簡單</option><option value="0.96" selected>普通</option><option value="1.04">困難</option></select></label>
   </div>
+  <h2>武器商店</h2><div id="raceWeapons"></div>
   <p id="raceBest" style="opacity:.75;font-size:13px;margin:10px 0"></p>
   <button class="rb go" id="raceGo" type="button" style="width:100%;padding:14px;font-size:17px">開始比賽</button>
   <p style="opacity:.6;font-size:12px;margin-top:10px">操作:↑/W 油門、↓/S 煞車、←→/AD 轉向、Shift 或 空白鍵 氮氣加速,Esc 離開比賽。名次獎金:第 1 名 60、第 2 名 40、第 3 名 25、第 4 名 10 金幣。</p>
 </div>
 <div id="raceStage" hidden><canvas id="raceCv"></canvas><div id="raceHud"><div id="rH1"></div><div id="rH2" style="text-align:right"></div></div><div id="raceBig"></div>
-  <div id="raceTouch"><div><button data-k="l">◀</button><button data-k="r">▶</button></div><div><button data-k="n">氮氣</button><button data-k="b">煞車</button><button data-k="g">油門</button></div></div>
+  <div id="raceTouch"><div><button data-k="l">◀</button><button data-k="r">▶</button></div><div><button data-k="f">武器</button><button data-k="n">氮氣</button><button data-k="b">煞車</button><button data-k="g">油門</button></div></div>
   <div id="raceRes" hidden><div class="box"><h2 id="rrT" style="margin:0 0 6px;font-size:22px"></h2><div id="rrB" style="line-height:1.8;margin-bottom:12px"></div><button class="rb go" id="rrAgain" type="button">再跑一次</button> <button class="rb" id="rrMenu" type="button">回賽車場</button></div></div>
 </div>
 </div>
@@ -583,8 +585,15 @@ var TRACKS=[
 var COLS=['#ff4d5e','#3de0ff','#ffd24a','#7dff8a','#c18bff','#ffffff'];
 var UPS=[['eng','引擎','極速'],['acc','加速','起步'],['han','操控','轉向'],['grip','抓地','過彎'],['nit','氮氣','容量']];
 var COST=[60,120,200,300,450];
-var S={up:{eng:0,acc:0,han:0,grip:0,nit:0},col:COLS[0],track:'night',best:{},assist:1};
-try{var q=JSON.parse(localStorage.getItem(RK)||'null');if(q){Object.assign(S.up,q.up||{});S.col=q.col||S.col;S.track=q.track||S.track;S.best=q.best||{};if(q.assist===0)S.assist=0;}}catch(e){}
+var WEAP={
+ gun:{name:'機槍',desc:'快速連射,命中會讓對手減速一點',cd:0.5,price:0},
+ missile:{name:'追蹤飛彈',desc:'自動追前方最近的車,命中暫時失控',cd:6,price:300},
+ mine:{name:'地雷',desc:'丟在身後,對手碾到會打滑',cd:5,price:250},
+ emp:{name:'電磁脈衝',desc:'附近 300 範圍內所有車暫時失控',cd:12,price:450},
+ shield:{name:'護盾',desc:'6 秒內擋下一次攻擊',cd:15,price:350}
+};
+var S={up:{eng:0,acc:0,han:0,grip:0,nit:0},col:COLS[0],track:'night',best:{},assist:1,wOwn:{gun:1},weapon:'gun',atk:0};
+try{var q=JSON.parse(localStorage.getItem(RK)||'null');if(q){Object.assign(S.up,q.up||{});S.col=q.col||S.col;S.track=q.track||S.track;S.best=q.best||{};if(q.assist===0)S.assist=0;if(q.wOwn&&typeof q.wOwn==='object')Object.assign(S.wOwn,q.wOwn);if(typeof q.weapon==='string'&&S.wOwn[q.weapon])S.weapon=q.weapon;if(q.atk)S.atk=1;}}catch(e){}
 function save(){try{localStorage.setItem(RK,JSON.stringify(S));}catch(e){}}
 function coins(){return window.__econ?window.__econ.get():0;}
 // ---- track geometry
@@ -636,21 +645,29 @@ function renderMenu(){
     if(lv>=5){b.textContent='已滿級';b.disabled=true;}else{var cost=COST[lv];b.textContent='升級 '+cost;b.disabled=coins()<cost;b.addEventListener('click',function(){if(window.__econ&&window.__econ.spend(cost)){S.up[u[0]]++;save();renderMenu();}});}
     row.appendChild(l);row.appendChild(p);row.appendChild(b);U.appendChild(row);});
   var st=carStats();var inf=document.createElement('div');inf.style.cssText='opacity:.7;font-size:12px;margin-top:6px';inf.textContent='極速 '+Math.round(st.max*0.36)+' km/h · 氮氣容量 '+Math.round(st.nit);U.appendChild(inf);
-  g('raceAssist').checked=!!S.assist;
+  g('raceAssist').checked=!!S.assist;g('raceAtk').checked=!!S.atk;
+  var W=g('raceWeapons');W.textContent='';
+  Object.keys(WEAP).forEach(function(id){var w=WEAP[id],own=!!S.wOwn[id],row=document.createElement('div');row.className='rup';row.style.gridTemplateColumns='1fr auto';
+    var l=document.createElement('span');l.innerHTML='';var nm=document.createElement('b');nm.textContent=w.name+(S.weapon===id?'  ✓ 已裝備':'');l.appendChild(nm);var ds=document.createElement('small');ds.style.cssText='display:block;opacity:.7';ds.textContent=w.desc+' · 冷卻 '+w.cd+' 秒';l.appendChild(ds);
+    var b=document.createElement('button');b.type='button';b.className='rb';b.style.cssText='padding:4px 12px;font-size:12px';
+    if(!own){b.textContent='購買 '+w.price;b.disabled=coins()<w.price;b.addEventListener('click',function(){if(window.__econ&&window.__econ.spend(w.price)){S.wOwn[id]=1;S.weapon=id;save();renderMenu();}});}
+    else if(S.weapon===id){b.textContent='使用中';b.disabled=true;}
+    else{b.textContent='裝備';b.addEventListener('click',function(){S.weapon=id;save();renderMenu();});}
+    row.appendChild(l);row.appendChild(b);W.appendChild(row);});
   var bt=S.best[S.track];g('raceBest').textContent=bt?'此賽道最佳單圈:'+fmt(bt):'';
 }
 function fmt(t){var m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2);}
 // ---- race
-var cv=g('raceCv'),c=cv.getContext('2d'),R=null,keys={l:0,r:0,g:0,b:0,n:0},raf=0,last=0,aud=null;
+var cv=g('raceCv'),c=cv.getContext('2d'),R=null,keys={l:0,r:0,g:0,b:0,n:0,f:0},raf=0,last=0,aud=null;
 function beep(f,d){try{aud=aud||new (window.AudioContext||window.webkitAudioContext)();var o=aud.createOscillator(),v=aud.createGain();o.frequency.value=f;o.type='square';v.gain.value=0.05;o.connect(v);v.connect(aud.destination);o.start();o.stop(aud.currentTime+d);}catch(e){}}
 function mkCar(T,slot,human,skill,col,name){
   var i0=(T.cl.length-2-slot*5)%T.cl.length,p=T.cl[i0],a=T.ang[i0],off=(slot%2?1:-1)*T.w*0.2;
-  return {name:name,human:human,x:p[0]-Math.sin(a)*off,y:p[1]+Math.cos(a)*off,a:a,vx:0,vy:0,idx:i0,lap:0,half:false,fin:0,finT:0,col:col,skill:skill,nit:100,boost:false,prog:0,off:false,st:human?carStats():{max:430*skill,acc:300*(0.9+skill*0.1),han:2.6,grip:5.2,nit:100}};
+  return {stun:0,shield:0,wcd:human?0:4+slot*1.5,weapon:human?S.weapon:['missile','gun','mine','missile'][slot%4],name:name,human:human,x:p[0]-Math.sin(a)*off,y:p[1]+Math.cos(a)*off,a:a,vx:0,vy:0,idx:i0,lap:0,half:false,fin:0,finT:0,col:col,skill:skill,nit:100,boost:false,prog:0,off:false,st:human?carStats():{max:430*skill,acc:300*(0.9+skill*0.1),han:2.6,grip:5.2,nit:100}};
 }
 function start(){
   var T=TRACKS.filter(function(t){return t.id===S.track;})[0],laps=+g('raceLaps').value,df=+g('raceDiff').value;
   var cols=COLS.filter(function(x){return x!==S.col;});
-  R={T:T,laps:laps,t:0,cd:3.4,over:false,cars:[],tick:3};
+  R={T:T,laps:laps,t:0,cd:3.4,over:false,cars:[],tick:3,atk:!!S.atk,prj:[],mines:[],hits:0,fx:[]};
   R.cars.push(mkCar(T,0,true,1,S.col,'你'));
   [['小閃',df*1.0],['阿龍',df*0.97],['飛飛',df*0.94]].forEach(function(o,i){R.cars.push(mkCar(T,i+1,false,o[1],cols[i],o[0]));});
   R.me=R.cars[0];R.me.assist=S.assist;R.cx=R.me.x;R.cy=R.me.y;g('raceMenu').hidden=true;g('raceStage').hidden=false;g('raceRes').hidden=true;
@@ -684,6 +701,60 @@ function aiInput(car,T,leadBoost){
   if(car.nit>60&&cmax<0.12&&Math.abs(d)<0.1)inp.n=1;
   var offc=(car.idx*7%11-5)*3;car.x+=0;return inp;
 }
+function hitCar(car,type,by){
+  if(car.shield>0){car.shield=0;R.fx.push({x:car.x,y:car.y,t:0.5,c:'#7fe3ff',r:34});if(car.human)beep(700,0.1);return;}
+  var st={gun:0,missile:1.0,mine:1.2,emp:0.9}[type];
+  if(type==='gun'){car.vx*=0.82;car.vy*=0.82;car.nit=Math.max(0,car.nit-4);}
+  else{car.stun=Math.max(car.stun,st);car.vx*=0.45;car.vy*=0.45;car.nit=Math.max(0,car.nit-20);}
+  R.fx.push({x:car.x,y:car.y,t:0.4,c:'#ff9d4a',r:26});
+  if(by&&by.human&&by!==car){R.hits++;beep(300,0.08,'sawtooth');}
+  if(car.human)beep(160,0.15,'sawtooth');
+}
+function fireWeapon(car){
+  var T=R.T,W=WEAP[car.weapon],ty=car.weapon;if(!W||car.wcd>0||car.stun>0||car.fin)return false;car.wcd=W.cd*(car.human?1:1.8);
+  var ca=Math.cos(car.a),sa=Math.sin(car.a);
+  if(ty==='gun'||ty==='missile'){
+    var tgt=null;
+    if(ty==='missile'){var bd=900;R.cars.forEach(function(o){if(o===car||o.fin)return;var dx=o.x-car.x,dy=o.y-car.y,d=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)-car.a;while(ang>Math.PI)ang-=6.283;while(ang<-Math.PI)ang+=6.283;if(d<bd&&Math.abs(ang)<1.0){bd=d;tgt=o;}});}
+    R.prj.push({x:car.x+ca*26,y:car.y+sa*26,a:car.a,sp:ty==='gun'?900:560,life:ty==='gun'?0.8:3,type:ty,by:car,tgt:tgt,vx0:car.vx,vy0:car.vy});
+    if(car.human)beep(ty==='gun'?800:500,0.06,'square');
+  }else if(ty==='mine'){
+    if(R.mines.filter(function(mn){return mn.by===car;}).length>=3)R.mines.shift();
+    R.mines.push({x:car.x-ca*34,y:car.y-sa*34,by:car,t:25,arm:0.6});if(car.human)beep(240,0.08,'triangle');
+  }else if(ty==='emp'){
+    R.fx.push({x:car.x,y:car.y,t:0.6,c:'#c18bff',r:300,ring:1});
+    R.cars.forEach(function(o){if(o!==car&&Math.hypot(o.x-car.x,o.y-car.y)<300)hitCar(o,'emp',car);});if(car.human)beep(120,0.3,'sawtooth');
+  }else if(ty==='shield'){car.shield=6;if(car.human)beep(900,0.12,'triangle');}
+  return true;
+}
+function combatStep(dt){
+  var T=R.T;
+  R.cars.forEach(function(car){car.wcd=Math.max(0,car.wcd-dt);if(car.shield>0&&car.shield<50)car.shield=Math.max(0.001,car.shield-dt);});
+  R.cars.forEach(function(car){
+    if(car.human||R.cd>0||car.fin)return;
+    if(car.wcd>0||car.stun>0)return;
+    var ty=car.weapon,hit=false;
+    R.cars.forEach(function(o){if(o===car||o.fin)return;var dx=o.x-car.x,dy=o.y-car.y,d=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)-car.a;while(ang>Math.PI)ang-=6.283;while(ang<-Math.PI)ang+=6.283;
+      if((ty==='gun'||ty==='missile')&&d<650&&Math.abs(ang)<0.3)hit=true;
+      if(ty==='mine'&&d<260&&Math.abs(ang)>2.5)hit=true;});
+    if(hit)fireWeapon(car);
+  });
+  for(var i=R.prj.length-1;i>=0;i--){
+    var p=R.prj[i];p.life-=dt;
+    if(p.type==='missile'&&p.tgt&&!p.tgt.fin){var ta=Math.atan2(p.tgt.y-p.y,p.tgt.x-p.x),d=ta-p.a;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;p.a+=Math.max(-3.2*dt,Math.min(3.2*dt,d));}
+    p.x+=Math.cos(p.a)*p.sp*dt;p.y+=Math.sin(p.a)*p.sp*dt;
+    var hitc=null;R.cars.forEach(function(o){if(!hitc&&o!==p.by&&Math.hypot(o.x-p.x,o.y-p.y)<24)hitc=o;});
+    if(hitc){hitCar(hitc,p.type,p.by);R.prj.splice(i,1);continue;}
+    if(p.life<=0)R.prj.splice(i,1);
+  }
+  for(var j=R.mines.length-1;j>=0;j--){
+    var mn=R.mines[j];mn.t-=dt;mn.arm-=dt;var mc=null;
+    if(mn.arm<=0)R.cars.forEach(function(o){if(!mc&&Math.hypot(o.x-mn.x,o.y-mn.y)<26)mc=o;});
+    if(mc){hitCar(mc,'mine',mn.by);R.mines.splice(j,1);continue;}
+    if(mn.t<=0)R.mines.splice(j,1);
+  }
+  for(var k=R.fx.length-1;k>=0;k--){R.fx[k].t-=dt;if(R.fx[k].t<=0)R.fx.splice(k,1);}
+}
 function collide(){var C=R.cars;for(var i=0;i<C.length;i++)for(var j=i+1;j<C.length;j++){var a=C[i],b=C[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<30&&d>0.01){var o=(30-d)/2,nx=dx/d,ny=dy/d;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;var rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){a.vx+=nx*rv*0.5;a.vy+=ny*rv*0.5;b.vx-=nx*rv*0.5;b.vy-=ny*rv*0.5;}}}}
 function rank(){var C=R.cars.slice();C.sort(function(a,b){if(a.fin&&b.fin)return a.finT-b.finT;if(a.fin)return -1;if(b.fin)return 1;return b.prog-a.prog;});return C;}
 function loop(now){
@@ -708,9 +779,14 @@ function loop(now){
     else{var gap=(lead.prog-car.prog)/m;inp=aiInput(car,T,Math.max(-0.05,Math.min(0.08,gap*0.6)));}
     if(!go||(car.fin&&car.human&&false))inp={s:0,g:0,b:car.human?0:0,n:0};
     if(car.fin)inp={s:inp.s,g:0,b:1,n:0};
+    if(R.atk){
+      if(car.stun>0){car.stun-=dt;inp={s:0,g:0,b:0,n:0};car.a+=7*dt;}
+      if(car.human&&keys.f&&go)fireWeapon(car);
+    }
     stepCar(car,dt,inp,T);
   });
   collide();
+  if(R.atk)combatStep(dt);
   draw();
   raf=requestAnimationFrame(loop);
 }
@@ -719,10 +795,10 @@ function finish(){
   var best=S.best[R.T.id],nb=!best||t/R.laps<best;
   // best lap approximated as avg lap
   if(nb){S.best[R.T.id]=t/R.laps;}
-  if(window.__econ)window.__econ.add(rw);save();
+  var hb=R.atk?Math.min(30,R.hits*5):0;if(window.__econ)window.__econ.add(rw+hb);save();
   g('rrT').textContent=pos===1?'🏆 第 1 名!':'第 '+pos+' 名';
   g('rrB').innerHTML='';var L=function(s){var d=document.createElement('div');d.textContent=s;g('rrB').appendChild(d);};
-  L('總時間 '+fmt(t));L('平均單圈 '+fmt(t/R.laps)+(nb?'(新紀錄!)':''));L('獎金 +'+rw+' 金幣');
+  L('總時間 '+fmt(t));L('平均單圈 '+fmt(t/R.laps)+(nb?'(新紀錄!)':''));L('獎金 +'+rw+' 金幣');if(R.atk)L('擊中對手 '+R.hits+' 次  +'+hb+' 金幣');
   order.forEach(function(cr,i){L((i+1)+'. '+cr.name+(cr.fin?'  '+fmt(cr.finT):''));});
   g('raceRes').hidden=false;cancelAnimationFrame(raf);
 }
@@ -741,6 +817,12 @@ function draw(){
   var p=T.cl[0],a=T.ang[0];c.save();c.translate(p[0],p[1]);c.rotate(a);for(var i=0;i<8;i++)for(var j=0;j<2;j++){c.fillStyle=(i+j)%2?'#fff':'#111';c.fillRect(-6+j*6,-T.w/2+i*T.w/8,6,T.w/8);}c.restore();
   R.cars.slice().sort(function(x,y){return x.human-y.human;}).forEach(function(car){drawCar(c,car.x,car.y,car.a,car.col,1,car.boost);
     if(!car.human){c.fillStyle='#fff';c.font='bold 11px sans-serif';c.textAlign='center';c.fillText(car.name,car.x,car.y-18);}});
+  if(R.atk){
+    R.mines.forEach(function(mn){c.fillStyle=mn.arm>0?'#777':'#ff4d5e';c.beginPath();c.arc(mn.x,mn.y,9,0,6.283);c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();});
+    R.prj.forEach(function(p){c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.type==='gun'?'#ffe27a':'#ff7a1a';if(p.type==='gun')c.fillRect(-7,-2,14,4);else{c.fillRect(-12,-3,20,6);c.fillStyle='#fff';c.fillRect(8,-2,5,4);}c.restore();});
+    R.cars.forEach(function(car){if(car.shield>0){c.strokeStyle='rgba(127,227,255,.9)';c.lineWidth=3;c.beginPath();c.arc(car.x,car.y,28,0,6.283);c.stroke();}if(car.stun>0){c.fillStyle='#ffb020';c.font='bold 13px sans-serif';c.textAlign='center';c.fillText('💫',car.x,car.y-26);}});
+    R.fx.forEach(function(e){c.globalAlpha=Math.max(0,e.t*1.6);c.strokeStyle=e.c;c.lineWidth=4;c.beginPath();c.arc(e.x,e.y,Math.max(1,e.ring?e.r*(1-e.t/0.6):e.r*(1-Math.min(1,e.t/0.4))+6),0,6.283);c.stroke();c.globalAlpha=1;});
+  }
   c.restore();
   // minimap
   var b=T.box,ms=Math.min(120/(b[2]-b[0]),90/(b[3]-b[1])),mx=W-140,my=H-110;
@@ -748,18 +830,19 @@ function draw(){
   R.cars.forEach(function(car){c.fillStyle=car.human?'#fff':car.col;c.beginPath();c.arc((car.x-b[0])*ms,(car.y-b[1])*ms,car.human?4:3,0,6.283);c.fill();});c.restore();
   var ord=rank(),pos=ord.indexOf(me)+1;
   g('rH1').textContent='名次 '+pos+' / 4   圈數 '+Math.min(R.laps,me.lap+1)+' / '+R.laps;
-  g('rH2').textContent=fmt(R.t)+'   '+Math.round(Math.abs(me.sp||0)*0.36)+' km/h   氮氣 '+Math.round(me.nit)+(me.off?'   ⚠ 出界':'');
+  g('rH2').textContent=fmt(R.t)+'   '+Math.round(Math.abs(me.sp||0)*0.36)+' km/h   氮氣 '+Math.round(me.nit)+(me.off?'   ⚠ 出界':'')+(R.atk?'   '+WEAP[me.weapon].name+(me.wcd>0?' '+me.wcd.toFixed(1)+'s':' 就緒'):'');
   g('raceBig').textContent=R.cd>0?(R.cd>0.4?Math.ceil(R.cd-0.4)||'':''):(R.t<0.8?'GO!':'');
 }
 // ---- input
-var KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'g',w:'g',W:'g',ArrowDown:'b',s:'b',S:'b',Shift:'n',' ':'n'};
+var KM={f:'f',F:'f',Enter:'f',Control:'f',ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'g',w:'g',W:'g',ArrowDown:'b',s:'b',S:'b',Shift:'n',' ':'n'};
 document.addEventListener('keydown',function(e){if(g('race').hidden)return;e.stopPropagation();
   if(e.key==='Escape'){e.preventDefault();if(R)quit();else g('raceBack').click();return;}
   var k=KM[e.key];if(k&&R){e.preventDefault();keys[k]=1;}},true);
 document.addEventListener('keyup',function(e){if(g('race').hidden)return;var k=KM[e.key];if(k){keys[k]=0;e.stopPropagation();}},true);
-g('raceTouch').querySelectorAll('button').forEach(function(b){var k=b.dataset.k,map={l:'l',r:'r',g:'g',b:'b',n:'n'}[k];
+g('raceTouch').querySelectorAll('button').forEach(function(b){var k=b.dataset.k,map={l:'l',r:'r',g:'g',b:'b',n:'n',f:'f'}[k];
   b.addEventListener('pointerdown',function(e){e.preventDefault();keys[map]=1;});['pointerup','pointercancel','pointerleave'].forEach(function(ev){b.addEventListener(ev,function(){keys[map]=0;});});});
 g('raceAssist').addEventListener('change',function(){S.assist=this.checked?1:0;save();});
+g('raceAtk').addEventListener('change',function(){S.atk=this.checked?1:0;save();});
 g('raceGo').addEventListener('click',start);g('rrAgain').addEventListener('click',start);g('rrMenu').addEventListener('click',quit);
 g('raceBack').addEventListener('click',function(){g('race').hidden=true;if(window.__econ&&window.__econ.refresh)window.__econ.refresh();});
 window.__race={state:function(){return R;},open:function(){g('race').hidden=false;g('raceMenu').hidden=false;g('raceStage').hidden=true;renderMenu();}};
@@ -4098,6 +4181,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v100',d:'2026-12-01',t:['賽車新增「戰鬥賽車」攻擊模式與武器商店:賽車場可勾選「戰鬥賽車」,按 F / Enter 發射武器(手機有按鈕);5 種武器:機槍(免費)、追蹤飛彈、地雷、電磁脈衝、護盾,在賽車場的武器商店用金幣購買並裝備;電腦車也會攻擊,擊中對手每次另得 5 金幣(最多 30)']},
  {v:'v99',d:'2026-12-01',t:['新增「武器店」:大廳的「武器店 · 競技場」可用金幣購買武器,新增 5 把槍(雙子星、三連發步槍、電漿砲、狙擊槍、風暴機砲),共 9 把;新增「獵殺模式」:用你選的槍打哨兵,哨兵 3 秒補一台、每 10 台出現 Boss,打槍耗電按威力計算']},
  {v:'v98',d:'2026-12-01',t:['賽車更好操作:方向鍵轉向改為漸進式(輕點微轉、按住才打滿);新增「操控輔助」(預設開,可在賽車場選單關閉),抓地力提高、衝出賽道時會自動幫你修正方向;鏡頭會看向前進方向,看得到更遠的彎道;衝出賽道的減速也變輕,比較容易回到路面']},
  {v:'v97',d:'2026-12-01',t:['大廳排版調整:遊玩模式按鈕整齊排成 3 欄 × 2 列(手機 2 欄 × 3 列),不再有落單的按鈕,說明文字縮短,整個大廳不用捲動就能看完']},
