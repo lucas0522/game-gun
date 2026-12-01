@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v97 · 2026-12-01</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v98 · 2026-12-01</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -559,6 +559,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
   <div class="rgarage"><div><canvas id="raceCar" width="150" height="90" style="width:150px;height:90px;display:block"></canvas><div class="rcols" id="raceCols"></div></div><div id="raceUps"></div></div>
   <div class="ropts">
     <label>圈數 <select id="raceLaps"><option>2</option><option selected>3</option><option>5</option></select></label>
+    <label><input type="checkbox" id="raceAssist" checked> 操控輔助(較好開)</label>
     <label>對手難度 <select id="raceDiff"><option value="0.88">簡單</option><option value="0.96" selected>普通</option><option value="1.04">困難</option></select></label>
   </div>
   <p id="raceBest" style="opacity:.75;font-size:13px;margin:10px 0"></p>
@@ -582,8 +583,8 @@ var TRACKS=[
 var COLS=['#ff4d5e','#3de0ff','#ffd24a','#7dff8a','#c18bff','#ffffff'];
 var UPS=[['eng','引擎','極速'],['acc','加速','起步'],['han','操控','轉向'],['grip','抓地','過彎'],['nit','氮氣','容量']];
 var COST=[60,120,200,300,450];
-var S={up:{eng:0,acc:0,han:0,grip:0,nit:0},col:COLS[0],track:'night',best:{}};
-try{var q=JSON.parse(localStorage.getItem(RK)||'null');if(q){Object.assign(S.up,q.up||{});S.col=q.col||S.col;S.track=q.track||S.track;S.best=q.best||{};}}catch(e){}
+var S={up:{eng:0,acc:0,han:0,grip:0,nit:0},col:COLS[0],track:'night',best:{},assist:1};
+try{var q=JSON.parse(localStorage.getItem(RK)||'null');if(q){Object.assign(S.up,q.up||{});S.col=q.col||S.col;S.track=q.track||S.track;S.best=q.best||{};if(q.assist===0)S.assist=0;}}catch(e){}
 function save(){try{localStorage.setItem(RK,JSON.stringify(S));}catch(e){}}
 function coins(){return window.__econ?window.__econ.get():0;}
 // ---- track geometry
@@ -635,6 +636,7 @@ function renderMenu(){
     if(lv>=5){b.textContent='已滿級';b.disabled=true;}else{var cost=COST[lv];b.textContent='升級 '+cost;b.disabled=coins()<cost;b.addEventListener('click',function(){if(window.__econ&&window.__econ.spend(cost)){S.up[u[0]]++;save();renderMenu();}});}
     row.appendChild(l);row.appendChild(p);row.appendChild(b);U.appendChild(row);});
   var st=carStats();var inf=document.createElement('div');inf.style.cssText='opacity:.7;font-size:12px;margin-top:6px';inf.textContent='極速 '+Math.round(st.max*0.36)+' km/h · 氮氣容量 '+Math.round(st.nit);U.appendChild(inf);
+  g('raceAssist').checked=!!S.assist;
   var bt=S.best[S.track];g('raceBest').textContent=bt?'此賽道最佳單圈:'+fmt(bt):'';
 }
 function fmt(t){var m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2);}
@@ -651,7 +653,7 @@ function start(){
   R={T:T,laps:laps,t:0,cd:3.4,over:false,cars:[],tick:3};
   R.cars.push(mkCar(T,0,true,1,S.col,'你'));
   [['小閃',df*1.0],['阿龍',df*0.97],['飛飛',df*0.94]].forEach(function(o,i){R.cars.push(mkCar(T,i+1,false,o[1],cols[i],o[0]));});
-  R.me=R.cars[0];g('raceMenu').hidden=true;g('raceStage').hidden=false;g('raceRes').hidden=true;
+  R.me=R.cars[0];R.me.assist=S.assist;R.cx=R.me.x;R.cy=R.me.y;g('raceMenu').hidden=true;g('raceStage').hidden=false;g('raceRes').hidden=true;
   g('raceTouch').style.display=('ontouchstart' in window)?'flex':'none';
   last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
@@ -661,14 +663,14 @@ function stepCar(car,dt,inp,T){
   var st=car.st,f={x:Math.cos(car.a),y:Math.sin(car.a)},sd={x:-f.y,y:f.x};
   var vf=car.vx*f.x+car.vy*f.y,vl=car.vx*sd.x+car.vy*sd.y;
   var off=car.dist>T.w/2+6;car.off=off;
-  var mx=st.max*(off?0.5:1),acc=st.acc;
+  var mx=st.max*(off?0.6:1),acc=st.acc;
   car.boost=inp.n&&car.nit>0&&!car.fin;
   if(car.boost){car.nit=Math.max(0,car.nit-45*dt);mx*=1.28;acc*=1.7;}else car.nit=Math.min(st.nit,car.nit+9*dt);
   if(inp.g)vf+=acc*Math.max(0.12,1-vf/mx)*dt;
   if(inp.b){if(vf>0)vf=Math.max(0,vf-620*dt);else vf=Math.max(-120,vf-220*dt);}
-  vf*=Math.exp(-(off?1.7:0.22)*dt);if(vf>mx)vf-=(vf-mx)*Math.min(1,3*dt);
-  vl*=Math.exp(-st.grip*dt*(off?0.7:1)*(inp.b?0.8:1));
-  var sf=Math.min(1,Math.abs(vf)/140),hs=st.han*(1-0.38*Math.min(1,Math.abs(vf)/st.max));
+  vf*=Math.exp(-(off?1.2:0.2)*dt);if(vf>mx)vf-=(vf-mx)*Math.min(1,3*dt);
+  vl*=Math.exp(-st.grip*dt*(off?0.8:1)*(inp.b?0.85:1)*(car.assist?1.35:1));
+  var sf=Math.min(1,Math.abs(vf)/140),hs=st.han*(car.assist?1.12:1)*(1-(car.assist?0.45:0.38)*Math.min(1,Math.abs(vf)/st.max));
   car.a+=inp.s*hs*sf*(vf<0?-1:1)*dt;
   f={x:Math.cos(car.a),y:Math.sin(car.a)};sd={x:-f.y,y:f.x};
   car.vx=f.x*vf+sd.x*vl;car.vy=f.y*vf+sd.y*vl;car.x+=car.vx*dt;car.y+=car.vy*dt;car.sp=vf;
@@ -697,7 +699,12 @@ function loop(now){
     if(car.lap>=R.laps&&!car.fin){car.fin=1;car.finT=R.t;if(car.human){R.over=true;setTimeout(finish,900);}}
     var inp;
     if(car.human&&R.auto)inp=aiInput(car,T,0);
-    else if(car.human){inp={s:(keys.r-keys.l),g:keys.g,b:keys.b,n:keys.n};}
+    else if(car.human){
+      var tg=keys.r-keys.l,rt=tg===0?10:(Math.sign(tg)!==Math.sign(car.sm||0)&&(car.sm||0)!==0?12:6);
+      car.sm=(car.sm||0)+Math.max(-rt*dt,Math.min(rt*dt,tg-(car.sm||0)));
+      var sv=car.sm;
+      if(car.assist&&go){var ai0=aiInput(car,T,0),w=car.off?0.35:(tg===0?0.1:0);sv=sv*(1-w)+ai0.s*w;}
+      inp={s:Math.max(-1,Math.min(1,sv)),g:keys.g,b:keys.b,n:keys.n};}
     else{var gap=(lead.prog-car.prog)/m;inp=aiInput(car,T,Math.max(-0.05,Math.min(0.08,gap*0.6)));}
     if(!go||(car.fin&&car.human&&false))inp={s:0,g:0,b:car.human?0:0,n:0};
     if(car.fin)inp={s:inp.s,g:0,b:1,n:0};
@@ -722,9 +729,9 @@ function finish(){
 function draw(){
   var W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
   if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
-  var T=R.T,me=R.me,sc=Math.min(W,H)/620*(1-0.18*Math.min(1,Math.abs(me.sp||0)/500));
+  var T=R.T,me=R.me;var ck=R.t<0.01&&R.cd>0?1:Math.min(1,0.09);R.cx+=(me.x+me.vx*0.35-R.cx)*ck;R.cy+=(me.y+me.vy*0.35-R.cy)*ck;var sc=Math.min(W,H)/620*(1-0.18*Math.min(1,Math.abs(me.sp||0)/500));
   c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=T.bg;c.fillRect(0,0,W,H);
-  c.save();c.translate(W/2,H/2);c.scale(sc,sc);c.translate(-me.x,-me.y);
+  c.save();c.translate(W/2,H/2);c.scale(sc,sc);c.translate(-R.cx,-R.cy);
   c.lineJoin='round';c.lineCap='round';
   c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=T.w+30;trackPath(c,T,0,0,1);c.stroke();
   c.strokeStyle=T.acc;c.lineWidth=T.w+8;c.globalAlpha=0.55;trackPath(c,T,0,0,1);c.stroke();c.globalAlpha=1;
@@ -752,6 +759,7 @@ document.addEventListener('keydown',function(e){if(g('race').hidden)return;e.sto
 document.addEventListener('keyup',function(e){if(g('race').hidden)return;var k=KM[e.key];if(k){keys[k]=0;e.stopPropagation();}},true);
 g('raceTouch').querySelectorAll('button').forEach(function(b){var k=b.dataset.k,map={l:'l',r:'r',g:'g',b:'b',n:'n'}[k];
   b.addEventListener('pointerdown',function(e){e.preventDefault();keys[map]=1;});['pointerup','pointercancel','pointerleave'].forEach(function(ev){b.addEventListener(ev,function(){keys[map]=0;});});});
+g('raceAssist').addEventListener('change',function(){S.assist=this.checked?1:0;save();});
 g('raceGo').addEventListener('click',start);g('rrAgain').addEventListener('click',start);g('rrMenu').addEventListener('click',quit);
 g('raceBack').addEventListener('click',function(){g('race').hidden=true;if(window.__econ&&window.__econ.refresh)window.__econ.refresh();});
 window.__race={state:function(){return R;},open:function(){g('race').hidden=false;g('raceMenu').hidden=false;g('raceStage').hidden=true;renderMenu();}};
@@ -4078,6 +4086,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v98',d:'2026-12-01',t:['賽車更好操作:方向鍵轉向改為漸進式(輕點微轉、按住才打滿);新增「操控輔助」(預設開,可在賽車場選單關閉),抓地力提高、衝出賽道時會自動幫你修正方向;鏡頭會看向前進方向,看得到更遠的彎道;衝出賽道的減速也變輕,比較容易回到路面']},
  {v:'v97',d:'2026-12-01',t:['大廳排版調整:遊玩模式按鈕整齊排成 3 欄 × 2 列(手機 2 欄 × 3 列),不再有落單的按鈕,說明文字縮短,整個大廳不用捲動就能看完']},
  {v:'v96',d:'2026-12-01',t:['大廳新增「🏎 賽車場」:可選 4 條賽道(夜城環道、小鎮山路、大都會高速、港區碼頭)、改裝賽車(引擎/加速/操控/抓地/氮氣各 5 級,可換車身顏色),與 3 台電腦車比賽,依名次賺金幣']},
  {v:'v95',d:'2026-11-30',t:['新增地圖編輯器:在「選擇地圖」按「＋ 製作自己的地圖」,點格子蓋建築、選大小(4~10)/風格/起始哨兵、取名後投放;自製地圖可在個人模式選用、編輯或刪除(最多 20 張)。多人連線房主可在房間面板把「房間地圖」設成自製地圖,全房自動切換並看得到彼此']},
