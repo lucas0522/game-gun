@@ -307,7 +307,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v95 · 2026-11-30</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v96 · 2026-12-01</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -328,6 +328,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
       <button class="alt" id="rivBtn" type="button">搶包裹對戰<small>與對手無人機競速</small></button>
       <button class="alt" id="mapBtn" type="button">選擇地圖<small id="lbMapSub"></small></button>
       <button class="alt arenabtn" id="arenaBtn" type="button">PvP 競技場<small>玩家 vs NPC 射擊對決</small></button>
+      <button class="alt" id="raceBtn" type="button">🏎 賽車場<small>選賽道、改裝賽車</small></button>
     </div>
     <div class="lbsep">休閒</div>
     <button class="alt portal" id="isleBtn" type="button"><span class="ptt">前往另一張地圖:休閒島</span><span class="chips"><i>訓練場</i><i>釣魚</i><i>餐飲</i><i>休息區</i><i>扭蛋</i><i>餵海鷗</i><i>競速</i><i>挖寶</i></span></button>
@@ -515,6 +516,245 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
   </div>
 </div>
 
+<div class="overlay" id="race" hidden style="z-index:40;background:#070b14">
+<style>
+#race{overflow:auto}
+#race .rwrap{max-width:760px;margin:0 auto;padding:14px 14px 40px;color:#e6edf7}
+#race h2{margin:14px 0 8px;font-size:15px;letter-spacing:.06em;color:#7fe3ff}
+#race[hidden],#raceStage[hidden],#raceRes[hidden],#raceMenu[hidden]{display:none!important}
+#race .rtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#race .rtop h1{margin:0;font-size:22px}#race .rtop h1 span{color:#3de0ff}
+#race .rb{font:inherit;color:#e6edf7;background:#101a2e;border:1px solid #3a4a68;border-radius:10px;padding:8px 14px;cursor:pointer}
+#race .rb.go{background:#3de0ff;color:#06222b;border-color:#3de0ff;font-weight:700}
+#race .rb:disabled{opacity:.4;cursor:not-allowed}
+#race .rtracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+#race .rtk{background:#0d1626;border:1px solid #2a3855;border-radius:12px;padding:8px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+#race .rtk.on{border-color:#3de0ff;box-shadow:0 0 0 1px #3de0ff inset}
+#race .rtk canvas{width:100%;height:auto;aspect-ratio:4/3;display:block;border-radius:8px;background:#0a101c}
+#race .rtk b{display:block;margin-top:6px}#race .rtk small{opacity:.7}
+#race .rgarage{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;background:#0d1626;border:1px solid #2a3855;border-radius:12px;padding:12px}
+#race .rup{display:grid;grid-template-columns:64px 1fr auto;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+#race .rpips{display:flex;gap:3px}#race .rpips i{flex:1;height:8px;border-radius:3px;background:#1b2740}#race .rpips i.f{background:#3de0ff}
+#race .rcols{display:flex;gap:6px;margin-top:8px;justify-content:center;flex-wrap:wrap}
+#race .rcols button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+#race .rcols button.on{border-color:#fff}
+#race .ropts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:13px}
+#race select{padding:6px;border-radius:8px;border:1px solid #3a4a68;background:#0d1626;color:#e6edf7}
+#raceStage{position:fixed;inset:0;background:#0b1a10}
+#raceStage canvas{position:absolute;inset:0;width:100%;height:100%}
+#raceHud{position:absolute;left:0;right:0;top:0;padding:10px 14px;display:flex;justify-content:space-between;pointer-events:none;font-weight:700;text-shadow:0 1px 3px #000;color:#fff}
+#raceBig{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:72px;font-weight:800;color:#fff;text-shadow:0 2px 10px #000;pointer-events:none}
+#raceRes{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,8,14,.75)}
+#raceRes .box{background:#0d1626;border:1px solid #3a4a68;border-radius:14px;padding:18px 22px;min-width:260px;text-align:center}
+#raceTouch{position:absolute;left:0;right:0;bottom:12px;display:none;justify-content:space-between;padding:0 14px;pointer-events:none}
+#raceTouch div{display:flex;gap:10px;pointer-events:auto}
+#raceTouch button{width:64px;height:64px;border-radius:50%;border:1px solid #6b7fa5;background:rgba(16,26,46,.7);color:#fff;font:700 15px sans-serif;touch-action:none}
+</style>
+<div class="rwrap" id="raceMenu">
+  <div class="rtop"><h1>賽車<span>場</span></h1><div><span id="raceCoins" style="margin-right:10px"></span><button class="rb" id="raceBack" type="button">返回大廳</button></div></div>
+  <h2>選擇賽道</h2><div class="rtracks" id="raceTracks"></div>
+  <h2>改裝賽車</h2>
+  <div class="rgarage"><div><canvas id="raceCar" width="150" height="90" style="width:150px;height:90px;display:block"></canvas><div class="rcols" id="raceCols"></div></div><div id="raceUps"></div></div>
+  <div class="ropts">
+    <label>圈數 <select id="raceLaps"><option>2</option><option selected>3</option><option>5</option></select></label>
+    <label>對手難度 <select id="raceDiff"><option value="0.88">簡單</option><option value="0.96" selected>普通</option><option value="1.04">困難</option></select></label>
+  </div>
+  <p id="raceBest" style="opacity:.75;font-size:13px;margin:10px 0"></p>
+  <button class="rb go" id="raceGo" type="button" style="width:100%;padding:14px;font-size:17px">開始比賽</button>
+  <p style="opacity:.6;font-size:12px;margin-top:10px">操作:↑/W 油門、↓/S 煞車、←→/AD 轉向、Shift 或 空白鍵 氮氣加速,Esc 離開比賽。名次獎金:第 1 名 60、第 2 名 40、第 3 名 25、第 4 名 10 金幣。</p>
+</div>
+<div id="raceStage" hidden><canvas id="raceCv"></canvas><div id="raceHud"><div id="rH1"></div><div id="rH2" style="text-align:right"></div></div><div id="raceBig"></div>
+  <div id="raceTouch"><div><button data-k="l">◀</button><button data-k="r">▶</button></div><div><button data-k="n">氮氣</button><button data-k="b">煞車</button><button data-k="g">油門</button></div></div>
+  <div id="raceRes" hidden><div class="box"><h2 id="rrT" style="margin:0 0 6px;font-size:22px"></h2><div id="rrB" style="line-height:1.8;margin-bottom:12px"></div><button class="rb go" id="rrAgain" type="button">再跑一次</button> <button class="rb" id="rrMenu" type="button">回賽車場</button></div></div>
+</div>
+</div>
+<script>
+(function(){
+var RK='rotorrun.race',g=function(i){return document.getElementById(i);};
+var TRACKS=[
+ {id:'night',name:'夜城環道',desc:'寬敞流暢,適合衝速度',w:200,bg:'#0c1424',road:'#2a3550',acc:'#3de0ff',pts:[[0,0],[900,-60],[1500,200],[1700,700],[1300,1000],[1500,1400],[1000,1700],[400,1500],[100,1000],[500,700],[-100,450]]},
+ {id:'town',name:'小鎮山路',desc:'連續彎道,考驗操控',w:170,bg:'#17301f',road:'#4a4538',acc:'#9ff0d8',pts:[[0,0],[700,-100],[1100,150],[900,500],[1400,700],[1300,1200],[800,1000],[500,1300],[0,1100],[-200,600]]},
+ {id:'metro',name:'大都會高速',desc:'超長直線與大彎',w:230,bg:'#1a1530',road:'#3a3560',acc:'#d0b0ff',pts:[[0,0],[1200,-150],[2200,100],[2500,800],[2000,1300],[1300,1100],[900,1600],[100,1500],[-300,900],[-200,400]]},
+ {id:'harbor',name:'港區碼頭',desc:'窄道急彎,最難',w:160,bg:'#10222e',road:'#4a4034',acc:'#ffcf8a',pts:[[0,0],[800,0],[1200,300],[1000,700],[1600,900],[1700,1400],[1100,1500],[900,1100],[400,1300],[-100,900],[200,500],[-300,300]]}
+];
+var COLS=['#ff4d5e','#3de0ff','#ffd24a','#7dff8a','#c18bff','#ffffff'];
+var UPS=[['eng','引擎','極速'],['acc','加速','起步'],['han','操控','轉向'],['grip','抓地','過彎'],['nit','氮氣','容量']];
+var COST=[60,120,200,300,450];
+var S={up:{eng:0,acc:0,han:0,grip:0,nit:0},col:COLS[0],track:'night',best:{}};
+try{var q=JSON.parse(localStorage.getItem(RK)||'null');if(q){Object.assign(S.up,q.up||{});S.col=q.col||S.col;S.track=q.track||S.track;S.best=q.best||{};}}catch(e){}
+function save(){try{localStorage.setItem(RK,JSON.stringify(S));}catch(e){}}
+function coins(){return window.__econ?window.__econ.get():0;}
+// ---- track geometry
+function build(T){
+  var P=T.pts,n=P.length,cl=[],i,k;
+  for(i=0;i<n;i++){var p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];
+    for(k=0;k<16;k++){var t=k/16,t2=t*t,t3=t2*t;
+      cl.push([0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+               0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)]);}}
+  // resample to ~14px spacing
+  var out=[],acc=0,prev=cl[0];out.push(prev);
+  for(i=1;i<=cl.length;i++){var c=cl[i%cl.length],d=Math.hypot(c[0]-prev[0],c[1]-prev[1]);acc+=d;if(acc>=14&&i<cl.length){out.push(c);acc=0;}prev=c;}
+  T.cl=out;var m=out.length,mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9;
+  T.ang=out.map(function(p,j){var a=out[(j+1)%m],b=out[(j-1+m)%m];return Math.atan2(a[1]-b[1],a[0]-b[0]);});
+  T.cur=out.map(function(p,j){var a=T.ang[j],b=T.ang[(j+6)%m],d=b-a;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;return Math.abs(d);});
+  out.forEach(function(p){mnx=Math.min(mnx,p[0]);mny=Math.min(mny,p[1]);mxx=Math.max(mxx,p[0]);mxy=Math.max(mxy,p[1]);});
+  T.box=[mnx,mny,mxx,mxy];
+  var bs=0,bv=1e9;for(i=0;i<m;i++){var sm=0;for(k=-12;k<=12;k++)sm+=T.cur[(i+k+m)%m];if(sm<bv){bv=sm;bs=i;}}
+  T.cl=out.slice(bs).concat(out.slice(0,bs));T.ang=T.ang.slice(bs).concat(T.ang.slice(0,bs));T.cur=T.cur.slice(bs).concat(T.cur.slice(0,bs));return T;
+}
+TRACKS.forEach(build);
+function trackPath(c,T,sx,sy,sc){c.beginPath();T.cl.forEach(function(p,i){var x=(p[0]-sx)*sc,y=(p[1]-sy)*sc;if(i)c.lineTo(x,y);else c.moveTo(x,y);});c.closePath();}
+function thumb(cv,T){var c=cv.getContext('2d'),b=T.box,pad=70,w=cv.width,h=cv.height,sc=Math.min((w-20)/(b[2]-b[0]+pad*2),(h-20)/(b[3]-b[1]+pad*2));
+  c.fillStyle=T.bg;c.fillRect(0,0,w,h);c.save();c.translate(w/2,h/2);var cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
+  c.lineJoin='round';c.strokeStyle=T.road;c.lineWidth=T.w*sc;trackPath(c,T,cx,cy,sc);c.stroke();c.strokeStyle=T.acc;c.lineWidth=2;c.setLineDash([6,6]);c.lineWidth=1.5;trackPath(c,T,cx,cy,sc);c.stroke();c.restore();}
+// ---- menu UI
+function carStats(){var u=S.up;return{max:430*(1+0.06*u.eng),acc:300*(1+0.09*u.acc),han:2.5*(1+0.06*u.han),grip:4.6*(1+0.12*u.grip),nit:100*(1+0.25*u.nit)};}
+function drawCar(c,x,y,a,col,s,boost){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);
+  c.fillStyle='rgba(0,0,0,.35)';c.fillRect(-18,-9,40,22);
+  c.fillStyle='#14181f';[[-12,-11],[10,-11],[-12,8],[10,8]].forEach(function(w){c.fillRect(w[0],w[1],9,4);});
+  c.fillStyle=col;c.beginPath();c.moveTo(-20,-8);c.lineTo(14,-8);c.lineTo(22,-4);c.lineTo(22,4);c.lineTo(14,8);c.lineTo(-20,8);c.closePath();c.fill();
+  c.fillStyle='rgba(10,16,30,.85)';c.fillRect(-6,-5,12,10);c.fillStyle='rgba(255,255,255,.55)';c.fillRect(-20,-7,3,14);
+  c.fillStyle='#fff7c0';c.fillRect(20,-6,2,3);c.fillRect(20,3,2,3);
+  if(boost){c.fillStyle='#ffb020';c.beginPath();c.moveTo(-20,-4);c.lineTo(-34-Math.random()*8,0);c.lineTo(-20,4);c.fill();}
+  c.restore();}
+function renderMenu(){
+  g('raceCoins').textContent='金幣 '+coins();
+  var box=g('raceTracks');box.textContent='';
+  TRACKS.forEach(function(T){var b=document.createElement('button');b.type='button';b.className='rtk'+(S.track===T.id?' on':'');
+    var cv=document.createElement('canvas');cv.width=240;cv.height=180;thumb(cv,T);b.appendChild(cv);
+    var n=document.createElement('b');n.textContent=T.name;var d=document.createElement('small');d.textContent=T.desc+(S.best[T.id]?' · 最佳 '+fmt(S.best[T.id]):'');b.appendChild(n);b.appendChild(d);
+    b.addEventListener('click',function(){S.track=T.id;save();renderMenu();});box.appendChild(b);});
+  var cc=g('raceCar').getContext('2d');cc.clearRect(0,0,150,90);cc.fillStyle='#0a101c';cc.fillRect(0,0,150,90);drawCar(cc,75,45,-0.4,S.col,2.1,false);
+  var cb=g('raceCols');cb.textContent='';COLS.forEach(function(c){var b=document.createElement('button');b.type='button';b.style.background=c;b.className=S.col===c?'on':'';b.setAttribute('aria-label','車身顏色');b.addEventListener('click',function(){S.col=c;save();renderMenu();});cb.appendChild(b);});
+  var U=g('raceUps');U.textContent='';
+  UPS.forEach(function(u){var lv=S.up[u[0]],row=document.createElement('div');row.className='rup';
+    var l=document.createElement('span');l.textContent=u[1];var p=document.createElement('div');p.className='rpips';for(var i=0;i<5;i++){var e=document.createElement('i');if(i<lv)e.className='f';p.appendChild(e);}
+    var b=document.createElement('button');b.type='button';b.className='rb';b.style.padding='4px 10px';b.style.fontSize='12px';
+    if(lv>=5){b.textContent='已滿級';b.disabled=true;}else{var cost=COST[lv];b.textContent='升級 '+cost;b.disabled=coins()<cost;b.addEventListener('click',function(){if(window.__econ&&window.__econ.spend(cost)){S.up[u[0]]++;save();renderMenu();}});}
+    row.appendChild(l);row.appendChild(p);row.appendChild(b);U.appendChild(row);});
+  var st=carStats();var inf=document.createElement('div');inf.style.cssText='opacity:.7;font-size:12px;margin-top:6px';inf.textContent='極速 '+Math.round(st.max*0.36)+' km/h · 氮氣容量 '+Math.round(st.nit);U.appendChild(inf);
+  var bt=S.best[S.track];g('raceBest').textContent=bt?'此賽道最佳單圈:'+fmt(bt):'';
+}
+function fmt(t){var m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2);}
+// ---- race
+var cv=g('raceCv'),c=cv.getContext('2d'),R=null,keys={l:0,r:0,g:0,b:0,n:0},raf=0,last=0,aud=null;
+function beep(f,d){try{aud=aud||new (window.AudioContext||window.webkitAudioContext)();var o=aud.createOscillator(),v=aud.createGain();o.frequency.value=f;o.type='square';v.gain.value=0.05;o.connect(v);v.connect(aud.destination);o.start();o.stop(aud.currentTime+d);}catch(e){}}
+function mkCar(T,slot,human,skill,col,name){
+  var i0=(T.cl.length-2-slot*5)%T.cl.length,p=T.cl[i0],a=T.ang[i0],off=(slot%2?1:-1)*T.w*0.2;
+  return {name:name,human:human,x:p[0]-Math.sin(a)*off,y:p[1]+Math.cos(a)*off,a:a,vx:0,vy:0,idx:i0,lap:0,half:false,fin:0,finT:0,col:col,skill:skill,nit:100,boost:false,prog:0,off:false,st:human?carStats():{max:430*skill,acc:300*(0.9+skill*0.1),han:2.6,grip:5.2,nit:100}};
+}
+function start(){
+  var T=TRACKS.filter(function(t){return t.id===S.track;})[0],laps=+g('raceLaps').value,df=+g('raceDiff').value;
+  var cols=COLS.filter(function(x){return x!==S.col;});
+  R={T:T,laps:laps,t:0,cd:3.4,over:false,cars:[],tick:3};
+  R.cars.push(mkCar(T,0,true,1,S.col,'你'));
+  [['小閃',df*1.0],['阿龍',df*0.97],['飛飛',df*0.94]].forEach(function(o,i){R.cars.push(mkCar(T,i+1,false,o[1],cols[i],o[0]));});
+  R.me=R.cars[0];g('raceMenu').hidden=true;g('raceStage').hidden=false;g('raceRes').hidden=true;
+  g('raceTouch').style.display=('ontouchstart' in window)?'flex':'none';
+  last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function quit(){cancelAnimationFrame(raf);R=null;g('raceStage').hidden=true;g('raceMenu').hidden=false;renderMenu();}
+function nearest(T,car){var m=T.cl.length,best=1e18,bi=car.idx;for(var d=-30;d<=30;d++){var j=(car.idx+d+m)%m,p=T.cl[j],dd=(p[0]-car.x)*(p[0]-car.x)+(p[1]-car.y)*(p[1]-car.y);if(dd<best){best=dd;bi=j;}}car.dist=Math.sqrt(best);return bi;}
+function stepCar(car,dt,inp,T){
+  var st=car.st,f={x:Math.cos(car.a),y:Math.sin(car.a)},sd={x:-f.y,y:f.x};
+  var vf=car.vx*f.x+car.vy*f.y,vl=car.vx*sd.x+car.vy*sd.y;
+  var off=car.dist>T.w/2+6;car.off=off;
+  var mx=st.max*(off?0.5:1),acc=st.acc;
+  car.boost=inp.n&&car.nit>0&&!car.fin;
+  if(car.boost){car.nit=Math.max(0,car.nit-45*dt);mx*=1.28;acc*=1.7;}else car.nit=Math.min(st.nit,car.nit+9*dt);
+  if(inp.g)vf+=acc*Math.max(0.12,1-vf/mx)*dt;
+  if(inp.b){if(vf>0)vf=Math.max(0,vf-620*dt);else vf=Math.max(-120,vf-220*dt);}
+  vf*=Math.exp(-(off?1.7:0.22)*dt);if(vf>mx)vf-=(vf-mx)*Math.min(1,3*dt);
+  vl*=Math.exp(-st.grip*dt*(off?0.7:1)*(inp.b?0.8:1));
+  var sf=Math.min(1,Math.abs(vf)/140),hs=st.han*(1-0.38*Math.min(1,Math.abs(vf)/st.max));
+  car.a+=inp.s*hs*sf*(vf<0?-1:1)*dt;
+  f={x:Math.cos(car.a),y:Math.sin(car.a)};sd={x:-f.y,y:f.x};
+  car.vx=f.x*vf+sd.x*vl;car.vy=f.y*vf+sd.y*vl;car.x+=car.vx*dt;car.y+=car.vy*dt;car.sp=vf;
+}
+function aiInput(car,T,leadBoost){
+  var m=T.cl.length,la=6+Math.floor(Math.abs(car.sp||0)/40),ti=(car.idx+la)%m,p=T.cl[ti],want=Math.atan2(p[1]-car.y,p[0]-car.x),d=want-car.a;
+  while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;
+  var cmax=0;for(var k=2;k<22;k+=3)cmax=Math.max(cmax,T.cur[(car.idx+k)%m]);
+  var lim=car.st.max*Math.max(0.52,1-cmax*1.05)*(1+leadBoost);
+  var inp={s:Math.max(-1,Math.min(1,d*2.4)),g:(car.sp||0)<lim?1:0,b:(car.sp||0)>lim*1.12?1:0,n:0};
+  if(car.nit>60&&cmax<0.12&&Math.abs(d)<0.1)inp.n=1;
+  var offc=(car.idx*7%11-5)*3;car.x+=0;return inp;
+}
+function collide(){var C=R.cars;for(var i=0;i<C.length;i++)for(var j=i+1;j<C.length;j++){var a=C[i],b=C[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<30&&d>0.01){var o=(30-d)/2,nx=dx/d,ny=dy/d;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;var rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){a.vx+=nx*rv*0.5;a.vy+=ny*rv*0.5;b.vx-=nx*rv*0.5;b.vy-=ny*rv*0.5;}}}}
+function rank(){var C=R.cars.slice();C.sort(function(a,b){if(a.fin&&b.fin)return a.finT-b.finT;if(a.fin)return -1;if(b.fin)return 1;return b.prog-a.prog;});return C;}
+function loop(now){
+  if(!R)return;var dt=Math.min(0.033,(now-last)/1000);last=now;var T=R.T,m=T.cl.length;
+  if(R.cd>0){var pc=Math.ceil(R.cd);R.cd-=dt;var nc=Math.ceil(R.cd);if(nc!==pc){if(nc>0)beep(440,0.12);else beep(880,0.35);}}
+  else if(!R.over)R.t+=dt;
+  var go=R.cd<=0,lead=rank()[0];
+  R.cars.forEach(function(car){
+    var ni=nearest(T,car),dl=ni-car.idx;
+    if(dl<-m/2){if(!car.started)car.started=true;else if(car.half){car.lapsDone=(car.lapsDone||0)+1;}car.half=false;}
+    car.idx=ni;if(ni>m*0.45&&ni<m*0.9)car.half=true;
+    car.lap=car.lapsDone||0;car.prog=ni+m*car.lap-(car.started?0:m);
+    if(car.lap>=R.laps&&!car.fin){car.fin=1;car.finT=R.t;if(car.human){R.over=true;setTimeout(finish,900);}}
+    var inp;
+    if(car.human&&R.auto)inp=aiInput(car,T,0);
+    else if(car.human){inp={s:(keys.r-keys.l),g:keys.g,b:keys.b,n:keys.n};}
+    else{var gap=(lead.prog-car.prog)/m;inp=aiInput(car,T,Math.max(-0.05,Math.min(0.08,gap*0.6)));}
+    if(!go||(car.fin&&car.human&&false))inp={s:0,g:0,b:car.human?0:0,n:0};
+    if(car.fin)inp={s:inp.s,g:0,b:1,n:0};
+    stepCar(car,dt,inp,T);
+  });
+  collide();
+  draw();
+  raf=requestAnimationFrame(loop);
+}
+function finish(){
+  if(!R)return;var order=rank(),pos=order.indexOf(R.me)+1,rw=[60,40,25,10][pos-1]||10,t=R.me.finT;
+  var best=S.best[R.T.id],nb=!best||t/R.laps<best;
+  // best lap approximated as avg lap
+  if(nb){S.best[R.T.id]=t/R.laps;}
+  if(window.__econ)window.__econ.add(rw);save();
+  g('rrT').textContent=pos===1?'🏆 第 1 名!':'第 '+pos+' 名';
+  g('rrB').innerHTML='';var L=function(s){var d=document.createElement('div');d.textContent=s;g('rrB').appendChild(d);};
+  L('總時間 '+fmt(t));L('平均單圈 '+fmt(t/R.laps)+(nb?'(新紀錄!)':''));L('獎金 +'+rw+' 金幣');
+  order.forEach(function(cr,i){L((i+1)+'. '+cr.name+(cr.fin?'  '+fmt(cr.finT):''));});
+  g('raceRes').hidden=false;cancelAnimationFrame(raf);
+}
+function draw(){
+  var W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);}
+  var T=R.T,me=R.me,sc=Math.min(W,H)/620*(1-0.18*Math.min(1,Math.abs(me.sp||0)/500));
+  c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=T.bg;c.fillRect(0,0,W,H);
+  c.save();c.translate(W/2,H/2);c.scale(sc,sc);c.translate(-me.x,-me.y);
+  c.lineJoin='round';c.lineCap='round';
+  c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=T.w+30;trackPath(c,T,0,0,1);c.stroke();
+  c.strokeStyle=T.acc;c.lineWidth=T.w+8;c.globalAlpha=0.55;trackPath(c,T,0,0,1);c.stroke();c.globalAlpha=1;
+  c.strokeStyle=T.road;c.lineWidth=T.w;trackPath(c,T,0,0,1);c.stroke();
+  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=3;c.setLineDash([28,34]);trackPath(c,T,0,0,1);c.stroke();c.setLineDash([]);
+  // start line
+  var p=T.cl[0],a=T.ang[0];c.save();c.translate(p[0],p[1]);c.rotate(a);for(var i=0;i<8;i++)for(var j=0;j<2;j++){c.fillStyle=(i+j)%2?'#fff':'#111';c.fillRect(-6+j*6,-T.w/2+i*T.w/8,6,T.w/8);}c.restore();
+  R.cars.slice().sort(function(x,y){return x.human-y.human;}).forEach(function(car){drawCar(c,car.x,car.y,car.a,car.col,1,car.boost);
+    if(!car.human){c.fillStyle='#fff';c.font='bold 11px sans-serif';c.textAlign='center';c.fillText(car.name,car.x,car.y-18);}});
+  c.restore();
+  // minimap
+  var b=T.box,ms=Math.min(120/(b[2]-b[0]),90/(b[3]-b[1])),mx=W-140,my=H-110;
+  c.save();c.translate(mx,my);c.globalAlpha=0.8;c.fillStyle='rgba(5,8,14,.55)';c.fillRect(-6,-6,132,102);c.globalAlpha=1;c.strokeStyle='#8aa';c.lineWidth=2;c.beginPath();T.cl.forEach(function(q,i){var x=(q[0]-b[0])*ms,y=(q[1]-b[1])*ms;if(i)c.lineTo(x,y);else c.moveTo(x,y);});c.closePath();c.stroke();
+  R.cars.forEach(function(car){c.fillStyle=car.human?'#fff':car.col;c.beginPath();c.arc((car.x-b[0])*ms,(car.y-b[1])*ms,car.human?4:3,0,6.283);c.fill();});c.restore();
+  var ord=rank(),pos=ord.indexOf(me)+1;
+  g('rH1').textContent='名次 '+pos+' / 4   圈數 '+Math.min(R.laps,me.lap+1)+' / '+R.laps;
+  g('rH2').textContent=fmt(R.t)+'   '+Math.round(Math.abs(me.sp||0)*0.36)+' km/h   氮氣 '+Math.round(me.nit)+(me.off?'   ⚠ 出界':'');
+  g('raceBig').textContent=R.cd>0?(R.cd>0.4?Math.ceil(R.cd-0.4)||'':''):(R.t<0.8?'GO!':'');
+}
+// ---- input
+var KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'g',w:'g',W:'g',ArrowDown:'b',s:'b',S:'b',Shift:'n',' ':'n'};
+document.addEventListener('keydown',function(e){if(g('race').hidden)return;e.stopPropagation();
+  if(e.key==='Escape'){e.preventDefault();if(R)quit();else g('raceBack').click();return;}
+  var k=KM[e.key];if(k&&R){e.preventDefault();keys[k]=1;}},true);
+document.addEventListener('keyup',function(e){if(g('race').hidden)return;var k=KM[e.key];if(k){keys[k]=0;e.stopPropagation();}},true);
+g('raceTouch').querySelectorAll('button').forEach(function(b){var k=b.dataset.k,map={l:'l',r:'r',g:'g',b:'b',n:'n'}[k];
+  b.addEventListener('pointerdown',function(e){e.preventDefault();keys[map]=1;});['pointerup','pointercancel','pointerleave'].forEach(function(ev){b.addEventListener(ev,function(){keys[map]=0;});});});
+g('raceGo').addEventListener('click',start);g('rrAgain').addEventListener('click',start);g('rrMenu').addEventListener('click',quit);
+g('raceBack').addEventListener('click',function(){g('race').hidden=true;if(window.__econ&&window.__econ.refresh)window.__econ.refresh();});
+window.__race={state:function(){return R;},open:function(){g('race').hidden=false;g('raceMenu').hidden=false;g('raceStage').hidden=true;renderMenu();}};
+})();
+</script>
 <div class="overlay" id="mapEd" hidden style="z-index:30">
   <div class="card" role="dialog" aria-label="地圖編輯器">
     <div class="shophead"><h1>地圖<span>編輯器</span></h1></div>
@@ -1392,6 +1632,7 @@ function endGame(reason){
     countUp('sScore',fs0);countUp('sDel',fd0);countUp('sCoins',fc0);countUp('sTime',ft0,function(v){return Math.floor(v/60)+':'+('0'+(v%60)).slice(-2);});
   },700);
 }
+document.getElementById('raceBtn').addEventListener('click',function(){if(window.__race)window.__race.open();});
 document.getElementById('isleBtn').addEventListener('click',function(){LV=null;RIV=false;TRN=false;ARENA=false;ISLE=true;achEv('isle');startGame();});
 var gunEl=document.getElementById('gunpick');
 function renderGuns(){
@@ -2130,6 +2371,7 @@ function roomSelect(o){
   if(k>=0&&!MAPS[k].room)m=MAPS[k];else if(k>=0)MAPS[k]=m;else MAPS.push(m);
   ROOMID=m.id;MAP=m;genCity();if(renderer)buildCity3D();reset();fmtBest();
 }
+window.__econ={get:function(){return save.coins;},add:function(n){save.coins=Math.min(COIN_MAX,Math.max(0,save.coins+n));persist();fmtBest();},spend:function(n){if(save.coins<n)return false;save.coins-=n;persist();fmtBest();return true;}};
 window.__maps={
   get cur(){return MAP.id;},
   list:function(){return MAPS.filter(function(m){return m.custom&&!m.room;}).map(mapJson);},
@@ -3834,6 +4076,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v96',d:'2026-12-01',t:['大廳新增「🏎 賽車場」:可選 4 條賽道(夜城環道、小鎮山路、大都會高速、港區碼頭)、改裝賽車(引擎/加速/操控/抓地/氮氣各 5 級,可換車身顏色),與 3 台電腦車比賽,依名次賺金幣']},
  {v:'v95',d:'2026-11-30',t:['新增地圖編輯器:在「選擇地圖」按「＋ 製作自己的地圖」,點格子蓋建築、選大小(4~10)/風格/起始哨兵、取名後投放;自製地圖可在個人模式選用、編輯或刪除(最多 20 張)。多人連線房主可在房間面板把「房間地圖」設成自製地圖,全房自動切換並看得到彼此']},
  {v:'v94',d:'2026-11-28',t:['新增 6 個模組:裝甲塗層(受傷 -15%)、暴擊電擊(20% 雙倍傷害)、屠龍彈(對 Boss 傷害 ×2)、節能引擎(耗電 -10%)、超載模式(主動:5 秒射速加倍)、電磁砲(主動:前方貫穿光束 6 發傷害);都可升到 3 級,在商店購買']},
  {v:'v93',d:'2026-11-28',t:['多人連線新增「房間規則」:房主可在房間面板針對 自由/闖關/對戰/休閒島/訓練場 分別開關「會受傷」與「可射擊」,所有人即時同步,遊戲中畫面上方會顯示目前規則(競技場、單挑、雙打需要互相攻擊,不受規則影響)']},
