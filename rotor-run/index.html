@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v98 · 2026-12-01</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v99 · 2026-12-01</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -329,7 +329,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
       <button class="alt" id="campBtn" type="button">闖關模式<small id="lbCampSub"></small></button>
       <button class="alt" id="rivBtn" type="button">搶包裹對戰<small>與對手競速</small></button>
       <button class="alt" id="mapBtn" type="button">選擇地圖<small id="lbMapSub"></small></button>
-      <button class="alt arenabtn" id="arenaBtn" type="button">PvP 競技場<small>射擊對決</small></button>
+      <button class="alt arenabtn" id="arenaBtn" type="button">武器店 · 競技場<small>買槍、獵殺、對決</small></button>
       <button class="alt" id="raceBtn" type="button">🏎 賽車場<small>賽道與改裝</small></button>
     </div>
     <div class="lbsep">休閒</div>
@@ -788,10 +788,11 @@ window.__race={state:function(){return R;},open:function(){g('race').hidden=fals
 </div>
 <div class="overlay" id="gunpick" hidden role="dialog" aria-label="選擇武器">
   <div class="card">
-    <div class="shophead"><h1>選擇<span>武器</span></h1></div>
-    <p class="sub">PvP 競技場用的槍。開打前選一把,之後也可以隨時回來換。</p>
+    <div class="shophead"><h1>武器<span>店</span></h1><div class="coins"><span id="gunCoins">0</span><small>金幣</small></div></div>
+    <p class="sub">PvP 競技場與獵殺模式使用的槍。點「買」購買,已擁有的可隨時選用。</p>
     <div class="gdrones" id="gunList" style="grid-template-columns:1fr"></div>
-    <button class="go" id="gunGo" type="button" style="margin-top:14px">開始對戰</button>
+    <button class="go" id="gunGo" type="button" style="margin-top:14px">開始 PvP 競技場</button>
+    <button class="go" id="gunAtk" type="button" style="margin-top:10px;background:#ff9d4a;border-color:#ff9d4a">開始獵殺模式(打哨兵 + Boss)</button>
     <button class="alt" id="gunBack" type="button" style="margin-top:10px">返回</button>
   </div>
 </div>
@@ -983,7 +984,7 @@ try{var ss=JSON.parse(localStorage.getItem('rotorrun.settings')||'null');if(ss&&
 function saveSettings(){try{localStorage.setItem('rotorrun.settings',JSON.stringify(settings));}catch(e){}}
 var DIFFS={easy:{name:'簡單',drain:0.7,dmg:0.7,sent:0.8},normal:{name:'普通',drain:1,dmg:1,sent:1},hard:{name:'困難',drain:1.35,dmg:1.3,sent:1.25}};
 var RM=false;try{RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-var DUEL=null,DUELP=null,TEAM=null,TEAMP=null;
+var DUEL=null,DUELP=null,TEAM=null,TEAMP=null,ATK=false,ATKP=false;
 function duelSend(p){if(DUEL&&window.__mpNet)window.__mpNet.sendTo(DUEL.peer,p);}
 var LV=null,campIdx=0,RIV=false,TRN=false,ISLE=false,ARENA=false,trainEq=null,trainRival=false,trainDummy=true;
 var LEVELS=[
@@ -999,9 +1000,9 @@ var LEVELS=[
 var ACC='#3de0ff',UIS=1;
 function applyUi(){var r=document.documentElement.style;r.setProperty('--ui',String(settings.ui));r.setProperty('--cyan',settings.acc);ACC=settings.acc;UIS=settings.ui;}
 applyUi();
-var save={coins:0,lv:{},own:{},equip:[],drone:'std',paint:'',gun:'bolt',dOwn:{std:true},partners:[],pOwn:{},slots:2,map:'night',camp:[],mlv:{},bag:{cube:0,pack:0,core:0},fish:{sm:0,md:0,lg:0,gd:0},fg:{rod:0,line:0,bait:0,luck:0,auto:0},meal:{food:'',drink:''}};
+var save={gOwn:{},coins:0,lv:{},own:{},equip:[],drone:'std',paint:'',gun:'bolt',dOwn:{std:true},partners:[],pOwn:{},slots:2,map:'night',camp:[],mlv:{},bag:{cube:0,pack:0,core:0},fish:{sm:0,md:0,lg:0,gd:0},fg:{rod:0,line:0,bait:0,luck:0,auto:0},meal:{food:'',drink:''}};
 var COIN_MAX=9999,SENT_MAX=12;
-try{var sv=JSON.parse(localStorage.getItem('rotorrun.save')||'null');if(sv&&typeof sv==='object'){save.coins=Math.min(COIN_MAX,sv.coins|0);save.lv=sv.lv||{};save.own=sv.own||{};save.equip=Array.isArray(sv.equip)?sv.equip:[];save.drone=typeof sv.drone==='string'?sv.drone:'std';save.gun=(typeof sv.gun==='string')?sv.gun:'bolt';save.paint=(typeof sv.paint==='string'&&/^#[0-9a-fA-F]{6}$/.test(sv.paint))?sv.paint:'';save.dOwn=sv.dOwn||{};save.dOwn.std=true;save.pOwn=(sv.pOwn&&typeof sv.pOwn==='object')?sv.pOwn:{};save.partners=Array.isArray(sv.partners)?sv.partners.filter(function(x){return typeof x==='string';}):((typeof sv.partner==='string'&&sv.partner)?[sv.partner]:[]);save.slots=Math.max(2,Math.min(5,(sv.slots|0)||2));save.map=MAP.id;save.camp=Array.isArray(sv.camp)?sv.camp.map(function(x){return x|0;}):[];save.mlv=(sv.mlv&&typeof sv.mlv==='object')?sv.mlv:{};
+try{var sv=JSON.parse(localStorage.getItem('rotorrun.save')||'null');if(sv&&typeof sv==='object'){save.coins=Math.min(COIN_MAX,sv.coins|0);save.gOwn=(sv.gOwn&&typeof sv.gOwn==='object')?sv.gOwn:{};save.lv=sv.lv||{};save.own=sv.own||{};save.equip=Array.isArray(sv.equip)?sv.equip:[];save.drone=typeof sv.drone==='string'?sv.drone:'std';save.gun=(typeof sv.gun==='string')?sv.gun:'bolt';save.paint=(typeof sv.paint==='string'&&/^#[0-9a-fA-F]{6}$/.test(sv.paint))?sv.paint:'';save.dOwn=sv.dOwn||{};save.dOwn.std=true;save.pOwn=(sv.pOwn&&typeof sv.pOwn==='object')?sv.pOwn:{};save.partners=Array.isArray(sv.partners)?sv.partners.filter(function(x){return typeof x==='string';}):((typeof sv.partner==='string'&&sv.partner)?[sv.partner]:[]);save.slots=Math.max(2,Math.min(5,(sv.slots|0)||2));save.map=MAP.id;save.camp=Array.isArray(sv.camp)?sv.camp.map(function(x){return x|0;}):[];save.mlv=(sv.mlv&&typeof sv.mlv==='object')?sv.mlv:{};
   (function(){var rf=0,lc=save.lv.charger|0;for(var q=0;q<lc;q++)rf+=Math.round(80*Math.pow(1.7,q));if(save.own.coil)rf+=160;if(save.mlv.coil)rf+=(save.mlv.coil>=2?144:0)+(save.mlv.coil>=3?240:0);
     if(lc||save.own.coil||save.mlv.coil){save.coins=Math.min(COIN_MAX,save.coins+(rf));delete save.lv.charger;delete save.own.coil;delete save.mlv.coil;save.equip=save.equip.filter(function(x){return x!=='coil';});try{localStorage.setItem('rotorrun.save',JSON.stringify(save));}catch(e){}}})();if(sv.bag&&typeof sv.bag==='object'){['cube','pack','core'].forEach(function(k){save.bag[k]=Math.max(0,Math.min(99,sv.bag[k]|0));});}
   if(sv.fish&&typeof sv.fish==='object'){['sm','md','lg','gd'].forEach(function(k){save.fish[k]=Math.max(0,Math.min(99,sv.fish[k]|0));});}
@@ -1315,11 +1316,17 @@ var DRONES=[
 ];
 var GUNS=[
   {id:'bolt',name:'電擊槍',desc:'均衡。每發 10 傷害,射速中等。',dmg:10,cd:0.35,spd:950,life:0.75,n:1,spread:0,f:900},
-  {id:'smg',name:'速射機槍',desc:'每發 4 傷害,射速極快,彈道略有散佈。',dmg:4,cd:0.12,spd:1000,life:0.6,n:1,spread:0.1,f:1100},
-  {id:'shot',name:'霰彈槍',desc:'一次 5 發、每發 6 傷害,近距離很強,射程短。',dmg:6,cd:0.85,spd:900,life:0.32,n:5,spread:0.28,f:500},
-  {id:'rail',name:'電磁砲',desc:'每發 34 傷害,彈速極快但裝填慢。',dmg:34,cd:1.3,spd:1700,life:0.6,n:1,spread:0,f:420}
+  {id:'smg',name:'速射機槍',desc:'每發 4 傷害,射速極快,彈道略有散佈。',dmg:4,cd:0.12,spd:1000,life:0.6,n:1,spread:0.1,f:1100,price:250},
+  {id:'shot',name:'霰彈槍',desc:'一次 5 發、每發 6 傷害,近距離很強,射程短。',dmg:6,cd:0.85,spd:900,life:0.32,n:5,spread:0.28,f:500,price:400},
+  {id:'rail',name:'電磁砲',desc:'每發 34 傷害,彈速極快但裝填慢。',dmg:34,cd:1.3,spd:1700,life:0.6,n:1,spread:0,f:420,price:700},
+  {id:'twin',name:'雙子星',desc:'一次 2 發、每發 8 傷害,射速快,穩定好用。',dmg:8,cd:0.3,spd:1000,life:0.7,n:2,spread:0.07,f:980,price:300},
+  {id:'burst',name:'三連發步槍',desc:'一次 3 發、每發 9 傷害,中距離很準。',dmg:9,cd:0.65,spd:1150,life:0.7,n:3,spread:0.05,f:760,price:350},
+  {id:'plasma',name:'電漿砲',desc:'每發 22 傷害,彈速慢但威力大,射程長。',dmg:22,cd:0.9,spd:720,life:1.0,n:1,spread:0,f:300,price:600},
+  {id:'sniper',name:'狙擊槍',desc:'每發 48 傷害,極快極遠,裝填很慢。',dmg:48,cd:1.9,spd:2200,life:0.75,n:1,spread:0,f:520,price:900},
+  {id:'storm',name:'風暴機砲',desc:'每發 3 傷害,射速極高的彈幕,彈道散佈。',dmg:3,cd:0.06,spd:1050,life:0.55,n:1,spread:0.2,f:1300,price:1000}
 ];
-function gunDef(){for(var i=0;i<GUNS.length;i++)if(GUNS[i].id===save.gun)return GUNS[i];return GUNS[0];}
+function gunOwned(id){return id==='bolt'||!!(save.gOwn&&save.gOwn[id]);}
+function gunDef(){for(var i=0;i<GUNS.length;i++)if(GUNS[i].id===save.gun&&gunOwned(GUNS[i].id))return GUNS[i];return GUNS[0];}
 function paintedDrone(){var b=droneDef(save.drone);if(!save.paint)return b;var o={};for(var k in b)o[k]=b[k];o.col=save.paint;return o;}
 function droneDef(id){for(var i=0;i<DRONES.length;i++)if(DRONES[i].id===id&&(save.dOwn[id]||id==='std'))return DRONES[i];return DRONES[0];}
 function modDef(id){for(var i=0;i<MODS.length;i++)if(MODS[i].id===id)return MODS[i];return null;}
@@ -1596,7 +1603,7 @@ function setPause(v){
   if(v){keys={};boostHeld=false;fireHeld=false;fireEl.classList.remove('on');boostEl.classList.remove('on');joy.active=false;joy.x=0;joy.y=0;}
 }
 function startGame(){
-  DUEL=DUELP;DUELP=null;TEAM=TEAMP;TEAMP=null;
+  DUEL=DUELP;DUELP=null;TEAM=TEAMP;TEAMP=null;ATK=ATKP&&!ARENA&&!ISLE&&!TRN&&!LV&&!RIV;ATKP=false;
   refreshPLF();AUTO.on=false;AUTO.chg=false;autoBtn.classList.remove('on');autoBtn.textContent='掛機';
   paused=false;pauseEl.hidden=true;quitEl.hidden=false;
   RIV=RIV&&!LV;TRN=TRN&&!LV;ARENA=ARENA&&!LV&&!RIV&&!TRN;ISLE=ISLE&&!LV&&!RIV&&!TRN&&!ARENA;
@@ -1646,18 +1653,22 @@ document.getElementById('raceBtn').addEventListener('click',function(){if(window
 document.getElementById('isleBtn').addEventListener('click',function(){LV=null;RIV=false;TRN=false;ARENA=false;ISLE=true;achEv('isle');startGame();});
 var gunEl=document.getElementById('gunpick');
 function renderGuns(){
-  var box=document.getElementById('gunList');box.innerHTML='';
+  var box=document.getElementById('gunList');box.innerHTML='';document.getElementById('gunCoins').textContent=save.coins;
   GUNS.forEach(function(gn){
     var b=document.createElement('button');b.type='button';b.className='gbtn'+(save.gun===gn.id?' on':'');
     var n=document.createElement('b');n.textContent=gn.name+(save.gun===gn.id?'  ✓':'');
     var sm=document.createElement('small');sm.textContent=gn.desc+'  ·  射速 '+(1/gn.cd).toFixed(1)+' 發/秒  ·  秒傷約 '+Math.round(gn.dmg*gn.n/gn.cd);
-    b.appendChild(n);b.appendChild(sm);b.addEventListener('click',function(){save.gun=gn.id;persist();beep(600,0.06,'triangle',0.04);renderGuns();});
+    var own=gunOwned(gn.id);if(!own){n.textContent=gn.name+'  🔒 '+gn.price+' 金幣';b.style.opacity='.8';}
+    b.appendChild(n);b.appendChild(sm);b.addEventListener('click',function(){
+      if(!own){if(save.coins<gn.price){beep(200,0.12,'square',0.05);sm.textContent='金幣不足,還差 '+(gn.price-save.coins);return;}save.coins-=gn.price;save.gOwn[gn.id]=true;save.gun=gn.id;persist();fmtBest();beep(800,0.12,'triangle',0.06);renderGuns();return;}
+      save.gun=gn.id;persist();beep(600,0.06,'triangle',0.04);renderGuns();});
     box.appendChild(b);
   });
 }
 document.getElementById('arenaBtn').addEventListener('click',function(){menu.hidden=true;gunEl.hidden=false;renderGuns();document.getElementById('gunGo').focus();});
 document.getElementById('gunBack').addEventListener('click',function(){gunEl.hidden=true;menu.hidden=false;});
 document.getElementById('gunGo').addEventListener('click',function(){gunEl.hidden=true;LV=null;RIV=false;TRN=false;ISLE=false;ARENA=true;startGame();});
+document.getElementById('gunAtk').addEventListener('click',function(){gunEl.hidden=true;LV=null;RIV=false;TRN=false;ISLE=false;ARENA=false;ATKP=true;startGame();});
 document.getElementById('start').addEventListener('click',function(){LV=null;RIV=false;TRN=false;ISLE=false;ARENA=false;startGame();});
 document.getElementById('rivBtn').addEventListener('click',function(){LV=null;RIV=true;TRN=false;ISLE=false;ARENA=false;startGame();});
 quitEl.addEventListener('click',function(){setPause(true);document.getElementById('resume').focus();});
@@ -2987,14 +2998,15 @@ function bossStep(dt){
     }
   }
 }
-function hitSentry(se,idx){
+function hitSentry(se,idx,mult){
   var dmg1=1;if(has('crit')&&Math.random()*100<mv('crit')){dmg1=2;pop('暴擊!',COL.amber,se.x,se.y-24,0);}
   if(se.boss&&has('slayer'))dmg1*=mv('slayer');
+  dmg1*=(mult||1);
   se.hp=(se.hp||4)-dmg1;
   se.frz=Math.max(se.frz||0,0.35);
   emit(se.x,se.y,8,COL.red,160,0.4,2);beep(520,0.05,'square',0.03);
   if(se.hp<=0){
-    G.sentries.splice(idx,1);G.kills++;var bm2=(has('bounty')?mv('bounty'):1)*mfx('bounty'),bs2=Math.round((se.boss?500:30)*bm2),bc2=Math.round((se.boss?60:10)*bm2);G.score+=bs2;bc2=pcoin(bc2);G.coins+=bc2;save.coins=Math.min(COIN_MAX,save.coins+(bc2));if(has('siphon'))G.bat=Math.min(G.st.maxBat,G.bat+mv('siphon'));persist();if(!se.boss)G.respawn.push(TRN?2:8);G.coinBump=1;pop('+'+bs2+' 分',COL.text,se.x,se.y,0);pop('+'+bc2+' 金幣',COL.amber,se.x,se.y,26);
+    G.sentries.splice(idx,1);G.kills++;var bm2=(has('bounty')?mv('bounty'):1)*mfx('bounty'),bs2=Math.round((se.boss?500:30)*bm2),bc2=Math.round((se.boss?60:10)*bm2);G.score+=bs2;bc2=pcoin(bc2);G.coins+=bc2;save.coins=Math.min(COIN_MAX,save.coins+(bc2));if(has('siphon'))G.bat=Math.min(G.st.maxBat,G.bat+mv('siphon'));persist();if(!se.boss)G.respawn.push(TRN?2:(ATK?3:8));G.coinBump=1;pop('+'+bs2+' 分',COL.text,se.x,se.y,0);pop('+'+bc2+' 金幣',COL.amber,se.x,se.y,26);
     emit(se.x,se.y,40,COL.red,320,0.8,3);emit(se.x,se.y,16,COL.amber,240,0.6,3);
     beep(300,0.25,'sawtooth',0.06);say((se.boss?'擊敗 BOSS!  +':'擊落哨兵  +')+bs2+' 分  +'+bc2+' 金幣');checkLevel();
     if(se.boss){G.boss=null;G.bbolts=[];G.bossN++;G.nextBoss=G.kills+10;emit(se.x,se.y,80,COL.amber,420,1,4);ring(se.x,se.y,COL.amber,300,1);}
@@ -3226,7 +3238,7 @@ function update(dt){
       G.sentries.forEach(function(se2){var dd2=Math.hypot(se2.x-d.x,se2.y-d.y);if(dd2<tdist){tdist=dd2;tgt=se2;}});
       if(G.rv&&G.rv.stun<=0){var rd=Math.hypot(G.rv.x-d.x,G.rv.y-d.y);if(rd<tdist&&rd<420){tdist=rd;tgt=G.rv;}}
       if(tgt){var ax=tgt.x-d.x,ay=tgt.y-d.y,al2=Math.hypot(ax,ay)||1;fx=ax/al2;fy=ay/al2;}
-      if(G.ar){
+      if(G.ar||ATK){
         var gn=gunDef(),ba=Math.atan2(fy,fx);
         for(var gi=0;gi<gn.n;gi++){
           var ga=ba+(gn.n>1?(gi/(gn.n-1)-0.5)*gn.spread*2:(Math.random()-0.5)*gn.spread);
@@ -3234,7 +3246,7 @@ function update(dt){
           if(TEAM){var tb=G.bolts[G.bolts.length-1],tp={k:'tsh',x:Math.round(tb.x),y:Math.round(tb.y),vx:Math.round(tb.vx),vy:Math.round(tb.vy),life:tb.life};if(TEAM.host)window.__mpNet.bcast(tp);else window.__mpNet.sendTo(TEAM.hostId,tp);}
           if(DUEL){var lb=G.bolts[G.bolts.length-1];duelSend({k:'sh',x:Math.round(lb.x),y:Math.round(lb.y),vx:Math.round(lb.vx),vy:Math.round(lb.vy),life:lb.life});}
         }
-        G.fireMax=gn.cd*(has('rapid')?mv('rapid')/0.35:1);G.fireCd=G.fireMax;beep(gn.f,0.06,'square',0.03);
+        G.fireMax=gn.cd*(has('rapid')?mv('rapid')/0.35:1)*(G.od>0?0.5:1);G.fireCd=G.fireMax;beep(gn.f,0.06,'square',0.03);if(ATK)G.bat=Math.max(0,G.bat-gn.dmg*gn.n*0.012);
       }else{
       G.bolts.push({x:d.x+fx*20,y:d.y+fy*20,vx:fx*950+d.vx*0.3,vy:fy*950+d.vy*0.3,life:0.75});
       G.fireMax=(has('rapid')?mv('rapid'):0.35)*(G.od>0?0.5:1);G.fireCd=G.fireMax;G.bat=Math.max(0,G.bat-0.6);beep(900,0.06,'square',0.03);}
@@ -3246,7 +3258,7 @@ function update(dt){
       if(!gone&&evtShot(bl2.x,bl2.y))gone=true;
       if(!gone&&TEAM){var tf=tmHitTest(bl2);if(tf){tmDamage(tf,bl2.dmg||10);gone=true;}}
       if(!gone&&!TEAM&&G.rv&&G.rv.stun<=0&&Math.hypot(G.rv.x-bl2.x,G.rv.y-bl2.y)<30){if(G.ar)arHit(bl2.dmg||10);else rivalHit();gone=true;}
-      if(!gone)for(var sj2=0;sj2<G.sentries.length;sj2++){var se3=G.sentries[sj2];if(bl2.hits&&bl2.hits.indexOf(se3)>=0)continue;if(Math.hypot(se3.x-bl2.x,se3.y-bl2.y)<(se3.boss?50:28)){hitSentry(se3,sj2);if(has('pierce')&&(bl2.hits=bl2.hits||[]).push(se3)<mv('pierce')){}else gone=true;break;}}
+      if(!gone)for(var sj2=0;sj2<G.sentries.length;sj2++){var se3=G.sentries[sj2];if(bl2.hits&&bl2.hits.indexOf(se3)>=0)continue;if(Math.hypot(se3.x-bl2.x,se3.y-bl2.y)<(se3.boss?50:28)){hitSentry(se3,sj2,bl2.dmg?bl2.dmg/10:1);if(has('pierce')&&(bl2.hits=bl2.hits||[]).push(se3)<mv('pierce')){}else gone=true;break;}}
       if(gone)G.bolts.splice(bi2,1);else if(Math.random()<0.5)emit(bl2.x,bl2.y,1,G.dr.col,10,0.2,2);
     }
     for(var rj=G.respawn.length-1;rj>=0;rj--){G.respawn[rj]-=dt;if(G.respawn[rj]<=0){G.respawn.splice(rj,1);if(G.sentries.length<SENT_MAX)G.sentries.push(newSentry(d.x,d.y));}}
@@ -3588,7 +3600,7 @@ function drawHUD(){
   ctx.textAlign='center';ctx.font='600 15px Rajdhani,Noto Sans TC,sans-serif';ctx.letterSpacing='1.5px';
   ctx.fillStyle=G.carrying?COL.cyan:COL.amber;
   var dist=Math.round(Math.hypot(G.target.x-G.d.x,G.target.y-G.d.y)/10);
-  var obj=ARENA?('PvP  ·  第 '+G.ar.round+' 回合  ·  '+gunDef().name+'  ·  對手 '+dist+' 公尺'):ISLE?('休閒島  ·  '+(G.race?'競速檢查點 '+(G.race.i+1)+'/'+G.race.pts.length:poiName(G.target))+'  '+dist+' 公尺'):((G.carrying?'投遞':'取件')+'  '+dist+' 公尺   載貨 '+G.cargo.length+'/'+cap());
+  var obj=ATK?('獵殺模式  ·  '+gunDef().name+'  ·  擊落 '+G.kills):ARENA?('PvP  ·  第 '+G.ar.round+' 回合  ·  '+gunDef().name+'  ·  對手 '+dist+' 公尺'):ISLE?('休閒島  ·  '+(G.race?'競速檢查點 '+(G.race.i+1)+'/'+G.race.pts.length:poiName(G.target))+'  '+dist+' 公尺'):((G.carrying?'投遞':'取件')+'  '+dist+' 公尺   載貨 '+G.cargo.length+'/'+cap());
   if(G.carrying&&G.target.t0!==undefined)obj+='   極速加成 '+Math.max(0,Math.floor(100-(G.time-G.target.t0)*1.6));
   if(W<520){ctx.textAlign='left';ctx.fillText(obj,parseInt(getComputedStyle(document.body).paddingLeft)||16,y0+36);ctx.textAlign='center';}else ctx.fillText(obj,W/2,y0+18);
   ctx.letterSpacing='0px';
@@ -3979,7 +3991,7 @@ function drawExtras(){
     if(LV.kills){bar(pl,y+10*UIS,bw,6*UIS,G.kills/LV.kills*100,COL.red,'擊落  '+G.kills+' / '+LV.kills);y+=st;}
     if(G.timeLim){var tl=Math.ceil(G.timeLeft);bar(pl,y+10*UIS,bw,6*UIS,G.timeLeft/LV.time*100,G.timeLeft<LV.time*0.2?COL.red:COL.amber,'剩餘時間  '+Math.floor(tl/60)+':'+('0'+(tl%60)).slice(-2));y+=st;}
   }
-  if(G.boss){bar(pl,y+10*UIS,bw,6*UIS,G.boss.hp/G.boss.mhp*100,'#ff7a1a','BOSS  '+Math.max(0,G.boss.hp)+' / '+G.boss.mhp);y+=st;}
+  if(G.boss){bar(pl,y+10*UIS,bw,6*UIS,G.boss.hp/G.boss.mhp*100,'#ff7a1a','BOSS  '+Math.max(0,Math.ceil(G.boss.hp))+' / '+G.boss.mhp);y+=st;}
   else if(bossOK()){bar(pl,y+10*UIS,bw,6*UIS,Math.max(0,G.kills-(G.nextBoss-10))/10*100,COL.muted,'下一隻 BOSS  '+G.kills+' / '+G.nextBoss);y+=st;}
   var boosting=G.nitro>0||sp>380*G.st.speedMul*GEARS[G.gear-1].spd;
   bar(pl,y+10*UIS,bw,6*UIS,sp/(640*G.st.speedMul)*100,boosting?COL.amber:ACC,'速度  '+Math.round(sp/10)+' 公尺/秒'+(G.nitro>0?'  氮氣':''));y+=st;
@@ -4079,13 +4091,14 @@ catch(e){setInterval(bgTick,500);}
 resize();
 init3D();applyView();
 requestAnimationFrame(function(t){last=t;frame(t);});
-window.__rotor={get G(){return G;},get state(){return state;},get key(){return MAP.id+(ISLE?'i':ARENA?'a':TRN?'t':LV?'l'+campIdx:'');},get mode(){return ARENA?(TEAM?'雙打':DUEL?'單挑':'競技場'):ISLE?'休閒島':TRN?'訓練場':LV?'闖關':RIV?'對戰':MAP.name;},start:startGame};
+window.__rotor={get G(){return G;},get state(){return state;},get key(){return MAP.id+(ISLE?'i':ARENA?'a':TRN?'t':LV?'l'+campIdx:'');},get mode(){return ATK?'獵殺':ARENA?(TEAM?'雙打':DUEL?'單挑':'競技場'):ISLE?'休閒島':TRN?'訓練場':LV?'闖關':RIV?'對戰':MAP.name;},start:startGame};
 })();
 </script>
 
 <script>
 (function(){
 var LOG=[
+ {v:'v99',d:'2026-12-01',t:['新增「武器店」:大廳的「武器店 · 競技場」可用金幣購買武器,新增 5 把槍(雙子星、三連發步槍、電漿砲、狙擊槍、風暴機砲),共 9 把;新增「獵殺模式」:用你選的槍打哨兵,哨兵 3 秒補一台、每 10 台出現 Boss,打槍耗電按威力計算']},
  {v:'v98',d:'2026-12-01',t:['賽車更好操作:方向鍵轉向改為漸進式(輕點微轉、按住才打滿);新增「操控輔助」(預設開,可在賽車場選單關閉),抓地力提高、衝出賽道時會自動幫你修正方向;鏡頭會看向前進方向,看得到更遠的彎道;衝出賽道的減速也變輕,比較容易回到路面']},
  {v:'v97',d:'2026-12-01',t:['大廳排版調整:遊玩模式按鈕整齊排成 3 欄 × 2 列(手機 2 欄 × 3 列),不再有落單的按鈕,說明文字縮短,整個大廳不用捲動就能看完']},
  {v:'v96',d:'2026-12-01',t:['大廳新增「🏎 賽車場」:可選 4 條賽道(夜城環道、小鎮山路、大都會高速、港區碼頭)、改裝賽車(引擎/加速/操控/抓地/氮氣各 5 級,可換車身顏色),與 3 台電腦車比賽,依名次賺金幣']},
