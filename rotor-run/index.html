@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v100 · 2026-12-01</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v101 · 2026-12-03</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -869,6 +869,14 @@ window.__race={state:function(){return R;},open:function(){g('race').hidden=fals
     <button class="alt" id="edCancel" type="button" style="margin-top:10px">取消</button>
   </div>
 </div>
+<div class="overlay" id="craft" hidden role="dialog" aria-label="合成工坊">
+  <div class="card">
+    <div class="shophead"><h1>合成<span>工坊</span></h1><div class="coins"><span id="crScrap">0</span><small>零件</small></div></div>
+    <p class="sub" id="crInfo">擊落哨兵會掉零件,打倒 Boss 會掉晶片。用它們合成專屬裝備(合成後到「改裝」裝上)。</p>
+    <div class="items" id="crList"></div>
+    <button class="go" id="crBack" type="button" style="margin-top:12px">返回機庫</button>
+  </div>
+</div>
 <div class="overlay" id="gunpick" hidden role="dialog" aria-label="選擇武器">
   <div class="card">
     <div class="shophead"><h1>武器<span>店</span></h1><div class="coins"><span id="gunCoins">0</span><small>金幣</small></div></div>
@@ -906,6 +914,7 @@ window.__race={state:function(){return R;},open:function(){g('race').hidden=fals
     <div class="tabs"><button class="tab on" id="tabUp" type="button">升級</button><button class="tab" id="tabMod" type="button">模組</button><button class="tab" id="tabDrone" type="button">機體</button></div>
     <p class="sub" id="slotInfo" hidden></p>
     <div class="items" id="items"></div>
+    <button class="alt" id="craftBtn" type="button" style="margin-bottom:10px">🔧 合成裝備(用零件與晶片製作專屬裝備)</button>
     <button class="go" id="shopBack" type="button">返回</button>
   </div>
 </div>
@@ -1083,9 +1092,9 @@ var LEVELS=[
 var ACC='#3de0ff',UIS=1;
 function applyUi(){var r=document.documentElement.style;r.setProperty('--ui',String(settings.ui));r.setProperty('--cyan',settings.acc);ACC=settings.acc;UIS=settings.ui;}
 applyUi();
-var save={gOwn:{},coins:0,lv:{},own:{},equip:[],drone:'std',paint:'',gun:'bolt',dOwn:{std:true},partners:[],pOwn:{},slots:2,map:'night',camp:[],mlv:{},bag:{cube:0,pack:0,core:0},fish:{sm:0,md:0,lg:0,gd:0},fg:{rod:0,line:0,bait:0,luck:0,auto:0},meal:{food:'',drink:''}};
+var save={mat:{scrap:0,chip:0},gOwn:{},coins:0,lv:{},own:{},equip:[],drone:'std',paint:'',gun:'bolt',dOwn:{std:true},partners:[],pOwn:{},slots:2,map:'night',camp:[],mlv:{},bag:{cube:0,pack:0,core:0},fish:{sm:0,md:0,lg:0,gd:0},fg:{rod:0,line:0,bait:0,luck:0,auto:0},meal:{food:'',drink:''}};
 var COIN_MAX=9999,SENT_MAX=12;
-try{var sv=JSON.parse(localStorage.getItem('rotorrun.save')||'null');if(sv&&typeof sv==='object'){save.coins=Math.min(COIN_MAX,sv.coins|0);save.gOwn=(sv.gOwn&&typeof sv.gOwn==='object')?sv.gOwn:{};save.lv=sv.lv||{};save.own=sv.own||{};save.equip=Array.isArray(sv.equip)?sv.equip:[];save.drone=typeof sv.drone==='string'?sv.drone:'std';save.gun=(typeof sv.gun==='string')?sv.gun:'bolt';save.paint=(typeof sv.paint==='string'&&/^#[0-9a-fA-F]{6}$/.test(sv.paint))?sv.paint:'';save.dOwn=sv.dOwn||{};save.dOwn.std=true;save.pOwn=(sv.pOwn&&typeof sv.pOwn==='object')?sv.pOwn:{};save.partners=Array.isArray(sv.partners)?sv.partners.filter(function(x){return typeof x==='string';}):((typeof sv.partner==='string'&&sv.partner)?[sv.partner]:[]);save.slots=Math.max(2,Math.min(5,(sv.slots|0)||2));save.map=MAP.id;save.camp=Array.isArray(sv.camp)?sv.camp.map(function(x){return x|0;}):[];save.mlv=(sv.mlv&&typeof sv.mlv==='object')?sv.mlv:{};
+try{var sv=JSON.parse(localStorage.getItem('rotorrun.save')||'null');if(sv&&typeof sv==='object'){save.coins=Math.min(COIN_MAX,sv.coins|0);save.gOwn=(sv.gOwn&&typeof sv.gOwn==='object')?sv.gOwn:{};save.mat={scrap:Math.max(0,Math.min(999,(sv.mat&&sv.mat.scrap)|0)),chip:Math.max(0,Math.min(999,(sv.mat&&sv.mat.chip)|0))};save.lv=sv.lv||{};save.own=sv.own||{};save.equip=Array.isArray(sv.equip)?sv.equip:[];save.drone=typeof sv.drone==='string'?sv.drone:'std';save.gun=(typeof sv.gun==='string')?sv.gun:'bolt';save.paint=(typeof sv.paint==='string'&&/^#[0-9a-fA-F]{6}$/.test(sv.paint))?sv.paint:'';save.dOwn=sv.dOwn||{};save.dOwn.std=true;save.pOwn=(sv.pOwn&&typeof sv.pOwn==='object')?sv.pOwn:{};save.partners=Array.isArray(sv.partners)?sv.partners.filter(function(x){return typeof x==='string';}):((typeof sv.partner==='string'&&sv.partner)?[sv.partner]:[]);save.slots=Math.max(2,Math.min(5,(sv.slots|0)||2));save.map=MAP.id;save.camp=Array.isArray(sv.camp)?sv.camp.map(function(x){return x|0;}):[];save.mlv=(sv.mlv&&typeof sv.mlv==='object')?sv.mlv:{};
   (function(){var rf=0,lc=save.lv.charger|0;for(var q=0;q<lc;q++)rf+=Math.round(80*Math.pow(1.7,q));if(save.own.coil)rf+=160;if(save.mlv.coil)rf+=(save.mlv.coil>=2?144:0)+(save.mlv.coil>=3?240:0);
     if(lc||save.own.coil||save.mlv.coil){save.coins=Math.min(COIN_MAX,save.coins+(rf));delete save.lv.charger;delete save.own.coil;delete save.mlv.coil;save.equip=save.equip.filter(function(x){return x!=='coil';});try{localStorage.setItem('rotorrun.save',JSON.stringify(save));}catch(e){}}})();if(sv.bag&&typeof sv.bag==='object'){['cube','pack','core'].forEach(function(k){save.bag[k]=Math.max(0,Math.min(99,sv.bag[k]|0));});}
   if(sv.fish&&typeof sv.fish==='object'){['sm','md','lg','gd'].forEach(function(k){save.fish[k]=Math.max(0,Math.min(99,sv.fish[k]|0));});}
@@ -1130,10 +1139,14 @@ var MODS=[
   {id:'slayer',name:'屠龍彈',type:'passive',cost:280,desc:'電擊對 Boss 的傷害變成 2 倍。'},
   {id:'thrift',name:'節能引擎',type:'passive',cost:220,desc:'飛行耗電減少 10%。'},
   {id:'overdrive',name:'超載模式',type:'active',cost:280,cd:25,desc:'5 秒內電擊射速加倍。冷卻 25 秒。'},
+  {id:'alloy',name:'合金護甲',craft:true,type:'passive',cost:0,desc:'【合成裝備】所有受到的耗電傷害減少 35%。'},
+  {id:'overclock',name:'超頻核心',craft:true,type:'passive',cost:0,desc:'【合成裝備】所有槍枝與電擊的射速提高 25%。'},
+  {id:'scanner',name:'拾荒晶片',craft:true,type:'passive',cost:0,desc:'【合成裝備】擊落哨兵的金幣 +40%,零件掉落率提高。'},
+  {id:'phoenix',name:'鳳凰核心',craft:true,type:'active',cost:0,cd:80,desc:'【合成裝備】回復 60% 電量,並獲得 3 秒無敵。冷卻 80 秒。'},
   {id:'railgun',name:'電磁砲',type:'active',cost:320,cd:30,desc:'朝前方 900 px 內發射貫穿光束,直線上所有哨兵(含 Boss)受到 6 發電擊的傷害。冷卻 30 秒。'}
 ];
 // 模組等級 1~3:各級數值與說明
-var MV={magnet:[92,115,140],radar:[900,1300,1800],solar:[0.4,0.7,1],express:[1.3,1.45,1.6],shield:[25,18,12],emp:[4,5.5,7],blink:[240,320,400],bumper:[0.4,0.3,0.2],recov:[10,16,22],gold:[1.5,1.75,2],nitro:[3,4,5],slow:[6,8,10],cell:[25,35,45],bounty:[2,2.5,3],rapid:[0.23,0.19,0.15],pierce:[2,3,4],siphon:[8,12,16],wide:[1.25,1.4,1.55],light:[1.08,1.12,1.16],lightA:[1.15,1.22,1.3],storm:[2,3,4],phase:[3,4,5],cargo:[1,2,3],lock:[34,26,18],jam:[2,3,4],armor:[0.85,0.75,0.65],crit:[20,30,40],slayer:[2,3,4],thrift:[0.9,0.85,0.8],overdrive:[5,7,9],railgun:[6,9,12]};
+var MV={magnet:[92,115,140],radar:[900,1300,1800],solar:[0.4,0.7,1],express:[1.3,1.45,1.6],shield:[25,18,12],emp:[4,5.5,7],blink:[240,320,400],bumper:[0.4,0.3,0.2],recov:[10,16,22],gold:[1.5,1.75,2],nitro:[3,4,5],slow:[6,8,10],cell:[25,35,45],bounty:[2,2.5,3],rapid:[0.23,0.19,0.15],pierce:[2,3,4],siphon:[8,12,16],wide:[1.25,1.4,1.55],light:[1.08,1.12,1.16],lightA:[1.15,1.22,1.3],storm:[2,3,4],phase:[3,4,5],cargo:[1,2,3],lock:[34,26,18],jam:[2,3,4],armor:[0.85,0.75,0.65],crit:[20,30,40],slayer:[2,3,4],thrift:[0.9,0.85,0.8],overdrive:[5,7,9],railgun:[6,9,12],alloy:[0.65,0.65,0.65],overclock:[0.8,0.8,0.8],scanner:[1.4,1.4,1.4],phoenix:[60,60,60]};
 var MVT={magnet:['觸發範圍(px)','magnet'],radar:['雷達距離(px)','radar'],solar:['每秒回電(%)','solar'],express:['分數與金幣倍率','express'],shield:['充能秒數','shield'],emp:['凍結秒數','emp'],blink:['瞬移距離(px)','blink'],bumper:['撞擊耗電倍率','bumper'],recov:['送達回電(%)','recov'],gold:['金幣倍率','gold'],nitro:['持續秒數','nitro'],slow:['減速秒數','slow'],cell:['回復電量(%)','cell'],bounty:['擊落獎勵倍率','bounty'],rapid:['電擊間隔(秒)','rapid'],pierce:['貫穿台數','pierce'],siphon:['擊落回電(%)','siphon'],wide:['視角倍率','wide'],light:['極速倍率','light'],storm:['電擊發數','storm'],phase:['無敵秒數','phase'],cargo:['載貨量 +','cargo'],lock:['被搶接觸範圍(px)','lock'],jam:['暈眩秒數','jam'],armor:['受傷倍率','armor'],crit:['暴擊機率(%)','crit'],slayer:['對 Boss 傷害倍率','slayer'],thrift:['耗電倍率','thrift'],overdrive:['持續秒數','overdrive'],railgun:['電擊發數','railgun']};
 function ml(id){return Math.max(1,Math.min(3,(save.mlv[id]|0)||1));}
 function mv(k,id){return MV[k][ml(id||k)-1];}
@@ -1406,9 +1419,12 @@ var GUNS=[
   {id:'burst',name:'三連發步槍',desc:'一次 3 發、每發 9 傷害,中距離很準。',dmg:9,cd:0.65,spd:1150,life:0.7,n:3,spread:0.05,f:760,price:350},
   {id:'plasma',name:'電漿砲',desc:'每發 22 傷害,彈速慢但威力大,射程長。',dmg:22,cd:0.9,spd:720,life:1.0,n:1,spread:0,f:300,price:600},
   {id:'sniper',name:'狙擊槍',desc:'每發 48 傷害,極快極遠,裝填很慢。',dmg:48,cd:1.9,spd:2200,life:0.75,n:1,spread:0,f:520,price:900},
+  {id:'void',name:'虛空炮',craft:true,desc:'【合成裝備】一次 3 發、每發 16 傷害,貫穿感十足的重型三連射。',dmg:16,cd:0.5,spd:1300,life:0.8,n:3,spread:0.12,f:420},
   {id:'storm',name:'風暴機砲',desc:'每發 3 傷害,射速極高的彈幕,彈道散佈。',dmg:3,cd:0.06,spd:1050,life:0.55,n:1,spread:0.2,f:1300,price:1000}
 ];
 function gunOwned(id){return id==='bolt'||!!(save.gOwn&&save.gOwn[id]);}
+var MATS=[{id:'scrap',name:'零件'},{id:'chip',name:'晶片'}];
+function addMat(id,n){save.mat[id]=Math.min(999,(save.mat[id]|0)+n);}
 function gunDef(){for(var i=0;i<GUNS.length;i++)if(GUNS[i].id===save.gun&&gunOwned(GUNS[i].id))return GUNS[i];return GUNS[0];}
 function paintedDrone(){var b=droneDef(save.drone);if(!save.paint)return b;var o={};for(var k in b)o[k]=b[k];o.col=save.paint;return o;}
 function droneDef(id){for(var i=0;i<DRONES.length;i++)if(DRONES[i].id===id&&(save.dOwn[id]||id==='std'))return DRONES[i];return DRONES[0];}
@@ -1634,7 +1650,7 @@ function renderLobby(){
   var st=0;for(var i=0;i<LEVELS.length;i++)st+=(save.camp[i]|0);
   g('lbBest').textContent=bestScore>0?bestScore:'—';
   g('lbStars').textContent=st+' / '+(LEVELS.length*3);
-  g('lbBag').textContent='方塊 '+save.bag.cube+' · 電池 '+save.bag.pack+' · 電芯 '+save.bag.core;
+  g('lbBag').textContent='方塊 '+save.bag.cube+' · 電池 '+save.bag.pack+' · 電芯 '+save.bag.core+' · 零件 '+save.mat.scrap+' · 晶片 '+save.mat.chip;
   g('lbMap').textContent=MAP.name+' · '+DIFFS[settings.diff].name;
   g('lbCampSub').textContent='星數 '+st+' / '+(LEVELS.length*3);
   g('lbMapSub').textContent='目前:'+MAP.name;
@@ -1734,6 +1750,38 @@ function endGame(reason){
 }
 document.getElementById('raceBtn').addEventListener('click',function(){if(window.__race)window.__race.open();});
 document.getElementById('isleBtn').addEventListener('click',function(){LV=null;RIV=false;TRN=false;ARENA=false;ISLE=true;achEv('isle');startGame();});
+var CRAFT=[
+  {id:'chip',kind:'mat',name:'晶片',desc:'把零件壓縮成晶片(Boss 也會掉)。',need:{scrap:15}},
+  {id:'scanner',kind:'mod',need:{scrap:20,chip:1}},
+  {id:'alloy',kind:'mod',need:{scrap:25,chip:2}},
+  {id:'overclock',kind:'mod',need:{scrap:30,chip:3}},
+  {id:'phoenix',kind:'mod',need:{scrap:40,chip:4},bag:{core:2}},
+  {id:'void',kind:'gun',need:{scrap:50,chip:5}}
+];
+function crNeedTxt(r){var a=[];Object.keys(r.need).forEach(function(k){a.push((k==='scrap'?'零件':'晶片')+' '+r.need[k]);});if(r.bag)Object.keys(r.bag).forEach(function(k){a.push(bagDef(k).name+' '+r.bag[k]);});return a.join(' + ');}
+function crCan(r){for(var k in r.need)if((save.mat[k]|0)<r.need[k])return false;if(r.bag)for(var b in r.bag)if((save.bag[b]|0)<r.bag[b])return false;return true;}
+function crOwned(r){return r.kind==='mod'?!!save.own[r.id]:r.kind==='gun'?!!(save.gOwn&&save.gOwn[r.id]):false;}
+function renderCraft(msg){
+  var box=document.getElementById('crList');box.innerHTML='';document.getElementById('crScrap').textContent=save.mat.scrap;
+  document.getElementById('crInfo').textContent=msg||('零件 '+save.mat.scrap+' · 晶片 '+save.mat.chip+'。擊落哨兵掉零件,打倒 Boss 掉晶片。合成的裝備到「改裝」裝上,武器到武器店選用。');
+  CRAFT.forEach(function(r){
+    var def=r.kind==='mod'?modDef(r.id):r.kind==='gun'?GUNS.filter(function(x){return x.id===r.id;})[0]:null;
+    var name=def?def.name:r.name,desc=def?def.desc:r.desc,owned=crOwned(r);
+    var it=document.createElement('div');it.className='item';
+    var h=document.createElement('h3');h.textContent=name+(owned?'  ✓ 已擁有':'');
+    var p=document.createElement('p');p.textContent=desc+'  ·  需要:'+crNeedTxt(r);
+    var b=document.createElement('button');b.type='button';b.className='buy';b.textContent=owned?'已合成':'合成';b.disabled=owned||!crCan(r);
+    b.addEventListener('click',function(){
+      if(owned||!crCan(r))return;
+      for(var k in r.need)save.mat[k]-=r.need[k];if(r.bag)for(var bb in r.bag)save.bag[bb]-=r.bag[bb];
+      if(r.kind==='mat'){addMat(r.id,1);}else if(r.kind==='mod')save.own[r.id]=true;else{save.gOwn[r.id]=true;}
+      persist();fmtBest();beep(700,0.12,'triangle',0.06);setTimeout(function(){beep(1000,0.18,'triangle',0.06);},100);renderCraft('合成成功:'+name);
+    });
+    it.appendChild(h);it.appendChild(b);it.appendChild(p);box.appendChild(it);
+  });
+}
+document.getElementById('craftBtn').addEventListener('click',function(){shop.hidden=true;document.getElementById('craft').hidden=false;renderCraft();});
+document.getElementById('crBack').addEventListener('click',function(){document.getElementById('craft').hidden=true;shop.hidden=false;renderShop();});
 var gunEl=document.getElementById('gunpick');
 function renderGuns(){
   var box=document.getElementById('gunList');box.innerHTML='';document.getElementById('gunCoins').textContent=save.coins;
@@ -1741,8 +1789,9 @@ function renderGuns(){
     var b=document.createElement('button');b.type='button';b.className='gbtn'+(save.gun===gn.id?' on':'');
     var n=document.createElement('b');n.textContent=gn.name+(save.gun===gn.id?'  ✓':'');
     var sm=document.createElement('small');sm.textContent=gn.desc+'  ·  射速 '+(1/gn.cd).toFixed(1)+' 發/秒  ·  秒傷約 '+Math.round(gn.dmg*gn.n/gn.cd);
-    var own=gunOwned(gn.id);if(!own){n.textContent=gn.name+'  🔒 '+gn.price+' 金幣';b.style.opacity='.8';}
+    var own=gunOwned(gn.id);if(!own){n.textContent=gn.name+(gn.craft?'  🔒 需在合成工坊製作':'  🔒 '+gn.price+' 金幣');b.style.opacity='.8';}
     b.appendChild(n);b.appendChild(sm);b.addEventListener('click',function(){
+      if(!own&&gn.craft){sm.textContent='這把槍只能在「機庫商店 → 合成裝備」製作';return;}
       if(!own){if(save.coins<gn.price){beep(200,0.12,'square',0.05);sm.textContent='金幣不足,還差 '+(gn.price-save.coins);return;}save.coins-=gn.price;save.gOwn[gn.id]=true;save.gun=gn.id;persist();fmtBest();beep(800,0.12,'triangle',0.06);renderGuns();return;}
       save.gun=gn.id;persist();beep(600,0.06,'triangle',0.04);renderGuns();});
     box.appendChild(b);
@@ -2553,6 +2602,7 @@ function renderMods(){
   var box=document.getElementById('items');box.innerHTML='';
   MODS.forEach(function(m){
     if(m===MODS[0])addSlotRow();
+    if(m.craft)return;
     var owned=!!save.own[m.id],eq=save.equip.indexOf(m.id)>=0;
     var it=document.createElement('div');it.className='item';
     var h=document.createElement('h3');h.textContent=m.name;
@@ -3089,7 +3139,7 @@ function hitSentry(se,idx,mult){
   se.frz=Math.max(se.frz||0,0.35);
   emit(se.x,se.y,8,COL.red,160,0.4,2);beep(520,0.05,'square',0.03);
   if(se.hp<=0){
-    G.sentries.splice(idx,1);G.kills++;var bm2=(has('bounty')?mv('bounty'):1)*mfx('bounty'),bs2=Math.round((se.boss?500:30)*bm2),bc2=Math.round((se.boss?60:10)*bm2);G.score+=bs2;bc2=pcoin(bc2);G.coins+=bc2;save.coins=Math.min(COIN_MAX,save.coins+(bc2));if(has('siphon'))G.bat=Math.min(G.st.maxBat,G.bat+mv('siphon'));persist();if(!se.boss)G.respawn.push(TRN?2:(ATK?3:8));G.coinBump=1;pop('+'+bs2+' 分',COL.text,se.x,se.y,0);pop('+'+bc2+' 金幣',COL.amber,se.x,se.y,26);
+    G.sentries.splice(idx,1);G.kills++;var bm2=(has('bounty')?mv('bounty'):1)*mfx('bounty'),bs2=Math.round((se.boss?500:30)*bm2),bc2=Math.round((se.boss?60:10)*bm2*(has('scanner')?mv('scanner'):1));var dm=se.boss?10:(Math.random()<(has('scanner')?0.85:0.6)?(ATK?2:1):0);if(!TRN){if(dm){addMat('scrap',dm);pop('+'+dm+' 零件',COL.cyan,se.x,se.y,52);}if(se.boss){addMat('chip',1);pop('+1 晶片',COL.cyan,se.x,se.y,78);}}G.score+=bs2;bc2=pcoin(bc2);G.coins+=bc2;save.coins=Math.min(COIN_MAX,save.coins+(bc2));if(has('siphon'))G.bat=Math.min(G.st.maxBat,G.bat+mv('siphon'));persist();if(!se.boss)G.respawn.push(TRN?2:(ATK?3:8));G.coinBump=1;pop('+'+bs2+' 分',COL.text,se.x,se.y,0);pop('+'+bc2+' 金幣',COL.amber,se.x,se.y,26);
     emit(se.x,se.y,40,COL.red,320,0.8,3);emit(se.x,se.y,16,COL.amber,240,0.6,3);
     beep(300,0.25,'sawtooth',0.06);say((se.boss?'擊敗 BOSS!  +':'擊落哨兵  +')+bs2+' 分  +'+bc2+' 金幣');checkLevel();
     if(se.boss){G.boss=null;G.bbolts=[];G.bossN++;G.nextBoss=G.kills+10;emit(se.x,se.y,80,COL.amber,420,1,4);ring(se.x,se.y,COL.amber,300,1);}
@@ -3100,6 +3150,7 @@ function ruleCat(){return ARENA?null:ISLE?'isle':TRN?'trn':LV?'lv':RIV?'riv':'fr
 function ruleOff(k){var c=ruleCat(),R0=window.__roomRules;return !!(c&&R0&&R0[c]&&R0[c][k]===0);}
 var ruleMsgT=0;
 function hurt(a){
+  if(has('alloy'))a*=mv('alloy');
   if(has('armor'))a*=mv('armor');
   if(ruleOff('dmg'))return false;
   if(has('shield')&&G.shieldReady){G.shieldReady=false;G.shieldT=mv('shield');emit(G.d.x,G.d.y,24,COL.cyan,260,0.6,3);beep(900,0.18,'triangle',0.06);say('護盾擋下了一次攻擊');pop('護盾!',COL.cyan,G.d.x,G.d.y,0);ring(G.d.x,G.d.y,COL.cyan,120,0.5);return false;}
@@ -3151,6 +3202,8 @@ function useMod(i,ix,iy,len){
     }
     for(var rq=0;rq<45;rq++){var rl=rq*20;particles.push({x:d.x+ca*rl,y:d.y+sa*rl,vx:-sa*60,vy:ca*60,life:0.5,max:0.5,c:COL.cyan,s:4});}
     beep(110,0.4,'sawtooth',0.07);shake=Math.max(shake,0.3);say(rh?'電磁砲:命中 '+rh+' 個目標':'電磁砲已發射');
+  }else if(id==='phoenix'){
+    G.bat=Math.min(G.st.maxBat,G.bat+G.st.maxBat*mv('phoenix')/100);G.inv=Math.max(G.inv,3);G.shieldT=Math.max(G.shieldT||0,0);emit(d.x,d.y,40,COL.amber,300,0.8,4);ring(d.x,d.y,COL.amber,260,0.8);beep(520,0.3,'triangle',0.07);say('鳳凰核心:電量回復,3 秒無敵');
   }else if(id==='cell'){
     G.bat=Math.min(G.st.maxBat,G.bat+G.st.maxBat*mv('cell')/100);emit(d.x,d.y,24,COL.green,240,0.7,3);beep(700,0.2,'triangle',0.06);say('應急電池:+'+mv('cell')+'% 電量');
   }else if(id==='blink'){
@@ -3160,7 +3213,7 @@ function useMod(i,ix,iy,len){
     d.vx=dx*340;d.vy=dy*340;
     beep(780,0.12,'square',0.04);
   }
-  var RG={emp:[COL.cyan,420],storm:[COL.amber,450],slow:[COL.amber,520],jam:[COL.cyan,520],nitro:[COL.amber,130],phase:[COL.cyan,130],cell:[COL.green,130],blink:[COL.cyan,90],overdrive:[COL.amber,130],railgun:[COL.cyan,110]}[id];
+  var RG={emp:[COL.cyan,420],storm:[COL.amber,450],slow:[COL.amber,520],jam:[COL.cyan,520],nitro:[COL.amber,130],phase:[COL.cyan,130],cell:[COL.green,130],blink:[COL.cyan,90],phoenix:[COL.amber,260],overdrive:[COL.amber,130],railgun:[COL.cyan,110]}[id];
   if(RG){ring(d.x,d.y,RG[0],RG[1],id==='storm'||id==='emp'||id==='slow'||id==='jam'?0.7:0.5);}
   G.cd[i]=mcd(id);
 }
@@ -3329,10 +3382,10 @@ function update(dt){
           if(TEAM){var tb=G.bolts[G.bolts.length-1],tp={k:'tsh',x:Math.round(tb.x),y:Math.round(tb.y),vx:Math.round(tb.vx),vy:Math.round(tb.vy),life:tb.life};if(TEAM.host)window.__mpNet.bcast(tp);else window.__mpNet.sendTo(TEAM.hostId,tp);}
           if(DUEL){var lb=G.bolts[G.bolts.length-1];duelSend({k:'sh',x:Math.round(lb.x),y:Math.round(lb.y),vx:Math.round(lb.vx),vy:Math.round(lb.vy),life:lb.life});}
         }
-        G.fireMax=gn.cd*(has('rapid')?mv('rapid')/0.35:1)*(G.od>0?0.5:1);G.fireCd=G.fireMax;beep(gn.f,0.06,'square',0.03);if(ATK)G.bat=Math.max(0,G.bat-gn.dmg*gn.n*0.012);
+        G.fireMax=gn.cd*(has('rapid')?mv('rapid')/0.35:1)*(G.od>0?0.5:1)*(has('overclock')?mv('overclock'):1);G.fireCd=G.fireMax;beep(gn.f,0.06,'square',0.03);if(ATK)G.bat=Math.max(0,G.bat-gn.dmg*gn.n*0.012);
       }else{
       G.bolts.push({x:d.x+fx*20,y:d.y+fy*20,vx:fx*950+d.vx*0.3,vy:fy*950+d.vy*0.3,life:0.75});
-      G.fireMax=(has('rapid')?mv('rapid'):0.35)*(G.od>0?0.5:1);G.fireCd=G.fireMax;G.bat=Math.max(0,G.bat-0.6);beep(900,0.06,'square',0.03);}
+      G.fireMax=(has('rapid')?mv('rapid'):0.35)*(G.od>0?0.5:1)*(has('overclock')?mv('overclock'):1);G.fireCd=G.fireMax;G.bat=Math.max(0,G.bat-0.6);beep(900,0.06,'square',0.03);}
     }
     for(var bi2=G.bolts.length-1;bi2>=0;bi2--){
       var bl2=G.bolts[bi2];bl2.life-=dt;bl2.x+=bl2.vx*dt;bl2.y+=bl2.vy*dt;
@@ -4181,6 +4234,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v101',d:'2026-12-03',t:['新增「合成裝備」:擊落哨兵會掉零件、打倒 Boss 掉晶片(顯示在大廳背包列);在「機庫商店 → 合成裝備」用材料合成 4 件專屬裝備(拾荒晶片、合金護甲、超頻核心、鳳凰核心)與 1 把專屬槍「虛空炮」,也可把零件壓縮成晶片']},
  {v:'v100',d:'2026-12-01',t:['賽車新增「戰鬥賽車」攻擊模式與武器商店:賽車場可勾選「戰鬥賽車」,按 F / Enter 發射武器(手機有按鈕);5 種武器:機槍(免費)、追蹤飛彈、地雷、電磁脈衝、護盾,在賽車場的武器商店用金幣購買並裝備;電腦車也會攻擊,擊中對手每次另得 5 金幣(最多 30)']},
  {v:'v99',d:'2026-12-01',t:['新增「武器店」:大廳的「武器店 · 競技場」可用金幣購買武器,新增 5 把槍(雙子星、三連發步槍、電漿砲、狙擊槍、風暴機砲),共 9 把;新增「獵殺模式」:用你選的槍打哨兵,哨兵 3 秒補一台、每 10 台出現 Boss,打槍耗電按威力計算']},
  {v:'v98',d:'2026-12-01',t:['賽車更好操作:方向鍵轉向改為漸進式(輕點微轉、按住才打滿);新增「操控輔助」(預設開,可在賽車場選單關閉),抓地力提高、衝出賽道時會自動幫你修正方向;鏡頭會看向前進方向,看得到更遠的彎道;衝出賽道的減速也變輕,比較容易回到路面']},
