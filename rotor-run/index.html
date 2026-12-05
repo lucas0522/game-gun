@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v102 · 2026-12-05</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v103 · 2026-12-05</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -361,7 +361,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
       <dt>載貨</dt><dd>一次最多可載 3 件包裹(重型貨機 4 件)。地圖上同時有 3 個取件點(黃),每件包裹各有自己的投遞圈(藍),順路多拿幾件再一起送更有效率。</dd>
       <dt>對戰</dt><dd>「搶包裹對戰」有一台紅色對手無人機跟你搶包裹。誰先送滿目標件數就贏;碰到對方可以搶走他一件包裹,電擊能把對手打暈並讓它掉一件包裹。</dd>
       <dt>攻擊</dt><dd>按住 <span class="key">J</span> 發射電擊(觸控用「攻擊」鈕),會自動瞄準最近的哨兵。每發耗 0.6% 電量,哨兵挨 4 發會被擊落,擊落 +30 分、+10 金幣,8 秒後會有新的哨兵出現。</dd>
-      <dt>掛機</dt><dd>出勤中按 <span class="key">H</span> 或點上方「掛機」,無人機會沿街道自動取貨、送貨、射擊附近哨兵,電量低時自動使用背包。自己操作會取消;除了 PvP 競技場,其他地方都能用。切換到其他分頁或視窗時,掛機會繼續跑(飛行掛機與掛機釣魚)。在休閒島會自動挖寶藏點(掛機中不會觸發互動點)。</dd>
+      <dt>掛機</dt><dd>出勤中按 <span class="key">H</span> 或點上方「掛機」,無人機會沿街道自動取貨、送貨、射擊附近哨兵;闖關和獵殺模式需要擊落哨兵時,還會主動追擊哨兵。電量低時自動使用背包。自己操作會取消;除了 PvP 競技場,其他地方都能用。切換到其他分頁或視窗時,掛機會繼續跑(飛行掛機與掛機釣魚)。在休閒島會自動挖寶藏點(掛機中不會觸發互動點)。</dd>
       <dt>取貨 / 交貨</dt><dd>飛到貨物(黃色)的光圈內,畫面會提示「按 G 取貨」;載了貨之後飛進青色投遞圈,按 <span class="key">G</span> 交貨。觸控裝置會出現綠色的「取貨 / 交貨」按鈕。磁鐵模組會加大感應範圍。</dd>
       <dt>目標</dt><dd>預設送滿 10 件貨就自動結束並獲得獎勵,可以在設定中修改。</dd>
       <dt>暫停</dt><dd>按 <span class="key">Esc</span> 或 <span class="key">P</span> 暫停,也可以點上方的「退出」。</dd>
@@ -1488,6 +1488,18 @@ function autoInput(d){
   if(chargers.length&&(G.bat<mx*0.3||AUTO.chg)){
     AUTO.chg=G.bat<mx*0.92;
     if(AUTO.chg)chargers.forEach(function(c){var dd=Math.abs(c.x-d.x)+Math.abs(c.y-d.y);if(dd<best){best=dd;T=c;}});
+  }
+  var hunting=false;
+  if(!T&&!ISLE&&!TRN&&!RIV){
+    // 依關卡目標行動:需要擊落哨兵時(闖關 / 獵殺模式),送貨目標完成或手上沒貨可送就去獵殺
+    var needK=LV?(G.kills<LV.kills):ATK,needD=LV?(G.deliv<LV.goal):!ATK;
+    if(needK&&(!needD||(!G.cargo.length&&!G.pkgs.length)||(G.boss&&LV))){
+      var hb=1e9;
+      G.sentries.forEach(function(se){if(se.dummy)return;var dd=Math.hypot(se.x-d.x,se.y-d.y)-(se.boss?200:0);if(dd<hb){hb=dd;T=se;}});
+      if(T){hunting=true;var hd=Math.hypot(T.x-d.x,T.y-d.y)||1;
+        if(hd<190)return {x:(d.x-T.x)/hd,y:(d.y-T.y)/hd};
+        if(hd<340)return {x:-d.vx*0.004,y:-d.vy*0.004};}
+    }
   }
   if(!T&&ISLE){
     (G.spots||[]).forEach(function(sp){if(sp.cd>0)return;var dd=Math.abs(sp.x-d.x)+Math.abs(sp.y-d.y);if(dd<best){best=dd;T=sp;}});
@@ -4234,6 +4246,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v103',d:'2026-12-05',t:['掛機的無人機會依關卡目標行動:要「擊落哨兵」的關卡(清除哨兵、夜間追擊、哨兵風暴、終極任務)與獵殺模式,送貨目標做完或手上沒貨可送時,會追最近的哨兵並保持距離射擊;Boss 出現時優先對付','送貨 + 擊殺都要的關卡:先送貨再去獵殺;電量低時仍會先去充電']},
  {v:'v102',d:'2026-12-05',t:['模組格子上限從 5 格增加到 8 格:在機庫商店可繼續購買第 6~8 格(1200 / 1800 / 2600 金幣);新增第 6~8 格快捷鍵 C、V、N(觸控可直接點畫面上的模組);格子多時畫面左下的模組列會自動縮小']},
  {v:'v101',d:'2026-12-03',t:['新增「合成裝備」:擊落哨兵會掉零件、打倒 Boss 掉晶片(顯示在大廳背包列);在「機庫商店 → 合成裝備」用材料合成 4 件專屬裝備(拾荒晶片、合金護甲、超頻核心、鳳凰核心)與 1 把專屬槍「虛空炮」,也可把零件壓縮成晶片']},
  {v:'v100',d:'2026-12-01',t:['賽車新增「戰鬥賽車」攻擊模式與武器商店:賽車場可勾選「戰鬥賽車」,按 F / Enter 發射武器(手機有按鈕);5 種武器:機槍(免費)、追蹤飛彈、地雷、電磁脈衝、護盾,在賽車場的武器商店用金幣購買並裝備;電腦車也會攻擊,擊中對手每次另得 5 金幣(最多 30)']},
