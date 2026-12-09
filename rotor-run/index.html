@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v103 · 2026-12-05</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v104 · 2026-12-09</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -1489,6 +1489,7 @@ function autoInput(d){
     AUTO.chg=G.bat<mx*0.92;
     if(AUTO.chg)chargers.forEach(function(c){var dd=Math.abs(c.x-d.x)+Math.abs(c.y-d.y);if(dd<best){best=dd;T=c;}});
   }
+  if(!T&&G.crates&&G.crates.length){var cb=760;G.crates.forEach(function(c){var dd=Math.hypot(c.x-d.x,c.y-d.y);if(dd<cb){cb=dd;T=c;}});}
   var hunting=false;
   if(!T&&!ISLE&&!TRN&&!RIV){
     // 依關卡目標行動:需要擊落哨兵時(闖關 / 獵殺模式),送貨目標完成或手上沒貨可送就去獵殺
@@ -1572,7 +1573,7 @@ function newSentry(avoidX,avoidY){
 function reset(){
   var s=inter(N>>1,N>>1);
   G={d:{x:s.x,y:s.y,vx:0,vy:0,ang:-Math.PI/2,spin:0},
-     bat:stats().maxBat,st:stats(),dr:paintedDrone(),eq:TRN?(trainEq||[]).slice(0,8):save.equip.filter(function(id){return save.own[id]&&modDef(id);}).slice(0,save.slots),cd:[0,0,0,0,0,0,0,0],nitro:0,goal:((LV||TRN||ISLE||ARENA)?0:(RIV?(settings.goal||10):settings.goal)),rv:null,pstealCd:0,mis:{},fast:false,steals:0,bagCd:0,timeLim:!!(LV&&LV.time),timeLeft:(LV&&LV.time)||0,bolts:[],fireCd:0,kills:0,respawn:[],pops:[],fx:[],mark:null,evt:null,actT:(TRN?6:22),acts:0,intro:RM?0:1.6,coinBump:0,gear:3,shieldReady:true,shieldT:0,coins:0,hull:100,score:0,deliv:0,time:0,inv:0,
+     bat:stats().maxBat,st:stats(),dr:paintedDrone(),eq:TRN?(trainEq||[]).slice(0,8):save.equip.filter(function(id){return save.own[id]&&modDef(id);}).slice(0,save.slots),cd:[0,0,0,0,0,0,0,0],nitro:0,goal:((LV||TRN||ISLE||ARENA)?0:(RIV?(settings.goal||10):settings.goal)),rv:null,pstealCd:0,mis:{},fast:false,steals:0,bagCd:0,timeLim:!!(LV&&LV.time),timeLeft:(LV&&LV.time)||0,bolts:[],fireCd:0,kills:0,respawn:[],crates:[],pops:[],fx:[],mark:null,evt:null,actT:(TRN?6:22),acts:0,intro:RM?0:1.6,coinBump:0,gear:3,shieldReady:true,shieldT:0,coins:0,hull:100,score:0,deliv:0,time:0,inv:0,
      carrying:false,target:null,cargo:[],pkgs:[],sentries:[],bbolts:[],boss:null,nextBoss:10,bossN:0,msg:'',msgT:0,over:false};
   for(var pq=0;pq<((ISLE||ARENA)?0:3);pq++)spawnPkg(s.x,s.y);
   if(ISLE){G.pois=[{kind:'fish',x:2*CELL,y:2*CELL},{kind:'food',x:(N-2)*CELL,y:2*CELL},{kind:'fish',x:(N-2)*CELL,y:(N-2)*CELL},{kind:'food',x:2*CELL,y:(N-2)*CELL},{kind:'gacha',x:3*CELL,y:3*CELL},{kind:'gull',x:1*CELL,y:2*CELL},{kind:'race',x:1*CELL,y:4*CELL},{kind:'rest',x:1*CELL,y:3*CELL},{kind:'train',x:2*CELL,y:3*CELL},{kind:'patrol',x:3*CELL,y:1*CELL}].map(function(p){p.armed=true;p.dwell=0;return p;});G.spots=[[2,1],[4,1],[3,2],[4,3],[1,1],[3,4]].map(function(c){return {x:c[0]*CELL,y:c[1]*CELL,cd:0};});G.race=null;}
@@ -2830,6 +2831,17 @@ function checkLevel(){
 }
 function cap(){return 3+(G.dr&&G.dr.id==='hauler'?1:0)+(has('cargo')?mv('cargo'):0)+mfx('cap')+(hasP('cart')?1:0);}
 function nearest(list,x,y){var b=null,bd=1e9;for(var i=0;i<list.length;i++){var q=Math.hypot(list[i].x-x,list[i].y-y);if(q<bd){bd=q;b=list[i];}}return b;}
+function openCrate(cr){
+  var d=G.d,b=cr.boss,out=[];
+  var coin=pcoin(b?300+Math.floor(Math.random()*301):40+Math.floor(Math.random()*81));
+  G.coins+=coin;save.coins=Math.min(COIN_MAX,save.coins+coin);out.push('+'+coin+' 金幣');
+  var sc=b?5+Math.floor(Math.random()*4):1+Math.floor(Math.random()*3);addMat('scrap',sc);out.push('+'+sc+' 零件');
+  if(b||Math.random()<0.12){addMat('chip',1);out.push('+1 晶片');}
+  if(b||Math.random()<0.5){var r=Math.random(),id=b?(r<0.4?'core':'pack'):(r<0.6?'cube':r<0.9?'pack':'core');addBag(id,1);out.push('+1 '+bagDef(id).name);}
+  persist();G.coinBump=1;G.score+=b?200:40;
+  pop('獎勵箱  '+out.join('  '),COL.amber,d.x,d.y-30,0);say((b?'BOSS 獎勵箱:':'獎勵箱:')+out.join('、'));
+  emit(cr.x,cr.y,b?50:26,COL.amber,260,0.8,3);ring(cr.x,cr.y,COL.amber,b?260:160,0.8);ring(cr.x,cr.y,COL.text,100,0.6);beep(880,0.12,'triangle',0.06);setTimeout(function(){beep(1175,0.15,'triangle',0.06);},90);
+}
 function spawnPkg(fx,fy){var p=pickSpot(700,fx,fy);G.pkgs.push({x:p.x,y:p.y});}
 function updTarget(){var d=G.d;G.carrying=G.cargo.length>0;G.target=(ARENA&&G.rv)?G.rv:(ISLE&&G.pois)?(G.race?G.race.pts[G.race.i]:nearest(G.pois,d.x,d.y)):((G.cargo.length?nearest(G.cargo,d.x,d.y):nearest(G.pkgs,d.x,d.y))||{x:d.x,y:d.y});}
 function losClear(ax,ay,bx,by){
@@ -3153,6 +3165,7 @@ function hitSentry(se,idx,mult){
   if(se.hp<=0){
     G.sentries.splice(idx,1);G.kills++;var bm2=(has('bounty')?mv('bounty'):1)*mfx('bounty'),bs2=Math.round((se.boss?500:30)*bm2),bc2=Math.round((se.boss?60:10)*bm2*(has('scanner')?mv('scanner'):1));var dm=se.boss?10:(Math.random()<(has('scanner')?0.85:0.6)?(ATK?2:1):0);if(!TRN){if(dm){addMat('scrap',dm);pop('+'+dm+' 零件',COL.cyan,se.x,se.y,52);}if(se.boss){addMat('chip',1);pop('+1 晶片',COL.cyan,se.x,se.y,78);}}G.score+=bs2;bc2=pcoin(bc2);G.coins+=bc2;save.coins=Math.min(COIN_MAX,save.coins+(bc2));if(has('siphon'))G.bat=Math.min(G.st.maxBat,G.bat+mv('siphon'));persist();if(!se.boss)G.respawn.push(TRN?2:(ATK?3:8));G.coinBump=1;pop('+'+bs2+' 分',COL.text,se.x,se.y,0);pop('+'+bc2+' 金幣',COL.amber,se.x,se.y,26);
     emit(se.x,se.y,40,COL.red,320,0.8,3);emit(se.x,se.y,16,COL.amber,240,0.6,3);
+    if(G.crates&&!TRN&&!ARENA&&!se.dummy&&(se.boss||Math.random()<0.2)){G.crates.push({x:se.x,y:se.y,t:se.boss?45:28,boss:!!se.boss});pop('掉落獎勵箱!',COL.amber,se.x,se.y,-26);ring(se.x,se.y,COL.amber,160,0.8);}
     beep(300,0.25,'sawtooth',0.06);say((se.boss?'擊敗 BOSS!  +':'擊落哨兵  +')+bs2+' 分  +'+bc2+' 金幣');checkLevel();
     if(se.boss){G.boss=null;G.bbolts=[];G.bossN++;G.nextBoss=G.kills+10;emit(se.x,se.y,80,COL.amber,420,1,4);ring(se.x,se.y,COL.amber,300,1);}
     else if(!G.boss&&G.kills>=G.nextBoss&&bossOK())spawnBoss();
@@ -3334,6 +3347,7 @@ function update(dt){
       if(!G.near&&G.cargo.length<cap())for(var np=0;np<G.pkgs.length;np++)if(Math.hypot(G.pkgs[np].x-d.x,G.pkgs[np].y-d.y)<magR){G.near={kind:'pick',x:G.pkgs[np].x,y:G.pkgs[np].y};break;}
     }
     actEl.classList.toggle('near',!!G.near);actEl.textContent=G.near&&G.near.kind==='drop'?'交貨':'取貨';
+    for(var cri=G.crates.length-1;cri>=0;cri--){var cr=G.crates[cri];cr.t-=dt;if(cr.t<=0){G.crates.splice(cri,1);continue;}if(Math.hypot(cr.x-d.x,cr.y-d.y)<magR+26){G.crates.splice(cri,1);openCrate(cr);}}
     for(var pi=G.pkgs.length-1;wantAct&&pi>=0&&G.cargo.length<cap();pi--){
       var pk=G.pkgs[pi];
       if(Math.hypot(pk.x-d.x,pk.y-d.y)<magR){
@@ -3507,6 +3521,17 @@ function drawWorld(vx0,vy0,vx1,vy1,cx,cy){
     ctx.fillStyle=COL.amber;ctx.fillRect(-14,-14,28,28);
     ctx.strokeStyle='#5a3b00';ctx.lineWidth=3;ctx.strokeRect(-14,-14,28,28);
     ctx.beginPath();ctx.moveTo(-14,0);ctx.lineTo(14,0);ctx.moveTo(0,-14);ctx.lineTo(0,14);ctx.stroke();
+    ctx.restore();
+  });
+  G.crates.forEach(function(t){
+    if(t.t<6&&Math.floor(t.t*6)%2)return;
+    var sz=t.boss?20:15;
+    ctx.save();ctx.translate(t.x,t.y+Math.sin(tAnim*4+t.x)*3);
+    ctx.globalAlpha=0.22;ctx.fillStyle=t.boss?'#ff7a1a':COL.amber;ctx.beginPath();ctx.arc(0,0,sz*3*pulse,0,6.283);ctx.fill();ctx.globalAlpha=1;
+    ctx.fillStyle=t.boss?'#ff9d4a':'#ffd24a';ctx.fillRect(-sz,-sz*0.75,sz*2,sz*1.5);
+    ctx.strokeStyle='#5a3b00';ctx.lineWidth=3;ctx.strokeRect(-sz,-sz*0.75,sz*2,sz*1.5);
+    ctx.beginPath();ctx.moveTo(-sz,-sz*0.15);ctx.lineTo(sz,-sz*0.15);ctx.stroke();
+    ctx.fillStyle='#5a3b00';ctx.fillRect(-3,-sz*0.35,6,sz*0.4);
     ctx.restore();
   });
   G.cargo.forEach(function(t){
@@ -3763,7 +3788,7 @@ function drawHUD(){
   G.sentries.forEach(function(s){mp(s.x,s.y,s.boss?'#ff7a1a':COL.red,s.boss?5:2.5);});
   if(ISLE&&G.pois)G.pois.forEach(function(p){mp(p.x,p.y,poiCol(p),4);});G.spots&&G.spots.forEach(function(sp){if(sp.cd<=0)mp(sp.x,sp.y,'#ffd24a',2.5);});
   if(!LV&&!ISLE){if(G.mark)mp(G.mark.x,G.mark.y,COL.pur,4);if(G.evt)G.evt.pts.forEach(function(p,i){if(!p.done&&(G.evt.kind!=='ring'||i===G.evt.i))mp(p.x,p.y,COL.pur,3.5);});}
-  G.pkgs.forEach(function(p){mp(p.x,p.y,COL.amber,3);});G.cargo.forEach(function(p){mp(p.x,p.y,COL.cyan,3.5);});
+  G.pkgs.forEach(function(p){mp(p.x,p.y,COL.amber,3);});G.cargo.forEach(function(p){mp(p.x,p.y,COL.cyan,3.5);});G.crates.forEach(function(p){mp(p.x,p.y,'#ffd24a',4);});
   if(G.rv)mp(G.rv.x,G.rv.y,COL.red,3.5);
   mp(G.d.x,G.d.y,COL.text,3);
   drawSlots();
@@ -4041,12 +4066,12 @@ function syncAll(){
     RU.crate.visible=R.cargo.length>0;RU.crate.scale.setScalar(1+0.3*(R.cargo.length-1));RU.shield.visible=false;
   }else if(rivalObj){dynGroup.remove(rivalObj);disposeObj(rivalObj);rivalObj=null;}
   // targets
-  var tl=[];G.pkgs.forEach(function(p){tl.push({x:p.x,y:p.y,drop:false});});G.cargo.forEach(function(p){tl.push({x:p.x,y:p.y,drop:true});});
+  var tl=[];G.pkgs.forEach(function(p){tl.push({x:p.x,y:p.y,drop:false});});G.cargo.forEach(function(p){tl.push({x:p.x,y:p.y,drop:true});});G.crates.forEach(function(p){tl.push({x:p.x,y:p.y,drop:false,col:p.boss?0xff7a1a:0xffe14a});});
   while(tPool.length<tl.length){var tg3=mkTarget();scene.add(tg3);tPool.push(tg3);}
   var pulse=1+Math.sin(tAnim*5)*0.08;
   tPool.forEach(function(g,i){
     if(i>=tl.length){g.visible=false;return;}
-    var it=tl[i],T=g.userData,tc=it.drop?0x3de0ff:0xffb020;g.visible=true;g.position.set(it.x,0,it.y);
+    var it=tl[i],T=g.userData,tc=it.col||(it.drop?0x3de0ff:0xffb020);g.visible=true;g.position.set(it.x,0,it.y);
     T.pillar.material.color.set(tc);T.ring.material.color.set(tc);T.disc.material.color.set(tc);T.ring2.material.color.set(tc);
     T.parcel.visible=!it.drop;T.ring2.visible=it.drop;
     T.parcel.rotation.y=tAnim*1.5;T.parcel.position.y=50+Math.sin(tAnim*3)*6;T.ring.scale.set(pulse,pulse,1);
@@ -4246,6 +4271,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v104',d:'2026-12-09',t:['新增獎勵箱:擊落哨兵有 20% 機率掉落獎勵箱,擊敗 BOSS 一定掉落(更大的 BOSS 獎勵箱)','飛過去就會自動撿取,箱子留存約 28 秒(BOSS 箱 45 秒),快消失時會閃爍;小地圖上有黃點','普通箱:金幣、零件,偶爾有能量道具與晶片;BOSS 箱:大量金幣與零件、1 個晶片、必有電池或超級電芯','掛機會自動去撿附近的獎勵箱']},
  {v:'v103',d:'2026-12-05',t:['掛機的無人機會依關卡目標行動:要「擊落哨兵」的關卡(清除哨兵、夜間追擊、哨兵風暴、終極任務)與獵殺模式,送貨目標做完或手上沒貨可送時,會追最近的哨兵並保持距離射擊;Boss 出現時優先對付','送貨 + 擊殺都要的關卡:先送貨再去獵殺;電量低時仍會先去充電']},
  {v:'v102',d:'2026-12-05',t:['模組格子上限從 5 格增加到 8 格:在機庫商店可繼續購買第 6~8 格(1200 / 1800 / 2600 金幣);新增第 6~8 格快捷鍵 C、V、N(觸控可直接點畫面上的模組);格子多時畫面左下的模組列會自動縮小']},
  {v:'v101',d:'2026-12-03',t:['新增「合成裝備」:擊落哨兵會掉零件、打倒 Boss 掉晶片(顯示在大廳背包列);在「機庫商店 → 合成裝備」用材料合成 4 件專屬裝備(拾荒晶片、合金護甲、超頻核心、鳳凰核心)與 1 把專屬槍「虛空炮」,也可把零件壓縮成晶片']},
