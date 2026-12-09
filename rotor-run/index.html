@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v106 · 2026-12-09</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v107 · 2026-12-09</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -3725,6 +3725,29 @@ function drawRadar(){
     ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-5,-5);ctx.lineTo(-5,5);ctx.closePath();ctx.fill();ctx.restore();
   });
 }
+var fogC=null;
+// PvP 競技場:只能看到機頭前方的扇形視野(加上機身周圍一小圈),其他地方全黑
+function drawArenaFog(){
+  if(!ARENA||!G)return;
+  var d=G.d,p=worldToScreen(d.x,d.y,0)||{x:W/2,y:H/2},ca=Math.cos(d.ang),sa=Math.sin(d.ang);
+  var q=worldToScreen(d.x+ca*560,d.y+sa*560,0),len=420,ang=Math.atan2(sa,ca);
+  if(q){len=Math.max(160,Math.hypot(q.x-p.x,q.y-p.y));ang=Math.atan2(q.y-p.y,q.x-p.x);}
+  var cw=ctx.canvas.width,ch=ctx.canvas.height;
+  if(!fogC)fogC=document.createElement('canvas');
+  if(fogC.width!==cw||fogC.height!==ch){fogC.width=cw;fogC.height=ch;}
+  var f=fogC.getContext('2d');
+  f.setTransform(1,0,0,1,0,0);f.globalCompositeOperation='source-over';f.clearRect(0,0,cw,ch);
+  f.fillStyle='rgba(3,5,10,0.995)';f.fillRect(0,0,cw,ch);
+  f.setTransform(dpr,0,0,dpr,0,0);f.globalCompositeOperation='destination-out';
+  var g1=f.createRadialGradient(p.x,p.y,len*0.15,p.x,p.y,len);
+  g1.addColorStop(0,'rgba(0,0,0,1)');g1.addColorStop(0.7,'rgba(0,0,0,0.95)');g1.addColorStop(1,'rgba(0,0,0,0)');
+  f.fillStyle=g1;f.beginPath();f.moveTo(p.x,p.y);f.arc(p.x,p.y,len,ang-0.6,ang+0.6);f.closePath();f.fill();
+  var g2=f.createRadialGradient(p.x,p.y,0,p.x,p.y,len*0.2);
+  g2.addColorStop(0,'rgba(0,0,0,1)');g2.addColorStop(0.6,'rgba(0,0,0,0.85)');g2.addColorStop(1,'rgba(0,0,0,0)');
+  f.fillStyle=g2;f.beginPath();f.arc(p.x,p.y,len*0.2,0,6.283);f.fill();
+  f.globalCompositeOperation='source-over';
+  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(fogC,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
+}
 function drawArrow(){
   var d=G.d,t=G.target,a=Math.atan2(t.y-d.y,t.x-d.x),dist=Math.hypot(t.x-d.x,t.y-d.y);
   if(dist<130)return;
@@ -3818,11 +3841,11 @@ function drawHUD(){
   ctx.strokeStyle='#34456a';ctx.lineWidth=1;ctx.strokeRect(mx+.5,my+.5,ms-1,ms-1);
   function mp(x,y,c,r){ctx.fillStyle=c;ctx.beginPath();ctx.arc(mx+x/WS*ms,my+y/WS*ms,r,0,6.283);ctx.fill();}
   chargers.forEach(function(c){mp(c.x,c.y,COL.green,2.5);});
-  G.sentries.forEach(function(s){mp(s.x,s.y,s.boss?'#ff7a1a':COL.red,s.boss?5:2.5);});
+  if(!ARENA)G.sentries.forEach(function(s){mp(s.x,s.y,s.boss?'#ff7a1a':COL.red,s.boss?5:2.5);});
   if(ISLE&&G.pois)G.pois.forEach(function(p){mp(p.x,p.y,poiCol(p),4);});G.spots&&G.spots.forEach(function(sp){if(sp.cd<=0)mp(sp.x,sp.y,'#ffd24a',2.5);});
   if(!LV&&!ISLE){if(G.mark)mp(G.mark.x,G.mark.y,COL.pur,4);if(G.evt)G.evt.pts.forEach(function(p,i){if(!p.done&&(G.evt.kind!=='ring'||i===G.evt.i))mp(p.x,p.y,COL.pur,3.5);});}
   G.pkgs.forEach(function(p){mp(p.x,p.y,COL.amber,3);});G.cargo.forEach(function(p){mp(p.x,p.y,COL.cyan,3.5);});G.crates.forEach(function(p){mp(p.x,p.y,'#ffd24a',4);});
-  if(G.rv)mp(G.rv.x,G.rv.y,COL.red,3.5);
+  if(G.rv&&!ARENA)mp(G.rv.x,G.rv.y,COL.red,3.5);
   mp(G.d.x,G.d.y,COL.text,3);
   drawSlots();
   // joystick
@@ -3872,7 +3895,8 @@ function renderOld2D(){
   drawBolts2D();drawRival2D();
   if(state!=='over'||G.hull>0){drawDrone();drawPartner2D();}
   if(window.mpDraw2D)mpDraw2D(ctx);
-  if(state==='play'){drawArrow();drawRadar();}
+  if(state==='play'&&!ARENA){drawArrow();drawRadar();}
+  if(state==='play')drawArenaFog();
   ctx.restore();
   // vignette
   var g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.35,W/2,H/2,Math.max(W,H)*0.75);
@@ -4147,7 +4171,7 @@ function syncAll(){
 }
 var boltObjs=[],bbObjs=[];
 var _pv=null;
-function edgeArrow(x,y,col,size,label){
+function edgeArrow(x,y,col,size,label){if(ARENA)return;
   if(!_pv)_pv=new THREE.Vector3();
   _pv.set(x,ALT,y).project(camera3);
   var behind=_pv.z>1,nx=behind?-_pv.x:_pv.x,ny=behind?-_pv.y:_pv.y;
@@ -4261,6 +4285,7 @@ function render(){
   var g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.4,W/2,H/2,Math.max(W,H)*0.8);
   g.addColorStop(0,'rgba(8,13,23,0)');g.addColorStop(1,'rgba(8,13,23,.55)');
   ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  if(state==='play')drawArenaFog();
   if(state==='play'){
     if(renderer){
       var d=G.d,t=G.target;
@@ -4304,6 +4329,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v107',d:'2026-12-09',t:['PvP 競技場(含單挑、雙打)改成「只能看前面」:只看得到機頭前方的扇形視野與機身周圍一小圈,其餘畫面全黑,看不到後方和側面的對手','競技場內的小地圖不再顯示對手與哨兵,畫面邊緣也不再有指向對手的箭頭;視野方向跟著飛行方向轉']},
  {v:'v106',d:'2026-12-09',t:['模組格子上限 8 → 12:第 9~12 格在機庫商店購買(3600 / 4800 / 6200 / 8000 金幣),快捷鍵 Y U I O','超過 8 個模組時畫面左下的模組列表更緊湊;訓練場最多可選 12 個']},
  {v:'v105',d:'2026-12-09',t:['新增 4 個元素技能(主動模組,機庫商店買):烈焰爆(火,範圍傷害 + 灼燒)、冰霜新星(冰,凍結且受傷 +50%)、連鎖閃電(雷,跳躍傷害多台)、大地護盾(土,無敵 + 震暈周圍哨兵)','每個技能可升到 3 級(灼燒秒數、冰凍秒數、連鎖台數、無敵秒數增加);元素技能和其他模組一樣佔用模組格']},
  {v:'v104',d:'2026-12-09',t:['新增獎勵箱:擊落哨兵有 20% 機率掉落獎勵箱,擊敗 BOSS 一定掉落(更大的 BOSS 獎勵箱)','飛過去就會自動撿取,箱子留存約 28 秒(BOSS 箱 45 秒),快消失時會閃爍;小地圖上有黃點','普通箱:金幣、零件,偶爾有能量道具與晶片;BOSS 箱:大量金幣與零件、1 個晶片、必有電池或超級電芯','掛機會自動去撿附近的獎勵箱']},
