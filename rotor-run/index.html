@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v107 · 2026-12-09</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v108 · 2026-12-09</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -3726,7 +3726,7 @@ function drawRadar(){
   });
 }
 var fogC=null;
-// PvP 競技場:只能看到機頭前方的扇形視野(加上機身周圍一小圈),其他地方全黑
+// PvP 競技場:只能看到機頭前方的通道(加上機身周圍一小圈),兩側與後方全黑
 function drawArenaFog(){
   if(!ARENA||!G)return;
   var d=G.d,p=worldToScreen(d.x,d.y,0)||{x:W/2,y:H/2},ca=Math.cos(d.ang),sa=Math.sin(d.ang);
@@ -3739,9 +3739,14 @@ function drawArenaFog(){
   f.setTransform(1,0,0,1,0,0);f.globalCompositeOperation='source-over';f.clearRect(0,0,cw,ch);
   f.fillStyle='rgba(3,5,10,0.995)';f.fillRect(0,0,cw,ch);
   f.setTransform(dpr,0,0,dpr,0,0);f.globalCompositeOperation='destination-out';
-  var g1=f.createRadialGradient(p.x,p.y,len*0.15,p.x,p.y,len);
-  g1.addColorStop(0,'rgba(0,0,0,1)');g1.addColorStop(0.7,'rgba(0,0,0,0.95)');g1.addColorStop(1,'rgba(0,0,0,0)');
-  f.fillStyle=g1;f.beginPath();f.moveTo(p.x,p.y);f.arc(p.x,p.y,len,ang-0.6,ang+0.6);f.closePath();f.fill();
+  // 機頭前方整條通道都看得到(一直到畫面盡頭),兩側與後方看不到
+  var hw=Math.max(150,Math.min(W,H)*0.3),L=Math.hypot(W,H)*1.2;
+  f.save();f.translate(p.x,p.y);f.rotate(ang);
+  var g1=f.createLinearGradient(0,-hw,0,hw);
+  g1.addColorStop(0,'rgba(0,0,0,0)');g1.addColorStop(0.22,'rgba(0,0,0,1)');g1.addColorStop(0.78,'rgba(0,0,0,1)');g1.addColorStop(1,'rgba(0,0,0,0)');
+  f.fillStyle=g1;f.fillRect(10,-hw,L,hw*2);
+  f.globalAlpha=0.55;f.fillRect(-40,-hw*0.7,50,hw*1.4);f.globalAlpha=1;
+  f.restore();
   var g2=f.createRadialGradient(p.x,p.y,0,p.x,p.y,len*0.2);
   g2.addColorStop(0,'rgba(0,0,0,1)');g2.addColorStop(0.6,'rgba(0,0,0,0.85)');g2.addColorStop(1,'rgba(0,0,0,0)');
   f.fillStyle=g2;f.beginPath();f.arc(p.x,p.y,len*0.2,0,6.283);f.fill();
@@ -4329,6 +4334,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v108',d:'2026-12-09',t:['PvP 競技場視野調整:機頭前方改成完整的一條通道,一直看到畫面盡頭(不再是窄扇形),只有兩側與後方看不到']},
  {v:'v107',d:'2026-12-09',t:['PvP 競技場(含單挑、雙打)改成「只能看前面」:只看得到機頭前方的扇形視野與機身周圍一小圈,其餘畫面全黑,看不到後方和側面的對手','競技場內的小地圖不再顯示對手與哨兵,畫面邊緣也不再有指向對手的箭頭;視野方向跟著飛行方向轉']},
  {v:'v106',d:'2026-12-09',t:['模組格子上限 8 → 12:第 9~12 格在機庫商店購買(3600 / 4800 / 6200 / 8000 金幣),快捷鍵 Y U I O','超過 8 個模組時畫面左下的模組列表更緊湊;訓練場最多可選 12 個']},
  {v:'v105',d:'2026-12-09',t:['新增 4 個元素技能(主動模組,機庫商店買):烈焰爆(火,範圍傷害 + 灼燒)、冰霜新星(冰,凍結且受傷 +50%)、連鎖閃電(雷,跳躍傷害多台)、大地護盾(土,無敵 + 震暈周圍哨兵)','每個技能可升到 3 級(灼燒秒數、冰凍秒數、連鎖台數、無敵秒數增加);元素技能和其他模組一樣佔用模組格']},
