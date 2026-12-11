@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v109 · 2026-12-11</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v110 · 2026-12-11</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4334,6 +4334,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v110',d:'2026-12-11',t:['塔防新增「補給商店」:每打完一波遊戲就暫停(不再倒數),自動跳出商店,可買火力/射程/賞金強化、解鎖電弧塔與雷射塔、空襲彈、基地維修;買完回到塔防,準備好再按「▶ 開始下一波」(第一波也是手動開始)','空襲彈是一次性武器:戰鬥中按「💣 空襲」再點地圖投彈,範圍重創敵人;商店在等待階段隨時可用「🛒 商店」重開']},
  {v:'v109',d:'2026-12-11',t:['多人連線新增「合作塔防」:房主在房間面板按「🏰 合作塔防」邀請全房(沒人加入也可單人玩),大家共用資金一起蓋塔,守住基地撐過 20 波','4 種塔:機槍塔、冰霜塔(減速)、爆裂炮(範圍)、狙擊塔(遠程高傷),可升到 3 級或出售;每 5 波有 BOSS','每位玩家有個人技能「電磁脈衝」(凍結全場 3 秒,冷卻 40 秒);結算依波數與個人擊殺數發放金幣,通關有額外獎勵']},
  {v:'v108',d:'2026-12-09',t:['PvP 競技場視野調整:機頭前方改成完整的一條通道,一直看到畫面盡頭(不再是窄扇形),只有兩側與後方看不到']},
  {v:'v107',d:'2026-12-09',t:['PvP 競技場(含單挑、雙打)改成「只能看前面」:只看得到機頭前方的扇形視野與機身周圍一小圈,其餘畫面全黑,看不到後方和側面的對手','競技場內的小地圖不再顯示對手與哨兵,畫面邊緣也不再有指向對手的箭頭;視野方向跟著飛行方向轉']},
@@ -4861,6 +4862,14 @@ try{var rc=new URLSearchParams(location.search).get('room');if(rc){g('mpCode').v
 #td .tdEnd{position:absolute;inset:0;background:rgba(5,9,17,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#e6edf7;font:700 16px 'Noto Sans TC',sans-serif;text-align:center;padding:20px}
 #td .tdEnd[hidden]{display:none!important}
 #td .tdEnd h2{margin:0;font-size:26px;color:#ffd24a}
+#td .tdShop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:84%;overflow:auto;background:rgba(8,13,24,.97);border:2px solid #ffd24a;border-radius:14px;padding:14px;color:#e6edf7;font:600 13.5px 'Noto Sans TC',sans-serif;z-index:3}
+#td .tdShop[hidden]{display:none!important}
+#td .tdShop h3{margin:0 0 4px;font-size:18px;color:#ffd24a}
+#td .tdShop .row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #243452}
+#td .tdShop .row div{flex:1;min-width:0}#td .tdShop .row small{display:block;opacity:.7;font-weight:500}
+#td .tdShop .row button{position:static;font:700 13px 'Noto Sans TC',sans-serif;padding:7px 10px;border-radius:8px;border:2px solid #ffd24a;background:#2a2410;color:#ffd24a;cursor:pointer;white-space:nowrap}
+#td .tdShop .row button:disabled{opacity:.4;cursor:default}
+#td .tdShop h4{margin:10px 0 0;font-size:13px;color:#8ab4ff}
 #tdAsk{position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:60;background:#101a2e;border:2px solid #3de0ff;border-radius:12px;padding:12px 14px;color:#e6edf7;font:700 14px 'Noto Sans TC',sans-serif;display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:92vw}
 #tdAsk button{font:700 13px 'Noto Sans TC',sans-serif;padding:7px 12px;border-radius:8px;border:2px solid #3de0ff;background:#12304a;color:#e6edf7;cursor:pointer;position:static}
 </style>
@@ -4869,6 +4878,7 @@ try{var rc=new URLSearchParams(location.search).get('room');if(rc){g('mpCode').v
   <div class="tdWrap"><canvas id="tdCv" width="800" height="480"></canvas></div>
   <div class="tdInfo" id="tdInfo"></div>
   <div class="tdBar" id="tdBar"></div>
+  <div class="tdShop" id="tdShop" hidden><h3>🛒 補給商店</h3><div style="opacity:.8">波次之間遊戲暫停。資金全隊共用,買完按「回到塔防」,準備好後再按「▶ 開始下一波」。</div><div style="margin:6px 0;color:#ffd24a">資金 <span id="tdShopC">0</span></div><div id="tdShopL"></div><button id="tdShopOk" type="button" style="position:static;margin-top:10px;width:100%;padding:10px;border-radius:10px;border:2px solid #3de0ff;background:#12304a;color:#e6edf7;font:700 15px 'Noto Sans TC',sans-serif;cursor:pointer">回到塔防</button></div>
   <div class="tdEnd" id="tdEnd" hidden><h2 id="tdEndT"></h2><div id="tdEndB"></div><button class="go" id="tdEndOk" type="button" style="position:static;min-width:160px">回到大廳</button></div>
 </div>
 <div id="tdAsk"><span id="tdAskT"></span><button id="tdAskY" type="button">加入</button><button id="tdAskN" type="button">拒絕</button></div>
@@ -4884,9 +4894,13 @@ var TW={
   gun:{n:'機槍塔',c:50,r:120,d:6,cd:0.35,col:'#3de0ff',tip:'射速快的基本塔'},
   ice:{n:'冰霜塔',c:70,r:110,d:2,cd:0.9,col:'#8ad8ff',slow:1,tip:'命中的敵人減速 50%'},
   cannon:{n:'爆裂炮',c:110,r:140,d:18,cd:1.5,col:'#ffb020',sp:48,tip:'範圍爆炸,對付一群敵人'},
-  snipe:{n:'狙擊塔',c:140,r:260,d:42,cd:2.2,col:'#ff5a6a',tip:'射程遠、單發高傷害'}
+  snipe:{n:'狙擊塔',c:140,r:260,d:42,cd:2.2,col:'#ff5a6a',tip:'射程遠、單發高傷害'},
+  arc:{n:'電弧塔',c:160,r:130,d:11,cd:0.8,col:'#c58cff',chain:2,tip:'閃電連鎖,最多再跳 2 個敵人(需在商店解鎖)'},
+  laser:{n:'雷射塔',c:220,r:150,d:5,cd:0.1,col:'#ff4dd8',tip:'超高射速的持續光束(需在商店解鎖)'}
 };
-var TK=['gun','ice','cannon','snipe'];
+var TKALL=['gun','ice','cannon','snipe','arc','laser'];
+function tkList(){return TKALL.filter(function(k){return !TW[k].lock||(S&&S.unl&&S.unl[k]);});}
+TW.arc.lock=1;TW.laser.lock=1;
 var ET={
   grunt:{hp:30,spd:52,rw:6,dm:1,r:9,col:'#ff6b7a'},
   runner:{hp:18,spd:96,rw:5,dm:1,r:7,col:'#ffd24a'},
@@ -4901,11 +4915,20 @@ var S=null,me=null,isHost=false,hostId=null,active=false,raf=0,last=0,selType='g
 function net(){return window.__mpNet;}
 function send(p){var n=net();if(!n||!n.joined)return;if(isHost)n.bcast(p);else n.sendTo(hostId,p);}
 function newS(ps){
-  return {ph:'build',w:0,bt:18,hp:20,coins:200,kills:0,en:[],tw:[],nid:1,q:[],sp:0,ev:[],emp:0,cds:{},ko:{},ps:ps,over:0,win:false,endSent:false,tv:0};
+  return {ph:'build',w:0,bt:0,upg:{dmg:0,rng:0,gold:0},unl:{},air:0,hp:20,coins:200,kills:0,en:[],tw:[],nid:1,q:[],sp:0,ev:[],emp:0,cds:{},ko:{},ps:ps,over:0,win:false,endSent:false,tv:0};
 }
 function ownerCol(id){for(var i=0;i<S.ps.length;i++)if(S.ps[i].id===id)return PCOL[i%PCOL.length];return '#aaa';}
 function twAt(c,r){for(var i=0;i<S.tw.length;i++)if(S.tw[i].c===c&&S.tw[i].r===r)return S.tw[i];return null;}
-function lvStat(t){var d=TW[t.ty],k=t.lv-1;return {r:d.r*(1+0.08*k),d:d.d*(1+0.6*k),cd:d.cd*(1-0.1*k)};}
+function lvStat(t){var d=TW[t.ty],k=t.lv-1,u=S.upg||{dmg:0,rng:0};return {r:d.r*(1+0.08*k)*(1+0.08*u.rng),d:d.d*(1+0.6*k)*(1+0.15*u.dmg),cd:d.cd*(1-0.1*k)};}
+var SHOP=[
+  {id:'dmg',n:'🔥 火力強化',d:'全部塔傷害 +15%(最多 5 次)',max:5,cost:function(){return 120+80*S.upg.dmg;},have:function(){return S.upg.dmg;}},
+  {id:'rng',n:'🎯 射程強化',d:'全部塔射程 +8%(最多 3 次)',max:3,cost:function(){return 100+80*S.upg.rng;},have:function(){return S.upg.rng;}},
+  {id:'gold',n:'💰 賞金加成',d:'擊殺賞金 +10%(最多 3 次)',max:3,cost:function(){return 100+100*S.upg.gold;},have:function(){return S.upg.gold;}},
+  {id:'arc',n:'⚡ 解鎖電弧塔',d:'新塔:閃電連鎖,可同時打 3 個敵人',max:1,cost:function(){return 150;},have:function(){return S.unl.arc?1:0;}},
+  {id:'laser',n:'🔆 解鎖雷射塔',d:'新塔:超高射速光束,對 BOSS 特別有效',max:1,cost:function(){return 200;},have:function(){return S.unl.laser?1:0;}},
+  {id:'air',n:'💣 空襲彈 ×1',d:'一次性武器:戰鬥中點地圖投彈,範圍重創敵人(可囤多顆)',max:9,cost:function(){return 90;},have:function(){return S.air;}},
+  {id:'fix',n:'🔧 基地維修 +5',d:'立刻回復基地 5 點生命(上限 20)',max:20,cost:function(){return 80;},have:function(){return S.hp;},cap:true}
+];
 function upCost(t){return Math.round(TW[t.ty].c*0.8*t.lv);}
 
 // ---------- host simulation ----------
@@ -4928,18 +4951,17 @@ function spawn(ty){
 }
 function dmgEn(e,dmg,owner,tw){
   if(e.dead)return;e.hp-=dmg;
-  if(e.hp<=0){e.dead=1;var rw=Math.round(ET[e.ty].rw*(1+0.06*(S.w-1)));S.coins+=rw;S.kills++;S.ko[owner]=(S.ko[owner]||0)+1;if(tw)tw.k=(tw.k||0)+1;S.ev.push(['dd',Math.round(e.x),Math.round(e.y),e.ty==='boss'?1:0]);}
+  if(e.hp<=0){e.dead=1;var rw=Math.round(ET[e.ty].rw*(1+0.06*(S.w-1))*(1+0.1*S.upg.gold));S.coins+=rw;S.kills++;S.ko[owner]=(S.ko[owner]||0)+1;if(tw)tw.k=(tw.k||0)+1;S.ev.push(['dd',Math.round(e.x),Math.round(e.y),e.ty==='boss'?1:0]);}
 }
 function hostStep(dt){
   if(S.ph==='over')return;
   if(S.emp>0)S.emp-=dt;
   Object.keys(S.cds).forEach(function(k){if(S.cds[k]>0)S.cds[k]-=dt;});
-  if(S.ph==='build'){S.bt-=dt;if(S.bt<=0)startWave();}
-  else if(S.ph==='wave'){
+  if(S.ph==='wave'){
     S.sp-=dt;if(S.q.length&&S.sp<=0){spawn(S.q.shift());S.sp=Math.max(0.35,0.95-0.03*S.w);}
     if(!S.q.length&&!S.en.length){
       S.coins+=30+5*S.w;
-      if(S.w>=MAXW){S.ph='over';S.win=true;}else{S.ph='build';S.bt=15;S.ev.push(['wc',S.w]);}
+      if(S.w>=MAXW){S.ph='over';S.win=true;}else{S.ph='build';S.ev.push(['wc',S.w]);}
       S.tv++;pushTw();
     }
   }
@@ -4958,9 +4980,11 @@ function hostStep(dt){
     S.en.forEach(function(e){if(e.dead)return;if(Math.hypot(e.x-px,e.y-py)<=st.r&&e.d>bd){bd=e.d;best=e;}});
     if(!best)return;
     t.cd=st.cd;
-    S.ev.push(['sh',Math.round(px),Math.round(py),Math.round(best.x),Math.round(best.y),TK.indexOf(t.ty)]);
+    S.ev.push(['sh',Math.round(px),Math.round(py),Math.round(best.x),Math.round(best.y),TKALL.indexOf(t.ty)]);
     if(d0.sp){S.ev.push(['ex',Math.round(best.x),Math.round(best.y),d0.sp]);S.en.forEach(function(e2){if(!e2.dead&&Math.hypot(e2.x-best.x,e2.y-best.y)<=d0.sp)dmgEn(e2,st.d,t.o,t);});}
-    else{dmgEn(best,st.d,t.o,t);if(d0.slow&&!best.dead)best.sl=1.6;}
+    else{dmgEn(best,st.d,t.o,t);if(d0.slow&&!best.dead)best.sl=1.6;
+      if(d0.chain){var prev=best,hitL=[best];for(var ch=0;ch<d0.chain;ch++){var nx=null,nd=90;S.en.forEach(function(e3){if(e3.dead||hitL.indexOf(e3)>=0)return;var dd=Math.hypot(e3.x-prev.x,e3.y-prev.y);if(dd<nd){nd=dd;nx=e3;}});if(!nx)break;S.ev.push(['sh',Math.round(prev.x),Math.round(prev.y),Math.round(nx.x),Math.round(nx.y),TKALL.indexOf(t.ty)]);dmgEn(nx,st.d,t.o,t);hitL.push(nx);prev=nx;}}
+    }
   });
   if(S.ph==='over')finish();
 }
@@ -4975,21 +4999,33 @@ function hostAct(from,p){
   var ok=false;for(var i=0;i<S.ps.length;i++)if(S.ps[i].id===from)ok=true;if(!ok)return;
   if(p.k==='tdb'){
     var c=p.c|0,r=p.r|0,d=TW[p.ty];
-    if(!d||c<0||r<0||c>=CW||r>=CH||pathCells[c+','+r]||twAt(c,r)||S.coins<d.c)return;
+    if(!d||(d.lock&&!S.unl[p.ty])||c<0||r<0||c>=CW||r>=CH||pathCells[c+','+r]||twAt(c,r)||S.coins<d.c)return;
     S.coins-=d.c;S.tw.push({c:c,r:r,ty:p.ty,lv:1,o:from,cd:0.3,sp:d.c,k:0});S.tv++;S.ev.push(['bd',c*CS+CS/2,r*CS+CS/2]);pushTw();
   }else if(p.k==='tdu'){
     var t=twAt(p.c|0,p.r|0);if(!t||t.lv>=3)return;var uc=upCost(t);if(S.coins<uc)return;S.coins-=uc;t.lv++;t.sp+=uc;S.tv++;S.ev.push(['bd',t.c*CS+CS/2,t.r*CS+CS/2]);pushTw();
   }else if(p.k==='tdx'){
     var t2=twAt(p.c|0,p.r|0);if(!t2)return;S.coins+=Math.round(t2.sp*0.6);S.tw.splice(S.tw.indexOf(t2),1);S.tv++;pushTw();
   }else if(p.k==='tdn'){
-    if(S.ph==='build'&&S.bt>1){S.coins+=Math.round(S.bt);S.bt=0.2;}
+    if(S.ph==='build')startWave();
+  }else if(p.k==='tds'){
+    if(S.ph!=='build')return;var it=null;SHOP.forEach(function(x){if(x.id===p.id)it=x;});if(!it)return;
+    var cs=it.cost();if(S.coins<cs)return;
+    if(it.id==='fix'){if(S.hp>=20)return;S.hp=Math.min(20,S.hp+5);}
+    else if(it.id==='air'){if(S.air>=9)return;S.air++;}
+    else if(it.id==='arc'||it.id==='laser'){if(S.unl[it.id])return;S.unl[it.id]=1;}
+    else{if(S.upg[it.id]>=it.max)return;S.upg[it.id]++;}
+    S.coins-=cs;
+  }else if(p.k==='tda'){
+    if(S.ph!=='wave'||S.air<=0)return;var ax=Math.max(0,Math.min(W,+p.x||0)),ay=Math.max(0,Math.min(H,+p.y||0));
+    S.air--;S.ev.push(['ax',Math.round(ax),Math.round(ay)]);
+    S.en.forEach(function(e){if(!e.dead&&Math.hypot(e.x-ax,e.y-ay)<=90)dmgEn(e,120+25*S.w,from,null);});
   }else if(p.k==='tde'){
     if((S.cds[from]||0)<=0&&S.ph==='wave'){S.cds[from]=40;S.emp=3;S.ev.push(['em']);}
   }
 }
 function pushTw(){net().bcast({k:'tdt',t:S.tw.map(function(t){return [t.c,t.r,t.ty,t.lv,t.o,t.sp,t.k|0];})});}
 function snapshot(){
-  var m={k:'tdst',ph:S.ph,w:S.w,bt:Math.ceil(S.bt),hp:S.hp,c:S.coins,kl:S.kills,emp:S.emp>0?1:0,
+  var m={k:'tdst',ph:S.ph,w:S.w,up:S.upg,ul:S.unl,air:S.air,hp:S.hp,c:S.coins,kl:S.kills,emp:S.emp>0?1:0,
     e:S.en.map(function(e){return [e.id,e.ty,Math.round(e.x),Math.round(e.y),Math.round(e.hp/e.mhp*100),e.sl>0?1:0];}),ev:S.ev,
     cd:S.cds};
   addEv(S.ev);S.ev=[];net().bcast(m);
@@ -4998,43 +5034,64 @@ function snapshot(){
 var cEn={},fx=[];
 function applySnap(m){
   if(!S)return;lastSnap=Date.now();
-  S.ph=m.ph;S.w=m.w;S.bt=m.bt;S.hp=m.hp;S.coins=m.c;S.kills=m.kl;S.emp=m.emp?1:0;S.cds=m.cd||{};
+  S.ph=m.ph;S.w=m.w;S.upg=m.up||S.upg;S.unl=m.ul||S.unl;S.air=m.air|0;S.hp=m.hp;S.coins=m.c;S.kills=m.kl;S.emp=m.emp?1:0;S.cds=m.cd||{};
   var seen={};(m.e||[]).forEach(function(a){seen[a[0]]=1;var o=cEn[a[0]];if(!o){o=cEn[a[0]]={x:a[2],y:a[3]};}o.ty=a[1];o.tx=a[2];o.ty2=a[3];o.hp=a[4];o.sl=a[5];});
   Object.keys(cEn).forEach(function(k){if(!seen[k])delete cEn[k];});
   addEv(m.ev||[]);
 }
-function addEv(list){list.forEach(function(v){fx.push({t:v[0],a:v,life:0.22,max:0.22});if(v[0]==='lk')fx[fx.length-1].life=fx[fx.length-1].max=0.5;if(v[0]==='wv')toastMsg('第 '+v[1]+' 波來襲!'+(v[1]%5===0?'(BOSS)':''));if(v[0]==='wc')toastMsg('第 '+v[1]+' 波清除!準備下一波');});}
+function addEv(list){list.forEach(function(v){fx.push({t:v[0],a:v,life:0.22,max:0.22});if(v[0]==='lk'||v[0]==='ax')fx[fx.length-1].life=fx[fx.length-1].max=0.5;if(v[0]==='wv')toastMsg('第 '+v[1]+' 波來襲!'+(v[1]%5===0?'(BOSS)':''));if(v[0]==='wc'){toastMsg('第 '+v[1]+' 波清除!遊戲暫停,可以去商店補給');shopOpen=true;}});}
 function toastMsg(t){toast=t;toastT=2.2;}
-var toastT=0;
+var toastT=0,shopOpen=false,barSig='',aim=false;
 
 // ---------- UI ----------
 function buildBar(){
   var bar=$('tdBar');bar.textContent='';
-  TK.forEach(function(k){var b=document.createElement('button');b.type='button';b.id='tdB_'+k;b.textContent=TW[k].n+' $'+TW[k].c;b.addEventListener('click',function(){selType=k;selTower=null;refreshBar();});bar.appendChild(b);});
+  tkList().forEach(function(k){var b=document.createElement('button');b.type='button';b.id='tdB_'+k;b.textContent=TW[k].n+' $'+TW[k].c;b.addEventListener('click',function(){selType=k;selTower=null;refreshBar();});bar.appendChild(b);});
   var e=document.createElement('button');e.type='button';e.id='tdEmp';e.textContent='⚡ 電磁脈衝';e.title='凍結全場敵人 3 秒(個人冷卻 40 秒,波次中可用)';e.addEventListener('click',function(){doAct({k:'tde'});});bar.appendChild(e);
-  var n=document.createElement('button');n.type='button';n.id='tdNext';n.textContent='▶ 提前開波';n.addEventListener('click',function(){doAct({k:'tdn'});});bar.appendChild(n);
+  var n=document.createElement('button');n.type='button';n.id='tdNext';n.textContent='▶ 開始下一波';n.addEventListener('click',function(){doAct({k:'tdn'});});bar.appendChild(n);
   var u=document.createElement('button');u.type='button';u.id='tdUp';u.textContent='⬆ 升級';u.addEventListener('click',function(){if(selTower)doAct({k:'tdu',c:selTower.c,r:selTower.r});});bar.appendChild(u);
   var s=document.createElement('button');s.type='button';s.id='tdSell';s.textContent='💰 出售';s.addEventListener('click',function(){if(selTower){doAct({k:'tdx',c:selTower.c,r:selTower.r});selTower=null;}});bar.appendChild(s);
+  var sb=document.createElement('button');sb.type='button';sb.id='tdShopB';sb.textContent='🛒 商店';sb.addEventListener('click',function(){shopOpen=true;});bar.appendChild(sb);
+  var ab=document.createElement('button');ab.type='button';ab.id='tdAir';ab.addEventListener('click',function(){aim=!aim;});bar.appendChild(ab);
   var q=document.createElement('button');q.type='button';q.id='tdQuit';q.textContent='離開';q.addEventListener('click',function(){leave();});bar.appendChild(q);
 }
 function refreshBar(){
-  TK.forEach(function(k){var b=$('tdB_'+k);if(b){b.classList.toggle('on',!selTower&&selType===k);b.disabled=S&&S.coins<TW[k].c;}});
+  var sig=tkList().join(',');if(sig!==barSig){barSig=sig;buildBar();}
+  TKALL.forEach(function(k){var b=$('tdB_'+k);if(!b)return;if(b){b.classList.toggle('on',!selTower&&selType===k);b.disabled=S&&S.coins<TW[k].c;}});
   var t=selTower?twAt(selTower.c,selTower.r):null;if(selTower&&!t)selTower=null;
   $('tdUp').hidden=!t;$('tdSell').hidden=!t;
   if(t){$('tdUp').disabled=t.lv>=3||S.coins<upCost(t);$('tdUp').textContent=t.lv>=3?'已滿級':'⬆ 升級 $'+upCost(t);$('tdSell').textContent='💰 出售 +'+Math.round(t.sp*0.6);}
-  $('tdNext').hidden=!(isHost&&S.ph==='build');
+  $('tdNext').hidden=S.ph!=='build';$('tdAir').hidden=!(S.air>0&&S.ph==='wave');$('tdAir').textContent=aim?'💣 點地圖投彈(再按取消)':'💣 空襲 ×'+S.air;$('tdAir').classList.toggle('on',aim);if(S.ph!=='wave'||S.air<=0)aim=false;
+  $('tdShopB').hidden=S.ph!=='build';
+  var shp=$('tdShop');shp.hidden=!(shopOpen&&S.ph==='build');if(S.ph!=='build')shopOpen=false;if(!shp.hidden)drawShop();
   var cd=(S.cds&&S.cds[me])||0;$('tdEmp').disabled=cd>0||S.ph!=='wave';$('tdEmp').textContent=cd>0?'⚡ 冷卻 '+Math.ceil(cd)+'s':'⚡ 電磁脈衝';
   var info=t?(TW[t.ty].n+' Lv.'+t.lv+'  傷害 '+lvStat(t).d.toFixed(0)+'  射程 '+lvStat(t).r.toFixed(0)+'  擊殺 '+(t.k||0)+'(擁有者 '+nameOf(t.o)+')'):(TW[selType].n+':'+TW[selType].tip+'。點空地建造,點已建的塔可升級/出售。');
   $('tdInfo').textContent=info;
   $('tdW').textContent=S.w;$('tdHp').textContent=S.hp;$('tdC').textContent=S.coins;$('tdK').textContent=S.kills;
-  $('tdPh').textContent=S.ph==='build'?('準備中 '+S.bt+' 秒'):S.ph==='wave'?'敵人進攻中':'';
+  $('tdPh').textContent=S.ph==='build'?'⏸ 暫停中(準備好就按「開始下一波」)':S.ph==='wave'?'敵人進攻中':'';
   $('tdPl').textContent='隊員:'+S.ps.map(function(p){return p.n;}).join('、');
 }
+var shopSig='';
+function drawShop(){
+  var sig=S.coins+'|'+S.hp+'|'+S.air+'|'+JSON.stringify(S.upg)+JSON.stringify(S.unl);if(sig===shopSig)return;shopSig=sig;
+  $('tdShopC').textContent=S.coins;var L=$('tdShopL');L.textContent='';
+  SHOP.forEach(function(it){
+    var have=it.have(),maxed=it.id==='fix'?S.hp>=20:it.id==='air'?have>=9:have>=it.max,cost=it.cost();
+    var row=document.createElement('div');row.className='row';
+    var tx=document.createElement('div');tx.innerHTML='<b></b><small></small>';tx.firstChild.textContent=it.n+(it.max>1&&it.id!=='air'&&it.id!=='fix'?'  ('+have+'/'+it.max+')':it.id==='air'?'  (持有 '+have+')':it.id==='fix'?'  (基地 '+S.hp+'/20)':(have?'  ✔已解鎖':''));tx.lastChild.textContent=it.d;
+    var b=document.createElement('button');b.type='button';b.textContent=maxed?'已滿':'$'+cost;b.disabled=maxed||S.coins<cost;
+    b.addEventListener('click',function(){doAct({k:'tds',id:it.id});shopSig='';});
+    row.appendChild(tx);row.appendChild(b);L.appendChild(row);
+  });
+}
+$('tdShopOk').addEventListener('click',function(){shopOpen=false;});
 function nameOf(id){for(var i=0;i<S.ps.length;i++)if(S.ps[i].id===id)return S.ps[i].n;return '?';}
 function doAct(p){if(!S||S.ph==='over')return;if(isHost)hostAct(me,p);else send(p);}
 function cellFromEvent(e){var r=cv.getBoundingClientRect();var x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;return {c:Math.floor(x/CS),r:Math.floor(y/CS)};}
 cv.addEventListener('pointerdown',function(e){
-  if(!S)return;var q=cellFromEvent(e);if(q.c<0||q.r<0||q.c>=CW||q.r>=CH)return;
+  if(!S)return;
+  if(aim){var rc=cv.getBoundingClientRect();doAct({k:'tda',x:(e.clientX-rc.left)/rc.width*W,y:(e.clientY-rc.top)/rc.height*H});aim=false;refreshBar();return;}
+  var q=cellFromEvent(e);if(q.c<0||q.r<0||q.c>=CW||q.r>=CH)return;
   var t=twAt(q.c,q.r);
   if(t){selTower={c:q.c,r:q.r};}
   else{selTower=null;if(!pathCells[q.c+','+q.r])doAct({k:'tdb',c:q.c,r:q.r,ty:selType});}
@@ -5065,7 +5122,7 @@ function draw(dt){
     var x=t.c*CS+CS/2,y=t.r*CS+CS/2,d=TW[t.ty];
     cx.fillStyle='#16233d';cx.fillRect(t.c*CS+3,t.r*CS+3,CS-6,CS-6);
     cx.strokeStyle=ownerCol(t.o);cx.lineWidth=2;cx.strokeRect(t.c*CS+3.5,t.r*CS+3.5,CS-7,CS-7);
-    cx.fillStyle=d.col;cx.beginPath();cx.arc(x,y,t.ty==='cannon'?11:t.ty==='snipe'?7:9,0,6.283);cx.fill();
+    cx.fillStyle=d.col;cx.beginPath();cx.arc(x,y,t.ty==='cannon'?11:t.ty==='snipe'?7:t.ty==='laser'?6:9,0,6.283);cx.fill();
     cx.fillStyle='#fff';for(var l=0;l<t.lv;l++)cx.fillRect(t.c*CS+6+l*6,t.r*CS+CS-9,4,4);
     if(selTower&&selTower.c===t.c&&selTower.r===t.r){cx.strokeStyle='#fff';cx.lineWidth=2;cx.strokeRect(t.c*CS+1,t.r*CS+1,CS-2,CS-2);}
   });
@@ -5080,11 +5137,12 @@ function draw(dt){
   for(var i=fx.length-1;i>=0;i--){
     var f=fx[i];f.life-=dt;if(f.life<=0){fx.splice(i,1);continue;}
     var u=f.life/f.max,a=f.a;
-    if(f.t==='sh'){cx.strokeStyle=TW[TK[a[5]]].col;cx.globalAlpha=u;cx.lineWidth=a[5]===3?3:2;cx.beginPath();cx.moveTo(a[1],a[2]);cx.lineTo(a[3],a[4]);cx.stroke();cx.globalAlpha=1;}
+    if(f.t==='sh'){cx.strokeStyle=TW[TKALL[a[5]]].col;cx.globalAlpha=u;cx.lineWidth=a[5]===3?3:2;cx.beginPath();cx.moveTo(a[1],a[2]);cx.lineTo(a[3],a[4]);cx.stroke();cx.globalAlpha=1;}
     else if(f.t==='ex'){cx.strokeStyle='#ffb020';cx.globalAlpha=u;cx.lineWidth=3;cx.beginPath();cx.arc(a[1],a[2],a[3]*(1.2-u*0.5),0,6.283);cx.stroke();cx.globalAlpha=1;}
     else if(f.t==='dd'){cx.fillStyle=a[3]?'#ff7a1a':'#ffd24a';cx.globalAlpha=u;cx.beginPath();cx.arc(a[1],a[2],10+(1-u)*14,0,6.283);cx.fill();cx.globalAlpha=1;}
     else if(f.t==='bd'){cx.strokeStyle='#3de0ff';cx.globalAlpha=u;cx.lineWidth=2;cx.beginPath();cx.arc(a[1],a[2],10+(1-u)*16,0,6.283);cx.stroke();cx.globalAlpha=1;}
     else if(f.t==='lk'){cx.fillStyle='rgba(255,60,80,'+(0.25*u)+')';cx.fillRect(0,0,W,H);}
+    else if(f.t==='ax'){cx.fillStyle='rgba(255,160,40,'+(0.55*u)+')';cx.beginPath();cx.arc(a[1],a[2],90*(1.1-u*0.3),0,6.283);cx.fill();cx.strokeStyle='#ffd24a';cx.lineWidth=3;cx.stroke();}
     else if(f.t==='em'){cx.fillStyle='rgba(120,220,255,'+(0.25*u)+')';cx.fillRect(0,0,W,H);}
   }
   if(S.emp>0){cx.fillStyle='rgba(120,220,255,.08)';cx.fillRect(0,0,W,H);}
@@ -5125,11 +5183,11 @@ function showEnd(m){
 }
 function endLocal(txt){if(!S||S.ph==='over'&&!$('tdEnd').hidden)return;S.ph='over';$('tdEndT').textContent=txt;$('tdEndB').textContent='';$('tdEnd').hidden=false;}
 function enter(ps,host,hid){
-  S=newS(ps);isHost=host;hostId=hid;me=net().myId;active=true;selType='gun';selTower=null;cEn={};fx=[];tAcc=0;snapT=0;lastSnap=Date.now();showEnd.paid=false;
+  S=newS(ps);isHost=host;hostId=hid;me=net().myId;active=true;selType='gun';selTower=null;cEn={};fx=[];tAcc=0;snapT=0;lastSnap=Date.now();showEnd.paid=false;shopOpen=false;aim=false;barSig='';
   var mp=$('mp');if(mp)mp.hidden=true;
   $('tdEnd').hidden=true;el.hidden=false;buildBar();refreshBar();
   last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
-  toastMsg('塔防開始!先蓋塔,倒數結束敵人就會出現');
+  toastMsg('塔防開始!先蓋塔,準備好按「開始下一波」');
   if(isHost){pushTw();}
 }
 function leave(){
