@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v111 · 2026-12-12</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v112 · 2026-12-12</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -1414,7 +1414,11 @@ var DRONES=[
   {id:'std',name:'標準型',desc:'均衡的入門機體。',cost:0,col:'#3de0ff',spd:1,acc:1,bat:1,drain:1,dmg:1,arm:17,rot:13,bw:20,bh:16},
   {id:'racer',name:'疾風型',desc:'極速 +20%、加速度 +15%,但電池容量 -15%,碰撞耗電 +20%。',cost:300,col:'#b48cff',spd:1.2,acc:1.15,bat:0.85,drain:1,dmg:1.2,arm:15,rot:11,bw:26,bh:11},
   {id:'hauler',name:'重型貨機',desc:'電池容量 +40%、碰撞耗電 -30%、載貨量 +1,但極速與加速度 -12%。',cost:280,col:'#f2f6ff',spd:0.88,acc:0.88,bat:1.4,drain:1,dmg:0.7,arm:21,rot:15,bw:28,bh:21},
-  {id:'ghost',name:'幽影型',desc:'耗電 -25%,極速 -5%,但碰撞耗電 +30%。',cost:320,col:'#ff7ad9',spd:0.95,acc:1,bat:1,drain:0.75,dmg:1.3,arm:17,rot:12,bw:17,bh:13}
+  {id:'ghost',name:'幽影型',desc:'耗電 -25%,極速 -5%,但碰撞耗電 +30%。',cost:320,col:'#ff7ad9',spd:0.95,acc:1,bat:1,drain:0.75,dmg:1.3,arm:17,rot:12,bw:17,bh:13},
+  {id:'tank',name:'裝甲型',desc:'碰撞耗電 -50%、電池容量 +20%,但極速 -15%、加速度 -10%。撞牆也不怕。',cost:450,col:'#8ad48a',spd:0.85,acc:0.9,bat:1.2,drain:1.05,dmg:0.5,arm:20,rot:16,bw:26,bh:20},
+  {id:'scout',name:'偵察型',desc:'加速度 +30%、極速 +10%、耗電 -10%,但電池 -20%、碰撞耗電 +40%。靈活但脆弱。',cost:380,col:'#ffd24a',spd:1.1,acc:1.3,bat:0.8,drain:0.9,dmg:1.4,arm:14,rot:10,bw:14,bh:10},
+  {id:'eco',name:'節能型',desc:'耗電 -45%、電池容量 +15%,極速 -8%。長距離任務首選。',cost:520,col:'#7dff9a',spd:0.92,acc:1,bat:1.15,drain:0.55,dmg:1,arm:17,rot:14,bw:22,bh:14},
+  {id:'ace',name:'王牌型',desc:'全面強化:極速 +15%、加速度 +20%、電池 +10%、耗電 -10%、碰撞耗電 -10%。',cost:900,col:'#ff5a6a',spd:1.15,acc:1.2,bat:1.1,drain:0.9,dmg:0.9,arm:16,rot:12,bw:24,bh:12}
 ];
 var GUNS=[
   {id:'bolt',name:'電擊槍',desc:'均衡。每發 10 傷害,射速中等。',dmg:10,cd:0.35,spd:950,life:0.75,n:1,spread:0,f:900},
@@ -4354,6 +4358,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v112',d:'2026-12-12',t:['新增 4 種機型(機庫商店「機型」分頁):裝甲型(450,碰撞耗電 -50%)、偵察型(380,極靈活)、節能型(520,耗電 -45%)、王牌型(900,全面強化)']},
  {v:'v111',d:'2026-12-12',t:['新增 2 個元素技能(主動模組,機庫商店買):旋風斬(風,吹開並暈眩周圍哨兵、吹散 Boss 彈幕)、劇毒雲(毒,原地留下毒雲持續毒害並減速哨兵)','元素技能現在共 6 種:火、冰、雷、土、風、毒;風和毒同樣可升到 3 級(擊退距離、毒雲時間)']},
  {v:'v110',d:'2026-12-11',t:['塔防新增「補給商店」:每打完一波遊戲就暫停(不再倒數),自動跳出商店,可買火力/射程/賞金強化、解鎖電弧塔與雷射塔、空襲彈、基地維修;買完回到塔防,準備好再按「▶ 開始下一波」(第一波也是手動開始)','空襲彈是一次性武器:戰鬥中按「💣 空襲」再點地圖投彈,範圍重創敵人;商店在等待階段隨時可用「🛒 商店」重開']},
  {v:'v109',d:'2026-12-11',t:['多人連線新增「合作塔防」:房主在房間面板按「🏰 合作塔防」邀請全房(沒人加入也可單人玩),大家共用資金一起蓋塔,守住基地撐過 20 波','4 種塔:機槍塔、冰霜塔(減速)、爆裂炮(範圍)、狙擊塔(遠程高傷),可升到 3 級或出售;每 5 波有 BOSS','每位玩家有個人技能「電磁脈衝」(凍結全場 3 秒,冷卻 40 秒);結算依波數與個人擊殺數發放金幣,通關有額外獎勵']},
