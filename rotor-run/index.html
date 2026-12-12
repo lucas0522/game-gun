@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v117 · 2026-12-12</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v118 · 2026-12-12</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -333,7 +333,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
       <button class="alt" id="raceBtn" type="button">🏎 賽車場<small>賽道與改裝</small></button>
     </div>
     <div class="lbsep">休閒</div>
-    <button class="alt portal" id="isleBtn" type="button"><span class="ptt">前往另一張地圖:休閒島</span><span class="chips"><i>訓練場</i><i>釣魚</i><i>餐飲</i><i>休息區</i><i>扭蛋</i><i>餵海鷗</i><i>競速</i><i>挖寶</i></span></button>
+    <button class="alt portal" id="isleBtn" type="button"><span class="ptt">前往另一張地圖:休閒島</span><span class="chips"><i>訓練場</i><i>釣魚</i><i>餐飲</i><i>休息區</i><i>扭蛋</i><i>餵海鷗</i><i>馴獸</i><i>競速</i><i>挖寶</i></span></button>
     <div class="lbsep">管理</div>
     <div class="lbnav">
       <button class="alt" id="shopBtn" type="button">機庫商店</button>
@@ -1263,7 +1263,7 @@ function pdef(id){for(var i=0;i<PARTNERS.length;i++)if(PARTNERS[i].id===id)retur
 function achEv(a,b,c){try{if(window.__ach)window.__ach.ev(a,b,c);}catch(e){}}
 window.achReward=function(n){save.coins=Math.min(COIN_MAX,save.coins+(n));persist();};
 function hasP(id){return save.partners.indexOf(id)>=0&&!!save.pOwn[id];}
-function pcoin(n){return hasP('scout')?Math.round(n*1.15):n;}
+function pcoin(n){n=hasP('scout')?Math.round(n*1.15):n;return window.__petBonus?Math.round(n*(1+window.__petBonus)):n;}
 function giveCoins(n,x,y){n=pcoin(n);if(ISLE&&hasP('lucky'))n=Math.round(n*1.25);var c0=save.coins;save.coins=Math.min(COIN_MAX,save.coins+(n));persist();pop(save.coins-c0<n?'金幣已達上限':'+'+n+' 金幣','#ffd24a',x,y,-30);}
 function giveBag(id,x,y){addBag(id,1);var b=BAG.filter(function(i){return i.id===id;})[0];pop('+1 '+b.name,'#7dffb0',x,y,-30);}
 function giveFish(id,x,y){save.fish[id]=Math.min(99,(save.fish[id]|0)+1);persist();pop('+1 '+fishDef(id).name,fishDef(id).col,x,y,-30);}
@@ -4384,6 +4384,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v118',d:'2026-12-12',t:['休閒島新增「🎯 馴獸」按鈕(在島上飛行時,畫面上方「掛機」右邊):進入後像寶可夢一樣,野生生物會出現,點擊畫面把球丟過去,可先「電擊」降低體力提高成功率','3 種球:普通球、超級球、高級球(用金幣買,首次送 5 顆普通球);15 種生物分普通、稀有、超稀有、傳說四個稀有度,有圖鑑;第一次馴服會得到金幣獎勵','可指定一隻當夥伴,依稀有度增加休閒島賺到的金幣(+2% ~ +15%)']},
  {v:'v117',d:'2026-12-12',t:['新增「節慶限定小遊戲」:靠近節日(節日前 14 天到後 3 天)時,大廳右下角會出現節日按鈕,可玩 45 秒限定小遊戲,節日過後自動收起','目前收錄 9 個節日:聖誕節、跨年煙火、春節、元宵、情人節、端午、七夕、中秋、萬聖節;分成「接接樂」(移動無人機接禮物)與「點點樂」(點擊目標)兩種玩法','得分換金幣(每天前 5 次有獎勵,最多每次 400),並記錄各節日最高分']},
  {v:'v116',d:'2026-12-12',t:['塔防新增難度選擇(房主在「合作塔防」按鈕下方選):簡單(原本的強度)、普通(預設,比原本更難)、困難、地獄;難度越高敵人血量成長越快、數量更多、速度更快,基地生命與起始資金更少,BOSS 更硬','難度越高結算獎勵倍率越高(簡單 ×0.8、普通 ×1、困難 ×1.6、地獄 ×2.2);地獄第 10 波起每 5 波出現雙 BOSS']},
  {v:'v115',d:'2026-12-12',t:['新增「友軍哨兵」技能(主動模組,機庫商店買):在原地放下一座我方哨兵,自動攻擊 380px 內的敵方哨兵,存在 12 秒後自行消失;最多同時 3 座','升級可延長存在時間(12/16/20 秒)並加快射速;畫面上有射程圈與剩餘時間環']},
@@ -5584,6 +5585,190 @@ $('sEndBack').addEventListener('click',function(){showMenu();});
 $('sAgain').addEventListener('click',function(){if(cur)start(cur);});
 setInterval(refreshBtn,400);refreshBtn();
 window.__season={active:function(){return active().map(function(o){return {id:o.h.id,diff:o.diff};});},start:function(id){HOL.forEach(function(h){if(h.id===id){$('season').hidden=false;start(h);}});},get G(){return G;},finishNow:function(){if(G)G.t=0;}};
+})();
+</script>
+
+
+<style>
+#catchBtn{position:absolute;top:4px;left:calc(50% + 134px);z-index:3;font:700 calc(15px*var(--ui,1)) var(--display);color:#fff;background:rgba(40,110,60,.85);border:1px solid #7dff9a;border-radius:4px;padding:2px 14px;cursor:pointer}
+#catchBtn[hidden]{display:none}
+#beast{z-index:47;background:radial-gradient(ellipse at 50% 0%,#1d4a38,#07130f 70%);flex-direction:column;align-items:center;justify-content:center;padding:8px;gap:6px;color:#e6edf7;font-family:'Noto Sans TC',sans-serif}
+#beast[hidden]{display:none!important}
+#beast .bTop{display:flex;width:min(900px,100%);align-items:center;gap:8px;flex-wrap:wrap}
+#beast .bTop h2{margin:0;flex:1;font:800 19px 'Noto Sans TC',sans-serif;min-width:140px}
+#beast .bTop span{font:700 13px 'Noto Sans TC',sans-serif;color:#ffd24a}
+#beast button{position:static;font:700 13px 'Noto Sans TC',sans-serif;padding:7px 11px;border-radius:9px;border:2px solid #34456a;background:#101a2e;color:#e6edf7;cursor:pointer}
+#beast button.on{border-color:#7dff9a;background:#12361f}
+#beast button.pri{border-color:#ffd24a;background:#3a2a0c;color:#ffe08a}
+#beast button:disabled{opacity:.4;cursor:default}
+#beast canvas{width:min(900px,100%);max-height:calc(100% - 150px);aspect-ratio:8/5;border-radius:12px;border:1px solid #2f5a45;touch-action:none;cursor:crosshair;background:#12301f}
+#beast .bBar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:min(900px,100%)}
+#beast .bMsg{min-height:20px;font:600 13.5px 'Noto Sans TC',sans-serif;color:#b8d8c4;text-align:center}
+#beast .bDex{position:absolute;inset:0;background:rgba(5,12,14,.96);display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;overflow:auto;z-index:2}
+#beast .bDex[hidden]{display:none!important}
+#beast .bGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;width:min(900px,100%)}
+#beast .bCard{border:2px solid #2a3c62;background:#101a2e;border-radius:12px;padding:10px;text-align:center;font:600 12.5px 'Noto Sans TC',sans-serif}
+#beast .bCard i{display:block;font-style:normal;font-size:40px}
+#beast .bCard.un i{filter:brightness(0) opacity(.5)}
+#beast .bCard small{display:block;opacity:.75;font-weight:500;margin:2px 0 4px}
+#beast .bCard.pet{border-color:#7dff9a}
+</style>
+<button id="catchBtn" type="button" hidden>🎯 馴獸</button>
+<div class="overlay" id="beast" hidden>
+  <div class="bTop"><h2>🎯 野外馴獸</h2><span id="bBalls"></span><span id="bCoins"></span><button id="bDexB" type="button">📖 圖鑑</button><button id="bExit" type="button">離開</button></div>
+  <canvas id="bCv" width="800" height="500"></canvas>
+  <div class="bMsg" id="bMsg"></div>
+  <div class="bBar" id="bBar"></div>
+  <div class="bDex" id="bDex" hidden><div style="display:flex;gap:10px;align-items:center;width:min(900px,100%)"><h2 style="margin:0;flex:1;font:800 19px 'Noto Sans TC',sans-serif">📖 馴獸圖鑑 <small id="bDexN" style="opacity:.7"></small></h2><button id="bDexX" type="button">返回</button></div><div id="bPetTip" style="font:600 13px 'Noto Sans TC',sans-serif;color:#7dff9a;width:min(900px,100%)"></div><div class="bGrid" id="bGrid"></div></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var RAR=[['普通','#b8c4d8',0.02],['稀有','#6aa8ff',0.04],['超稀有','#c084fc',0.08],['傳說','#ffd24a',0.15]];
+var SP=[
+ ['squirrel','松鼠','🐿️',0,.62,22],['frog','青蛙','🐸',0,.6,20],['rabbit','兔子','🐰',0,.55,20],['crab','螃蟹','🦀',0,.52,18],['turtle','海龜','🐢',0,.5,18],
+ ['fox','狐狸','🦊',1,.36,9],['owl','貓頭鷹','🦉',1,.34,9],['penguin','企鵝','🐧',1,.34,8],['chameleon','變色龍','🦎',1,.32,8],
+ ['octopus','章魚','🐙',2,.2,4],['unicorn','獨角獸','🦄',2,.15,3],['dragon','小龍','🐉',2,.13,3],
+ ['rex','暴龍','🦖',3,.07,1],['sauro','長頸龍','🦕',3,.08,1],['drake','神龍','🐲',3,.06,1]
+];
+var BALLS=[['ball','普通球',1,20],['great','超級球',1.6,50],['ultra','高級球',2.5,120]];
+var KEY='rotorrun.beasts';
+function ld(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}if(!o||typeof o!=='object'){o={balls:{ball:5,great:0,ultra:0},dex:{},seen:{},pet:''};}o.balls=o.balls||{ball:0,great:0,ultra:0};o.dex=o.dex||{};o.seen=o.seen||{};return o;}
+var D=ld();function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
+function sp(id){for(var i=0;i<SP.length;i++)if(SP[i][0]===id)return SP[i];return null;}
+function petBonus(){var s=sp(D.pet);return s&&D.dex[D.pet]?RAR[s[3]][2]:0;}
+function applyBonus(){window.__petBonus=petBonus();}
+applyBonus();
+var cv=$('bCv'),cx=cv.getContext('2d'),W=800,H=500;
+var S=null,raf=0,last=0,ball='ball',openG=false;
+function R(){return window.__rotor;}
+function inIsle(){var r=R();return !!r&&r.state==='play'&&r.mode==='休閒島';}
+function coins(){return window.__econ?window.__econ.get():0;}
+function msg(t){$('bMsg').textContent=t;}
+function pickSp(){var t=0,i;for(i=0;i<SP.length;i++)t+=SP[i][5];var r=Math.random()*t;for(i=0;i<SP.length;i++){r-=SP[i][5];if(r<=0)return SP[i];}return SP[0];}
+function encounter(){
+  var s=pickSp();D.seen[s[0]]=1;sv();
+  S={sp:s,hp:100,x:560,y:300,vx:(Math.random()<0.5?-1:1)*(35+s[3]*32),st:'wild',t:0,stun:0,flash:0,ball:null,shake:0,sh:0,res:'',fx:[],t0:0};
+  msg('野生的 '+s[1]+'('+RAR[s[3]][0]+')出現了!點擊畫面把球丟過去,先電擊可以提高成功率。');renderBar();
+}
+function renderBar(){
+  var bar=$('bBar');bar.textContent='';
+  var go=S&&S.st==='wild';
+  var sh=document.createElement('button');sh.type='button';sh.textContent='⚡ 電擊(降低體力)';sh.disabled=!go;sh.addEventListener('click',zap);bar.appendChild(sh);
+  BALLS.forEach(function(b){var e=document.createElement('button');e.type='button';e.textContent=b[1]+' ×'+(D.balls[b[0]]|0);e.className=ball===b[0]?'on':'';e.addEventListener('click',function(){ball=b[0];renderBar();});bar.appendChild(e);});
+  [['ball',5],['great',3],['ultra',3]].forEach(function(a){var b=BALLS.filter(function(x){return x[0]===a[0];})[0],cost=b[3]*a[1];var e=document.createElement('button');e.type='button';e.className='pri';e.textContent='買 '+b[1]+'×'+a[1]+' $'+cost;e.disabled=coins()<cost;e.addEventListener('click',function(){if(window.__econ&&window.__econ.spend(cost)){D.balls[a[0]]=(D.balls[a[0]]|0)+a[1];sv();msg('買了 '+b[1]+' ×'+a[1]);renderBar();hud();}});bar.appendChild(e);});
+  if(S&&(S.st==='done'||S.st==='fled')){var n=document.createElement('button');n.type='button';n.className='pri';n.textContent='🔍 再遇見一隻';n.addEventListener('click',encounter);bar.appendChild(n);}
+  hud();
+}
+function hud(){$('bBalls').textContent='球:'+BALLS.map(function(b){return b[1].replace('球','')+(D.balls[b[0]]|0);}).join(' / ');$('bCoins').textContent='金幣 '+coins();}
+function zap(){
+  if(!S||S.st!=='wild')return;
+  var dmg=12+Math.floor(Math.random()*14);S.hp=Math.max(5,S.hp-dmg);S.flash=0.3;S.stun=1.3;
+  for(var i=0;i<10;i++)S.fx.push({x:S.x,y:S.y,vx:(Math.random()-0.5)*260,vy:(Math.random()-0.5)*260,life:0.4,max:0.4,c:'#ffe14a'});
+  try{window.__beep&&window.__beep(900,0.08,'square',0.04);}catch(e){}
+  if(Math.random()<0.03+S.sp[3]*0.035){S.st='fled';msg(S.sp[1]+' 被嚇得逃跑了…');renderBar();return;}
+  msg('電擊!'+S.sp[1]+' 的體力剩 '+S.hp+'%。趁牠發麻丟球!');
+}
+function throwBall(tx,ty){
+  if(!S||S.st!=='wild'||S.ball)return;
+  if((D.balls[ball]|0)<1){msg('這種球用完了,請買球或換別種球。');return;}
+  D.balls[ball]--;sv();S.ball={x0:110,y0:410,tx:tx,ty:ty,t:0,T:0.5,type:ball};renderBar();
+}
+function prob(ty){var b=BALLS.filter(function(x){return x[0]===ty;})[0];return Math.max(0.03,Math.min(0.97,S.sp[4]*(1+(1-S.hp/100)*1.6)*b[2]));}
+function loop(ts){
+  if(!openG)return;raf=requestAnimationFrame(loop);var dt=Math.min(0.05,(ts-last)/1000||0);last=ts;
+  if(S){
+    S.t+=dt;if(S.flash>0)S.flash-=dt;
+    if(S.st==='wild'){
+      if(S.stun>0)S.stun-=dt;else{S.x+=S.vx*dt;if(S.x<430){S.x=430;S.vx=Math.abs(S.vx);}if(S.x>700){S.x=700;S.vx=-Math.abs(S.vx);}if(Math.random()<dt*0.5)S.vx*=-1;}
+      S.y=300+Math.sin(S.t*3)*8;
+    }
+    if(S.ball){var b=S.ball;b.t+=dt;var u=Math.min(1,b.t/b.T);b.x=b.x0+(b.tx-b.x0)*u;b.y=b.y0+(b.ty-b.y0)*u-Math.sin(u*Math.PI)*110;
+      if(u>=1){S.ball=null;var hit=Math.hypot(S.x-b.tx,S.y-b.ty)<62&&S.st==='wild';
+        if(hit){S.st='shake';S.sh=0;S.t0=0;S.p=prob(b.type);S.pb=b.type;msg('命中!'+S.sp[1]+' 被收進球裡…');}
+        else{msg('沒打中!球彈開了(球已消耗)。');renderBar();if(!(D.balls.ball|0)&&!(D.balls.great|0)&&!(D.balls.ultra|0))msg('沒打中,而且球用完了!買球再試試。');}}}
+    if(S.st==='shake'){S.t0+=dt;var k=S.t0/0.8;
+      if(k>=S.sh+1){S.sh++;var pp=Math.pow(S.p,1/3);
+        if(S.sh<=3&&Math.random()>pp){S.st='broke';S.t0=0;}
+        else if(S.sh>=3){S.st='caught';S.t0=0;}}}
+    if(S.st==='broke'){S.t0+=dt;if(S.t0>0.6){var fl=0.15+S.sp[3]*0.06;if(Math.random()<fl){S.st='fled';msg(S.sp[1]+' 掙脫後逃走了…');}else{S.st='wild';S.stun=0.6;msg(S.sp[1]+' 掙脫了!再丟一次吧。');}renderBar();}}
+    if(S.st==='caught'){S.t0+=dt;if(S.t0>0.5){S.st='done';var id=S.sp[0],first=!D.dex[id];D.dex[id]=(D.dex[id]|0)+1;sv();
+      var bonus=0;if(first){bonus=[30,80,200,500][S.sp[3]];if(window.__econ)window.__econ.add(bonus);if(!D.pet){D.pet=id;sv();applyBonus();}}
+      msg('🎉 馴服了 '+S.sp[1]+'!'+(first?'(新發現,獎勵 '+bonus+' 金幣'+(D.pet===id?',並成為你的夥伴':'')+')':'(已有 '+D.dex[id]+' 隻)'));renderBar();
+      for(var i=0;i<30;i++)S.fx.push({x:S.x,y:S.y,vx:(Math.random()-0.5)*420,vy:(Math.random()-0.9)*420,life:0.9,max:0.9,c:i%2?'#ffd24a':'#7dff9a'});}}
+    for(var i2=S.fx.length-1;i2>=0;i2--){var f=S.fx[i2];f.life-=dt;if(f.life<=0){S.fx.splice(i2,1);continue;}f.x+=f.vx*dt;f.y+=f.vy*dt;}
+  }
+  draw();
+}
+function drawBall(x,y,r,type,ang){
+  cx.save();cx.translate(x,y);cx.rotate(ang||0);
+  var col=type==='ultra'?'#e0a526':type==='great'?'#2f6fe0':'#22b39a';
+  cx.beginPath();cx.arc(0,0,r,0,6.283);cx.fillStyle='#f4f1e6';cx.fill();
+  cx.beginPath();cx.arc(0,0,r,Math.PI*1.1,Math.PI*1.9);cx.closePath();cx.fillStyle=col;cx.fill();
+  cx.strokeStyle='#1d2a2a';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,r,0,6.283);cx.stroke();
+  cx.fillStyle='#1d2a2a';cx.font='700 '+Math.round(r*0.9)+'px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('★',0,r*0.35);
+  cx.restore();
+}
+function draw(){
+  cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,W,H);
+  var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7fd3f0');g.addColorStop(0.55,'#bfeaf5');g.addColorStop(0.55,'#4fa86a');g.addColorStop(1,'#2e7a4a');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.fillStyle='#3d9459';cx.beginPath();cx.ellipse(560,350,200,40,0,0,6.283);cx.fill();
+  // palm
+  cx.fillStyle='#8a5a2b';cx.fillRect(740,170,10,150);cx.fillStyle='#2e9a5a';for(var i=0;i<5;i++){cx.beginPath();cx.ellipse(745+Math.cos(i*1.26)*26,170+Math.sin(i*1.26)*14,28,8,i*1.26,0,6.283);cx.fill();}
+  // player drone
+  cx.save();cx.translate(80,430);cx.strokeStyle='#3de0ff';cx.lineWidth=4;cx.beginPath();cx.moveTo(-26,-8);cx.lineTo(26,-8);cx.stroke();cx.fillStyle='#3de0ff';cx.beginPath();cx.ellipse(0,-6,13,8,0,0,6.283);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.moveTo(-34,-16);cx.lineTo(-18,-16);cx.moveTo(18,-16);cx.lineTo(34,-16);cx.stroke();cx.restore();
+  if(!S)return;
+  var s=S.sp,rc=RAR[s[3]];
+  cx.textAlign='center';cx.textBaseline='middle';
+  if(S.st==='wild'||S.st==='fled'){
+    if(S.st==='fled'){cx.globalAlpha=0.35;}
+    cx.fillStyle='rgba(0,0,0,.18)';cx.beginPath();cx.ellipse(S.x,S.y+46,34,9,0,0,6.283);cx.fill();
+    if(S.flash>0){cx.shadowColor='#ffe14a';cx.shadowBlur=24;}
+    cx.font='70px sans-serif';cx.fillText(s[2],S.x,S.y);cx.shadowBlur=0;cx.globalAlpha=1;
+    // hp bar + name
+    cx.fillStyle='rgba(6,10,18,.75)';cx.fillRect(S.x-60,S.y-70,120,24);cx.fillStyle='#fff';cx.font='700 12px sans-serif';cx.fillText(s[1]+'  '+rc[0],S.x,S.y-62);
+    cx.fillStyle='#223';cx.fillRect(S.x-54,S.y-54,108,5);cx.fillStyle=S.hp>50?'#7dff9a':S.hp>25?'#ffd24a':'#ff6b7a';cx.fillRect(S.x-54,S.y-54,108*S.hp/100,5);
+    cx.strokeStyle=rc[1];cx.lineWidth=2;cx.strokeRect(S.x-60,S.y-70,120,24);
+  }else if(S.st==='shake'||S.st==='broke'||S.st==='caught'||S.st==='done'){
+    var wob=S.st==='shake'?Math.sin(S.t0*8*Math.PI/0.8*0.5*2)*0.35*Math.max(0,1-((S.t0/0.8)%1)):0;
+    if(S.st==='broke'){cx.font='70px sans-serif';cx.globalAlpha=Math.min(1,S.t0*3);cx.fillText(s[2],S.x,S.y);cx.globalAlpha=1;}
+    if(S.st!=='done')drawBall(S.x,S.y+20,22,S.pb||ball,wob);
+    else{drawBall(S.x,S.y+20,22,S.pb||ball,0);cx.fillStyle='rgba(6,10,18,.75)';cx.fillRect(S.x-80,S.y-60,160,28);cx.fillStyle='#7dff9a';cx.font='800 15px sans-serif';cx.fillText('✔ 馴服成功',S.x,S.y-46);}
+  }
+  if(S.ball){drawBall(S.ball.x,S.ball.y,14,S.ball.type,S.ball.t*14);}
+  S.fx.forEach(function(f){cx.globalAlpha=f.life/f.max;cx.fillStyle=f.c;cx.fillRect(f.x-2,f.y-2,5,5);cx.globalAlpha=1;});
+  if(D.pet&&D.dex[D.pet]){var ps=sp(D.pet);cx.font='34px sans-serif';cx.fillText(ps[2],150,440+Math.sin(Date.now()/300)*4);}
+}
+cv.addEventListener('pointerdown',function(e){
+  if(!S)return;var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+  if(x<200&&y>300)return;throwBall(x,y);
+});
+function dexOpen(){
+  $('bDex').hidden=false;var g=$('bGrid');g.textContent='';var n=0;
+  SP.forEach(function(s){
+    var have=D.dex[s[0]]|0;if(have)n++;
+    var c=document.createElement('div');c.className='bCard'+(have?'':' un')+(D.pet===s[0]&&have?' pet':'');
+    var rc=RAR[s[3]];c.innerHTML='<i></i><b></b><small></small>';c.querySelector('i').textContent=s[2];c.querySelector('b').textContent=D.seen[s[0]]||have?s[1]:'???';
+    c.querySelector('small').textContent=rc[0]+(have?' · 夥伴加成 +'+Math.round(rc[2]*100)+'% 島上金幣 · 已有 '+have:D.seen[s[0]]?' · 見過':'');c.querySelector('small').style.color=rc[1];
+    if(have){var b=document.createElement('button');b.type='button';b.textContent=D.pet===s[0]?'目前的夥伴':'設為夥伴';b.disabled=D.pet===s[0];b.addEventListener('click',function(){D.pet=s[0];sv();applyBonus();dexOpen();});c.appendChild(b);}
+    g.appendChild(c);
+  });
+  $('bDexN').textContent=n+' / '+SP.length;
+  var ps=sp(D.pet);$('bPetTip').textContent=ps&&D.dex[D.pet]?'目前夥伴:'+ps[2]+' '+ps[1]+'(休閒島賺到的金幣 +'+Math.round(petBonus()*100)+'%)':'還沒有夥伴。馴服生物後可以在這裡指定一隻,提升島上賺到的金幣。';
+}
+function open(){
+  var r=R();if(!inIsle()||!r.G)return;
+  r.G.inPoi=true;openG=true;$('beast').hidden=false;$('bDex').hidden=true;encounter();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function close(){
+  openG=false;cancelAnimationFrame(raf);$('beast').hidden=true;var r=R();if(r&&r.G)r.G.inPoi=false;S=null;
+}
+$('catchBtn').addEventListener('click',function(e){e.stopPropagation();open();$('catchBtn').blur();});
+$('bExit').addEventListener('click',close);
+$('bDexB').addEventListener('click',dexOpen);$('bDexX').addEventListener('click',function(){$('bDex').hidden=true;});
+document.addEventListener('keydown',function(e){if(!openG)return;if(e.key==='Escape'){e.stopPropagation();if(!$('bDex').hidden)$('bDex').hidden=true;else close();}},true);
+setInterval(function(){$('catchBtn').hidden=!(inIsle()&&!openG&&!(R().G&&R().G.inPoi));if(openG&&!inIsle())close();},300);
+window.__beast={get S(){return S;},get D(){return D;},open:open,sp:SP,force:function(id){var s=sp(id);if(S&&s){S.sp=s;}}};
 })();
 </script>
 
