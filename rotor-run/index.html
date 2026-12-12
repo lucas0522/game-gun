@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v116 · 2026-12-12</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v117 · 2026-12-12</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4384,6 +4384,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v117',d:'2026-12-12',t:['新增「節慶限定小遊戲」:靠近節日(節日前 14 天到後 3 天)時,大廳右下角會出現節日按鈕,可玩 45 秒限定小遊戲,節日過後自動收起','目前收錄 9 個節日:聖誕節、跨年煙火、春節、元宵、情人節、端午、七夕、中秋、萬聖節;分成「接接樂」(移動無人機接禮物)與「點點樂」(點擊目標)兩種玩法','得分換金幣(每天前 5 次有獎勵,最多每次 400),並記錄各節日最高分']},
  {v:'v116',d:'2026-12-12',t:['塔防新增難度選擇(房主在「合作塔防」按鈕下方選):簡單(原本的強度)、普通(預設,比原本更難)、困難、地獄;難度越高敵人血量成長越快、數量更多、速度更快,基地生命與起始資金更少,BOSS 更硬','難度越高結算獎勵倍率越高(簡單 ×0.8、普通 ×1、困難 ×1.6、地獄 ×2.2);地獄第 10 波起每 5 波出現雙 BOSS']},
  {v:'v115',d:'2026-12-12',t:['新增「友軍哨兵」技能(主動模組,機庫商店買):在原地放下一座我方哨兵,自動攻擊 380px 內的敵方哨兵,存在 12 秒後自行消失;最多同時 3 座','升級可延長存在時間(12/16/20 秒)並加快射速;畫面上有射程圈與剩餘時間環']},
  {v:'v114',d:'2026-12-12',t:['拍照與相簿重新排版:照片改成拍立得風格(白邊框、下方標示模式、日期、分數與擊落數),相簿改成置中卡片 + 傾斜相片牆,放大檢視可上一張/下一張','相簿有空狀態提示;下載在支援的環境會直接存檔,否則可長按或右鍵另存']},
@@ -5417,6 +5418,172 @@ setInterval(function(){
   var m=$('menu');alb.hidden=!(m&&!m.hidden&&$('album').hidden);
 },300);
 upd();
+})();
+</script>
+
+<style>
+#seasonBtn{position:fixed;right:12px;bottom:12px;z-index:7;font:800 14px 'Noto Sans TC',sans-serif;color:#fff;background:linear-gradient(135deg,#c0392b,#e67e22);border:2px solid #ffd24a;border-radius:12px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.45);animation:seasonPulse 2s ease-in-out infinite}
+#seasonBtn[hidden]{display:none}
+@keyframes seasonPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){#seasonBtn{animation:none}}
+#season{z-index:46;background:radial-gradient(ellipse at 50% 0%,rgba(40,60,110,.6),rgba(5,9,17,.97) 70%);flex-direction:column;align-items:center;justify-content:center;padding:10px;gap:8px;color:#e6edf7;font-family:'Noto Sans TC',sans-serif}
+#season[hidden]{display:none!important}
+#season .sTop{display:flex;width:min(900px,100%);align-items:center;gap:10px}
+#season .sTop h2{margin:0;flex:1;font:800 20px 'Noto Sans TC',sans-serif}
+#season button{position:static;font:700 14px 'Noto Sans TC',sans-serif;padding:8px 14px;border-radius:10px;border:2px solid #34456a;background:#101a2e;color:#e6edf7;cursor:pointer}
+#season button.pri{border-color:#ffd24a;background:#3a2a0c;color:#ffe08a}
+#season .sCards[hidden],#season canvas[hidden]{display:none!important}
+#season .sCards{display:flex;flex-direction:column;gap:10px;width:min(560px,100%)}
+#season .sCard{display:flex;gap:12px;align-items:center;text-align:left;padding:14px;border-radius:14px;border:2px solid #ffd24a;background:rgba(40,30,12,.7);cursor:pointer;color:#e6edf7}
+#season .sCard i{font-style:normal;font-size:40px}
+#season .sCard b{display:block;font-size:17px}#season .sCard small{display:block;opacity:.8;font-weight:500;line-height:1.5;margin-top:2px}
+#season canvas{width:min(900px,100%);max-height:calc(100% - 90px);aspect-ratio:8/5;border-radius:12px;border:1px solid #34456a;touch-action:none;background:#0b1424}
+#season .sMsg{min-height:20px;font:600 13px 'Noto Sans TC',sans-serif;color:#9fb3d6;text-align:center}
+#season .sEnd{position:absolute;inset:0;background:rgba(5,9,17,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;font:700 16px 'Noto Sans TC',sans-serif}
+#season .sEnd[hidden]{display:none!important}
+#season .sEnd h2{margin:0;font-size:28px;color:#ffd24a}
+</style>
+<button id="seasonBtn" type="button" hidden></button>
+<div class="overlay" id="season" hidden>
+  <div class="sTop"><h2 id="sTitle">🎉 節慶活動</h2><button id="sBack" type="button">返回</button></div>
+  <div class="sCards" id="sCards"></div>
+  <canvas id="sCv" width="800" height="500" hidden></canvas>
+  <div class="sMsg" id="sMsg"></div>
+  <div class="sEnd" id="sEnd" hidden><h2 id="sEndT"></h2><div id="sEndB"></div><div style="display:flex;gap:10px"><button class="pri" id="sAgain" type="button">再玩一次</button><button id="sEndBack" type="button">返回</button></div></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var LUN={cny:['2027-02-06','2028-01-26'],lantern:['2027-02-20','2028-02-09'],dragon:['2027-06-09','2028-05-28'],qixi:['2027-08-08','2028-08-26'],moon:['2027-09-15','2028-10-03']};
+var HOL=[
+  {id:'xmas',name:'聖誕節',emoji:'🎄',md:[12,25],mode:'catch',good:['🎁','🎁','⭐','🍬'],gold:'🔔',bad:['🪨'],amb:'❄',bg:['#0e2a47','#143d2f'],desc:'移動無人機接住從天而降的禮物,別碰到煤炭!'},
+  {id:'nye',name:'跨年煙火',emoji:'🎆',md:[12,31],mode:'pop',good:['🚀','🚀','🎇'],gold:'🎆',bad:['💣'],amb:'✨',bg:['#0a0f2a','#2a1040'],desc:'點擊升空的煙火讓它在夜空綻放,小心點到炸彈!'},
+  {id:'cny',name:'春節',emoji:'🧧',lun:'cny',mode:'catch',good:['🧧','🧧','🪙','🍊'],gold:'🏮',bad:['💥'],amb:'✨',bg:['#4a0d0d','#7a1a10'],desc:'接住紅包和金幣,躲開亂飛的鞭炮!'},
+  {id:'lantern',name:'元宵節',emoji:'🏮',lun:'lantern',mode:'pop',good:['🏮','🏮','🏮'],gold:'🐉',bad:['💣'],amb:'✨',bg:['#1a0a2a','#3a1228'],desc:'點擊飄起的燈籠,猜中越多分數越高!'},
+  {id:'val',name:'情人節',emoji:'💝',md:[2,14],mode:'catch',good:['💖','💗','🌹'],gold:'💍',bad:['💔'],amb:'🌸',bg:['#3a0f2e','#5a1840'],desc:'接住愛心與玫瑰,別碰到破碎的心!'},
+  {id:'dragon',name:'端午節',emoji:'🐲',lun:'dragon',mode:'catch',good:['🍙','🍙','🌿'],gold:'🐲',bad:['🪨'],amb:'🌿',bg:['#0b2f3a','#0f4a3a'],desc:'接住粽子和艾草,躲開河裡的石頭!'},
+  {id:'qixi',name:'七夕',emoji:'🌌',lun:'qixi',mode:'catch',good:['⭐','🐦','💫'],gold:'🌠',bad:['☁️'],amb:'✨',bg:['#0a1038','#251050'],desc:'接住星星與喜鵲,為牛郎織女搭起鵲橋!'},
+  {id:'moon',name:'中秋節',emoji:'🥮',lun:'moon',mode:'pop',good:['🥮','🥮','🌕'],gold:'🐇',bad:['💣'],amb:'✨',bg:['#101a3a','#2a2a50'],desc:'點擊月餅和月亮,別碰到壞掉的炸彈!'},
+  {id:'hallo',name:'萬聖節',emoji:'🎃',md:[10,31],mode:'pop',good:['🎃','🎃','👻'],gold:'🦇',bad:['💣'],amb:'🦇',bg:['#1a0a2e','#3a1a08'],desc:'點擊跳出來的南瓜和幽靈,別點到炸彈!'}
+];
+function today(){var s=window.__seasonDate;var d=s?new Date(s+'T12:00:00'):new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function dateOf(h,y){if(h.md)return new Date(y,h.md[0]-1,h.md[1]);var L=LUN[h.lun];for(var i=0;i<L.length;i++){var p=L[i].split('-');if(+p[0]===y)return new Date(+p[0],+p[1]-1,+p[2]);}return null;}
+function active(){
+  var t=today(),y=t.getFullYear(),out=[];
+  HOL.forEach(function(h){[y-1,y,y+1].forEach(function(yy){var d=dateOf(h,yy);if(!d)return;var diff=Math.round((d-t)/86400000);if(diff>=-3&&diff<=14)out.push({h:h,diff:diff,date:d});});});
+  out.sort(function(a,b){return Math.abs(a.diff)-Math.abs(b.diff);});
+  var seen={};return out.filter(function(o){if(seen[o.h.id])return false;seen[o.h.id]=1;return true;});
+}
+var SK='rotorrun.season';
+function ld(){try{return JSON.parse(localStorage.getItem(SK)||'{}')||{};}catch(e){return{};}}
+function sv(o){try{localStorage.setItem(SK,JSON.stringify(o));}catch(e){}}
+function dayKey(){var t=today();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();}
+var cv=$('sCv'),cx=cv.getContext('2d'),W=800,H=500;
+var G=null,raf=0,last=0,cur=null,keys={},px=400,tx=400;
+function dtext(o){return o.diff>0?'還有 '+o.diff+' 天':o.diff===0?'就是今天!':'剛過 '+(-o.diff)+' 天';}
+function refreshBtn(){
+  var a=active(),b=$('seasonBtn'),m=$('menu');
+  b.hidden=!(a.length&&m&&!m.hidden&&$('season').hidden&&(!window.__td||!window.__td.active));
+  if(a.length)b.textContent=a[0].h.emoji+' '+a[0].h.name+'限定遊戲';
+}
+function showMenu(){
+  cancelAnimationFrame(raf);G=null;cv.hidden=true;$('sEnd').hidden=true;$('sCards').hidden=false;$('sTitle').textContent='🎉 節慶活動';$('sMsg').textContent='靠近節日時會開放限定小遊戲,節日過後就會收起來。';
+  var box=$('sCards');box.textContent='';var data=ld();
+  active().forEach(function(o){
+    var c=document.createElement('button');c.type='button';c.className='sCard';var best=(data[o.h.id]&&data[o.h.id].best)||0;
+    c.innerHTML='<i></i><span><b></b><small></small></span>';c.firstChild.textContent=o.h.emoji;
+    c.querySelector('b').textContent=o.h.name+'限定:'+({catch:'接接樂',pop:'點點樂'})[o.h.mode]+'('+dtext(o)+')';
+    c.querySelector('small').textContent=o.h.desc+'  最高分 '+best;
+    c.addEventListener('click',function(){start(o.h);});box.appendChild(c);
+  });
+}
+function open(){$('season').hidden=false;showMenu();}
+function close(){cancelAnimationFrame(raf);G=null;$('season').hidden=true;}
+function start(h){
+  cur=h;$('sCards').hidden=true;cv.hidden=false;$('sEnd').hidden=true;$('sTitle').textContent=h.emoji+' '+h.name+'限定';
+  $('sMsg').textContent=h.mode==='catch'?'拖曳(或 ←/→、A/D)移動無人機接禮物 · 45 秒':'點擊目標得分,別點到炸彈 · 45 秒';
+  G={t:45,score:0,combo:0,items:[],fx:[],amb:[],sp:0,shake:0,hits:0,miss:0};px=tx=400;
+  for(var i=0;i<30;i++)G.amb.push({x:Math.random()*W,y:Math.random()*H,v:20+Math.random()*40,s:10+Math.random()*10});
+  last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function spawn(){
+  var h=cur,r=Math.random(),it={x:40+Math.random()*(W-80),life:0};
+  if(h.mode==='catch'){
+    it.y=-30;it.vy=130+Math.random()*110+(45-G.t)*2.5;it.vx=(Math.random()-0.5)*40;
+    if(r<0.07){it.e=h.gold;it.pt=50;it.good=1;}else if(r<0.3){it.e=h.bad[0];it.pt=-15;it.good=0;}else{it.e=h.good[Math.floor(Math.random()*h.good.length)];it.pt=10;it.good=1;}
+  }else{
+    it.y=H+30;it.x=60+Math.random()*(W-120);var ys=-(380+Math.random()*180);it.vy=ys;it.vx=(Math.random()-0.5)*80;it.g=230;it.max=1.5+Math.random()*0.8;
+    if(r<0.07){it.e=h.gold;it.pt=50;it.good=1;}else if(r<0.28){it.e=h.bad[0];it.pt=-15;it.good=0;}else{it.e=h.good[Math.floor(Math.random()*h.good.length)];it.pt=10;it.good=1;}
+  }
+  G.items.push(it);
+}
+function burst(x,y,col,n){for(var i=0;i<(n||12);i++){var a=Math.random()*6.283,s=60+Math.random()*180;G.fx.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:0.6,max:0.6,c:col});}}
+function gain(it,x,y){
+  if(it.good){G.combo++;var m=1+Math.min(2,Math.floor(G.combo/5)*0.5),p=Math.round(it.pt*m);G.score+=p;G.hits++;G.fx.push({txt:'+'+p,x:x,y:y,vy:-60,life:0.8,max:0.8,c:'#ffd24a'});burst(x,y,'#ffd24a',10);}
+  else{G.combo=0;G.score=Math.max(0,G.score+it.pt);G.miss++;G.shake=0.25;G.fx.push({txt:String(it.pt),x:x,y:y,vy:-60,life:0.8,max:0.8,c:'#ff6b7a'});burst(x,y,'#ff6b7a',14);}
+}
+function loop(ts){
+  if(!G)return;raf=requestAnimationFrame(loop);var dt=Math.min(0.05,(ts-last)/1000||0);last=ts;
+  G.t-=dt;
+  if(keys.l)tx-=520*dt;if(keys.r)tx+=520*dt;tx=Math.max(40,Math.min(W-40,tx));px+=(tx-px)*Math.min(1,dt*14);
+  G.sp-=dt;if(G.sp<=0&&G.t>0){spawn();G.sp=Math.max(0.28,0.8-(45-G.t)*0.012)*(cur.mode==='pop'?1.1:1);}
+  for(var i=G.items.length-1;i>=0;i--){
+    var it=G.items[i];it.life+=dt;
+    if(cur.mode==='catch'){it.y+=it.vy*dt;it.x+=it.vx*dt;
+      if(it.y>H-62&&it.y<H-10&&Math.abs(it.x-px)<46){gain(it,it.x,it.y);G.items.splice(i,1);continue;}
+      if(it.y>H+30){if(it.good&&it.pt>0)G.combo=0;G.items.splice(i,1);}
+    }else{it.vy+=it.g*dt;it.y+=it.vy*dt;it.x+=it.vx*dt;if(it.y>H+40&&it.life>0.5){if(it.good)G.combo=0;G.items.splice(i,1);}}
+  }
+  for(i=G.fx.length-1;i>=0;i--){var f=G.fx[i];f.life-=dt;if(f.life<=0){G.fx.splice(i,1);continue;}if(f.txt)f.y+=f.vy*dt;else{f.x+=f.vx*dt;f.y+=f.vy*dt;}}
+  G.amb.forEach(function(a){a.y+=a.v*dt;a.x+=Math.sin(a.y/40)*0.4;if(a.y>H+10){a.y=-10;a.x=Math.random()*W;}});
+  if(G.shake>0)G.shake-=dt;
+  draw();
+  if(G.t<=0)finish();
+}
+function draw(){
+  var h=cur;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,W,H);
+  var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,h.bg[0]);g.addColorStop(1,h.bg[1]);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  if(G.shake>0)cx.translate((Math.random()-0.5)*8,(Math.random()-0.5)*8);
+  cx.globalAlpha=0.5;cx.textAlign='center';cx.textBaseline='middle';G.amb.forEach(function(a){cx.font=a.s+'px sans-serif';cx.fillText(h.amb,a.x,a.y);});cx.globalAlpha=1;
+  G.items.forEach(function(it){cx.font='36px sans-serif';cx.fillText(it.e,it.x,it.y);});
+  if(h.mode==='catch'){
+    cx.save();cx.translate(px,H-44);
+    cx.strokeStyle='#3de0ff';cx.lineWidth=4;cx.beginPath();cx.moveTo(-26,-8);cx.lineTo(26,-8);cx.moveTo(-18,-8);cx.lineTo(-30,-18);cx.moveTo(18,-8);cx.lineTo(30,-18);cx.stroke();
+    cx.fillStyle='#3de0ff';cx.beginPath();cx.ellipse(0,-12,13,7,0,0,6.283);cx.fill();
+    cx.strokeStyle='rgba(255,255,255,.8)';cx.lineWidth=3;cx.beginPath();cx.moveTo(-40,-22);cx.lineTo(-20,-22);cx.moveTo(20,-22);cx.lineTo(40,-22);cx.stroke();
+    cx.fillStyle='#ffd24a';cx.beginPath();cx.moveTo(-34,0);cx.lineTo(34,0);cx.lineTo(26,20);cx.lineTo(-26,20);cx.closePath();cx.fill();
+    cx.restore();
+  }
+  G.fx.forEach(function(f){var u=f.life/f.max;cx.globalAlpha=u;if(f.txt){cx.fillStyle=f.c;cx.font='800 24px sans-serif';cx.fillText(f.txt,f.x,f.y);}else{cx.fillStyle=f.c;cx.fillRect(f.x-2,f.y-2,4,4);}cx.globalAlpha=1;});
+  cx.setTransform(1,0,0,1,0,0);
+  cx.fillStyle='rgba(6,10,18,.6)';cx.fillRect(0,0,W,40);cx.fillStyle='#e6edf7';cx.font='800 20px sans-serif';cx.textAlign='left';cx.fillText('分數 '+G.score,14,21);
+  cx.textAlign='center';cx.fillStyle=G.t<8?'#ff6b7a':'#e6edf7';cx.fillText('⏱ '+Math.max(0,Math.ceil(G.t)),W/2,21);
+  cx.textAlign='right';cx.fillStyle=G.combo>=5?'#ffd24a':'#9fb3d6';cx.fillText(G.combo>1?'連擊 ×'+G.combo:'',W-14,21);
+}
+function finish(){
+  var h=cur,sc=G.score,d=ld(),e=d[h.id]||{best:0,plays:0,day:'',paid:0};
+  var nb=sc>e.best;e.best=Math.max(e.best,sc);e.plays++;var dk=dayKey();if(e.day!==dk){e.day=dk;e.paid=0;}
+  var rw=0;if(e.paid<5){rw=Math.min(400,Math.round(sc*1.2));e.paid++;if(rw&&window.__econ)window.__econ.add(rw);}
+  d[h.id]=e;sv(d);cancelAnimationFrame(raf);G=null;
+  $('sEndT').textContent=(nb&&sc>0?'🏆 新紀錄!':'時間到!')+' '+sc+' 分';
+  $('sEndB').textContent=(rw?'獲得 '+rw+' 金幣':'今天的獎勵次數用完了(每天 5 次),仍可繼續玩')+'  ·  最高分 '+e.best;
+  $('sEnd').hidden=false;
+}
+cv.addEventListener('pointerdown',function(e){
+  if(!G)return;var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+  if(cur.mode==='catch'){tx=x;return;}
+  var bi=-1,bd=44;G.items.forEach(function(it,i){var dd=Math.hypot(it.x-x,it.y-y);if(dd<bd){bd=dd;bi=i;}});
+  if(bi>=0){var it=G.items[bi];G.items.splice(bi,1);gain(it,it.x,it.y);}else{burst(x,y,'#9fb3d6',4);}
+});
+cv.addEventListener('pointermove',function(e){if(!G||cur.mode!=='catch')return;if(e.buttons||e.pointerType==='mouse'){var r=cv.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*W;}});
+document.addEventListener('keydown',function(e){if(!G)return;var k=e.key;if(k==='ArrowLeft'||k==='a'||k==='A'){keys.l=1;e.preventDefault();}if(k==='ArrowRight'||k==='d'||k==='D'){keys.r=1;e.preventDefault();}});
+document.addEventListener('keyup',function(e){var k=e.key;if(k==='ArrowLeft'||k==='a'||k==='A')keys.l=0;if(k==='ArrowRight'||k==='d'||k==='D')keys.r=0;});
+$('seasonBtn').addEventListener('click',open);
+$('sBack').addEventListener('click',function(){if(G||!cv.hidden){showMenu();}else close();});
+$('sEndBack').addEventListener('click',function(){showMenu();});
+$('sAgain').addEventListener('click',function(){if(cur)start(cur);});
+setInterval(refreshBtn,400);refreshBtn();
+window.__season={active:function(){return active().map(function(o){return {id:o.h.id,diff:o.diff};});},start:function(id){HOL.forEach(function(h){if(h.id===id){$('season').hidden=false;start(h);}});},get G(){return G;},finishNow:function(){if(G)G.t=0;}};
 })();
 </script>
 
