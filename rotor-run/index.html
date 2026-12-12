@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v113 · 2026-12-12</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v114 · 2026-12-12</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4359,6 +4359,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v114',d:'2026-12-12',t:['拍照與相簿重新排版:照片改成拍立得風格(白邊框、下方標示模式、日期、分數與擊落數),相簿改成置中卡片 + 傾斜相片牆,放大檢視可上一張/下一張','相簿有空狀態提示;下載在支援的環境會直接存檔,否則可長按或右鍵另存']},
  {v:'v113',d:'2026-12-12',t:['無人機可以拍照:飛行中按畫面上方的「📷 拍照」或 M 鍵,會把當下畫面(含 3D 視角)拍成照片,附日期、模式與分數,並有快門閃光','大廳左下角新增「📷 相簿」:瀏覽、放大、刪除、下載照片;最多保留最近 12 張,存在瀏覽器裡(長按或右鍵圖片也可另存)']},
  {v:'v112',d:'2026-12-12',t:['新增 4 種機型(機庫商店「機型」分頁):裝甲型(450,碰撞耗電 -50%)、偵察型(380,極靈活)、節能型(520,耗電 -45%)、王牌型(900,全面強化)']},
  {v:'v111',d:'2026-12-12',t:['新增 2 個元素技能(主動模組,機庫商店買):旋風斬(風,吹開並暈眩周圍哨兵、吹散 Boss 彈幕)、劇毒雲(毒,原地留下毒雲持續毒害並減速哨兵)','元素技能現在共 6 種:火、冰、雷、土、風、毒;風和毒同樣可升到 3 級(擊退距離、毒雲時間)']},
@@ -5275,25 +5276,41 @@ window.__td={hostStart:hostStart,onMsg:onMsg,get active(){return active;},get S(
 #camFlash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:70;transition:opacity .35s}
 #albBtn{position:fixed;left:12px;bottom:12px;z-index:7;font:700 14px 'Noto Sans TC',sans-serif;color:#e6edf7;background:rgba(16,26,46,.92);border:2px solid #34456a;border-radius:10px;padding:8px 12px;cursor:pointer}
 #albBtn[hidden]{display:none}
-#album{z-index:45;background:rgba(5,9,17,.96);flex-direction:column;align-items:stretch;justify-content:flex-start;padding:14px;gap:10px;overflow:auto}
+#album{z-index:45;background:radial-gradient(ellipse at 50% 0%,rgba(30,50,90,.55),rgba(5,9,17,.97) 70%);align-items:center;justify-content:center;padding:12px}
 #album[hidden]{display:none!important}
-#album h2{margin:0;color:#e6edf7;font:700 20px 'Noto Sans TC',sans-serif}
-#albGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-#albGrid img{width:100%;display:block;border-radius:6px;border:2px solid #243452;cursor:pointer;background:#0b1424}
-#albView{display:none;flex-direction:column;align-items:center;gap:8px}
-#albView img{max-width:100%;max-height:62vh;border-radius:8px;border:2px solid #34456a}
-#album button{position:static;font:700 14px 'Noto Sans TC',sans-serif;padding:8px 14px;border-radius:8px;border:2px solid #34456a;background:#101a2e;color:#e6edf7;cursor:pointer}
-#album .tip{color:#9fb3d6;font:500 12.5px 'Noto Sans TC',sans-serif}
+#album .albCard{width:min(940px,100%);max-height:100%;display:flex;flex-direction:column;gap:12px;background:rgba(12,20,38,.92);border:1px solid #2a3c62;border-radius:18px;padding:18px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.55);overflow:hidden}
+#album .albHead{display:flex;align-items:center;gap:10px}
+#album h2{margin:0;color:#e6edf7;font:800 22px 'Noto Sans TC',sans-serif;letter-spacing:.04em;flex:1}
+#album h2 small{font:600 13px 'Noto Sans TC',sans-serif;color:#7fe7ff;background:rgba(61,224,255,.12);border:1px solid rgba(61,224,255,.35);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+#album .tip{color:#8fa3c8;font:500 12.5px/1.5 'Noto Sans TC',sans-serif}
+#albGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px 16px;overflow:auto;padding:8px 6px 10px;min-height:0}
+#albGrid .pol{background:#f3efe4;padding:8px 8px 10px;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.45);cursor:pointer;transition:transform .15s,box-shadow .15s;transform:rotate(var(--r,0deg));text-align:left}
+#albGrid .pol:hover{transform:rotate(0deg) translateY(-4px) scale(1.03);box-shadow:0 12px 26px rgba(0,0,0,.55)}
+#albGrid .pol img{width:100%;display:block;aspect-ratio:5/3;object-fit:cover;background:#0b1424}
+#albGrid .pol b{display:block;margin-top:7px;color:#1c2433;font:800 13px 'Noto Sans TC',sans-serif}
+#albGrid .pol span{display:block;color:#6a7488;font:500 11px 'Noto Sans TC',sans-serif;margin-top:1px}
+#albGrid .empty{grid-column:1/-1;text-align:center;padding:46px 10px;color:#8fa3c8;font:600 14px/1.8 'Noto Sans TC',sans-serif}
+#albGrid .empty i{display:block;font-style:normal;font-size:44px;margin-bottom:6px}
+#albView{display:none;flex-direction:column;align-items:center;gap:12px;min-height:0;overflow:auto}
+#albView img{max-width:100%;max-height:60vh;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.6);background:#f3efe4}
+#albView .nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#album button{position:static;font:700 14px 'Noto Sans TC',sans-serif;padding:8px 14px;border-radius:10px;border:2px solid #34456a;background:#101a2e;color:#e6edf7;cursor:pointer}
+#album button:hover{border-color:#3de0ff}
+#album button.pri{border-color:#3de0ff;background:#12304a}
+#album button.dng{border-color:#6a2a38;color:#ff8c9a}
+#album button:disabled{opacity:.4;cursor:default}
+#albX{padding:6px 12px!important}
 </style>
 <button id="camBtn" type="button" hidden title="拍照(M)">📷 拍照</button>
 <div id="camFlash"></div>
 <button id="albBtn" type="button" hidden>📷 相簿</button>
 <div class="overlay" id="album" hidden>
-  <h2>📷 相簿 <span id="albN" style="font-size:14px;opacity:.7"></span></h2>
-  <div class="tip">最多保留最近 12 張,存在這個瀏覽器裡。點縮圖可放大;放大後長按(手機)或按右鍵(電腦)圖片可另存。</div>
-  <div id="albView"><img id="albImg" alt="照片"><div style="display:flex;gap:8px"><a id="albDl" download="rotor-run.jpg"><button type="button">⬇ 下載</button></a><button id="albDel" type="button">🗑 刪除</button><button id="albBack" type="button">返回相簿</button></div></div>
-  <div id="albGrid"></div>
-  <div><button id="albClose" type="button">關閉</button></div>
+  <div class="albCard">
+    <div class="albHead"><h2>📷 飛行相簿<small id="albN"></small></h2><button id="albX" type="button" aria-label="關閉">✕</button></div>
+    <div class="tip" id="albTip">拍立得風格照片,最多保留最近 12 張,存在這個瀏覽器裡。點照片可放大。</div>
+    <div id="albView"><img id="albImg" alt="照片"><div class="nav"><button id="albPrev" type="button">‹ 上一張</button><button id="albBack" type="button">返回相簿</button><button id="albNext" type="button">下一張 ›</button></div><div class="nav"><a id="albDl" download="rotor-run.jpg"><button class="pri" type="button">⬇ 下載</button></a><button id="albDel" class="dng" type="button">🗑 刪除</button></div></div>
+    <div id="albGrid"></div>
+  </div>
 </div>
 <script>
 (function(){
@@ -5310,11 +5327,18 @@ window.__takePhoto=function(){
   x.fillStyle='#0b1424';x.fillRect(0,0,w,h);
   try{if(gl&&getComputedStyle(gl).display!=='none'&&gl.width&&R()&&R().G&&window.getComputedStyle(gl).visibility!=='hidden')x.drawImage(gl,0,0,w,h);}catch(e){}
   x.drawImage(c,0,0,w,h);
-  var r=R(),dt=new Date(),pad=function(n){return (n<10?'0':'')+n;},cap=dt.getFullYear()+'/'+pad(dt.getMonth()+1)+'/'+pad(dt.getDate())+' '+pad(dt.getHours())+':'+pad(dt.getMinutes())+'  旋翼急送'+(r&&r.mode?' · '+r.mode:'')+(r&&r.G&&typeof r.G.score==='number'?' · 分數 '+Math.round(r.G.score):'');
-  x.fillStyle='rgba(6,10,18,.62)';x.fillRect(0,h-26,w,26);x.fillStyle='#e6edf7';x.font='600 13px sans-serif';x.textAlign='left';x.fillText(cap,10,h-9);
-  x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=4;x.strokeRect(2,2,w-4,h-4);
-  var thumb;try{thumb=t.toDataURL('image/jpeg',0.72);}catch(e){return;}
-  var a=load();a.push({t:Date.now(),d:thumb});while(a.length>MAXP)a.shift();store(a);
+  var r=R(),dt=new Date(),pad2=function(n){return (n<10?'0':'')+n;},mode=(r&&r.mode)||'飛行',sc2=(r&&r.G&&typeof r.G.score==='number')?Math.round(r.G.score):0,kl=(r&&r.G&&typeof r.G.kills==='number')?r.G.kills:0;
+  var when=dt.getFullYear()+'/'+pad2(dt.getMonth()+1)+'/'+pad2(dt.getDate())+'  '+pad2(dt.getHours())+':'+pad2(dt.getMinutes());
+  var P=18,CH=76,F=document.createElement('canvas');F.width=w+P*2;F.height=h+P+CH;var fx=F.getContext('2d');
+  fx.fillStyle='#f3efe4';fx.fillRect(0,0,F.width,F.height);
+  fx.drawImage(t,P,P);fx.strokeStyle='rgba(20,28,44,.55)';fx.lineWidth=2;fx.strokeRect(P-1,P-1,w+2,h+2);
+  fx.textBaseline='alphabetic';fx.textAlign='left';
+  fx.fillStyle='#1c2433';fx.font='800 24px sans-serif';fx.fillText(mode,P,h+P+34);
+  fx.fillStyle='#667085';fx.font='500 15px sans-serif';fx.fillText(when+(sc2?'   ·   分數 '+sc2:'')+(kl?'   ·   擊落 '+kl:''),P,h+P+58);
+  fx.textAlign='right';fx.fillStyle='#2b6f86';fx.font='italic 800 17px sans-serif';fx.fillText('旋翼急送',F.width-P,h+P+34);
+  fx.fillStyle='#98a2b3';fx.font='500 12px sans-serif';fx.fillText('ROTOR RUN',F.width-P,h+P+56);
+  var thumb;try{thumb=F.toDataURL('image/jpeg',0.74);}catch(e){return;}
+  var a=load();a.push({t:Date.now(),d:thumb,m:mode,s:sc2,k:kl});while(a.length>MAXP)a.shift();store(a);
   var f=$('camFlash');f.style.transition='none';f.style.opacity='0.85';void f.offsetWidth;f.style.transition='opacity .4s';f.style.opacity='0';
   try{if(window.__beep)window.__beep(1200,0.06,'square',0.04);}catch(e){}
   upd();
@@ -5324,17 +5348,31 @@ cam.addEventListener('click',function(e){e.stopPropagation();shoot();cam.blur();
 document.addEventListener('keydown',function(e){if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key&&e.key.toLowerCase()==='m'){var tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;shoot();}});
 // ---- album ----
 var cur=-1;
-function upd(){var n=load().length;$('albN').textContent='('+n+')';alb.textContent='📷 相簿'+(n?' ('+n+')':'');}
+function upd(){var n=load().length;$('albN').textContent=n+' 張';alb.textContent='📷 相簿'+(n?' ('+n+')':'');}
+function fmt(ts){var d=new Date(ts),p=function(n){return (n<10?'0':'')+n;};return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function grid(){
-  var a=load(),g=$('albGrid');g.textContent='';$('albView').style.display='none';g.style.display='grid';
-  if(!a.length){var d=document.createElement('div');d.className='tip';d.textContent='還沒有照片。飛行中按右上的「📷 拍照」或 M 鍵就能拍。';g.appendChild(d);}
-  a.slice().reverse().forEach(function(p,ri){var i=a.length-1-ri,im=document.createElement('img');im.src=p.d;im.alt='照片';im.addEventListener('click',function(){view(i);});g.appendChild(im);});
+  var a=load(),g=$('albGrid');g.textContent='';$('albView').style.display='none';g.style.display='grid';$('albTip').style.display='';
+  if(!a.length){var d=document.createElement('div');d.className='empty';d.innerHTML='<i>📷</i>還沒有照片<br>飛行中按上方的「📷 拍照」或 M 鍵,就能把眼前的畫面拍下來。';g.appendChild(d);}
+  a.slice().reverse().forEach(function(p,ri){var i=a.length-1-ri,w=document.createElement('div');w.className='pol';w.style.setProperty('--r',(ri%2?1:-1)*(0.6+(ri*7%10)/10)+'deg');
+    var im=document.createElement('img');im.src=p.d;im.alt='照片';var b=document.createElement('b');b.textContent=p.m||'飛行';var s=document.createElement('span');s.textContent=fmt(p.t)+(p.s?' · 分數 '+p.s:'');
+    w.appendChild(im);w.appendChild(b);w.appendChild(s);w.addEventListener('click',function(){view(i);});g.appendChild(w);});
   upd();
 }
-function view(i){var a=load();if(!a[i])return;cur=i;$('albImg').src=a[i].d;$('albDl').href=a[i].d;$('albGrid').style.display='none';$('albView').style.display='flex';}
+function view(i){var a=load();if(!a[i])return;cur=i;$('albImg').src=a[i].d;$('albDl').href=a[i].d;$('albGrid').style.display='none';$('albTip').style.display='none';$('albView').style.display='flex';$('albPrev').disabled=i<=0;$('albNext').disabled=i>=a.length-1;}
+$('albPrev').addEventListener('click',function(){view(cur-1);});$('albNext').addEventListener('click',function(){view(cur+1);});
 $('albDel').addEventListener('click',function(){var a=load();if(cur>=0&&a[cur]){a.splice(cur,1);store(a);}cur=-1;grid();});
+$('albDl').addEventListener('click',function(e){
+  if(!(window.claude&&window.claude.use))return;
+  e.preventDefault();
+  var a=load()[cur];if(!a)return;
+  window.claude.use('downloads').then(function(dl){
+    if(!dl){var t=$('albTip');if(t){t.style.display='';t.textContent='此環境不能直接下載:請長按(手機)或按右鍵(電腦)放大的圖片另存。';}return;}
+    var b=atob(a.d.split(',')[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+    return dl.save({filename:'rotor-run-'+a.t+'.jpg',data:new Blob([u],{type:'image/jpeg'})});
+  }).catch(function(){});
+});
 $('albBack').addEventListener('click',grid);
-$('albClose').addEventListener('click',function(){$('album').hidden=true;});
+$('albX').addEventListener('click',function(){$('album').hidden=true;});
 alb.addEventListener('click',function(){grid();$('album').hidden=false;});
 setInterval(function(){
   cam.hidden=!playing();
