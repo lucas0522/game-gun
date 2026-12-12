@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v114 · 2026-12-12</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v115 · 2026-12-12</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -1124,6 +1124,7 @@ var MODS=[
   {id:'fire',name:'烈焰爆(火)',type:'active',cost:320,cd:15,desc:'元素技能:範圍內的哨兵立刻受 1 傷害並著火,持續灼燒(每秒半點傷害)。冷卻 15 秒。'},
   {id:'ice',name:'冰霜新星(冰)',type:'active',cost:300,cd:17,desc:'元素技能:凍結範圍內的哨兵,冰凍期間再受到的傷害 +50%。冷卻 17 秒。'},
   {id:'thunder',name:'連鎖閃電(雷)',type:'active',cost:340,cd:12,desc:'元素技能:閃電從最近的哨兵跳向下一台,每台受 2 傷害。冷卻 12 秒。'},
+  {id:'ally',name:'友軍哨兵',type:'active',cost:360,cd:22,desc:'召喚技能:在原地放下一座我方哨兵,自動攻擊附近(380px 內)的敵方哨兵,每 0.45 秒一發,持續一段時間後自行消失。升級延長存在時間並加快射速。冷卻 22 秒。'},
   {id:'wind',name:'旋風斬(風)',type:'active',cost:320,cd:13,desc:'元素技能:捲起強風,把周圍的哨兵吹開並暈眩,同時吹散 Boss 的彈幕。升級增加擊退距離。冷卻 13 秒。'},
   {id:'poison',name:'劇毒雲(毒)',type:'active',cost:330,cd:16,desc:'元素技能:在原地釋放一團毒雲,留在場上持續毒害進入的哨兵(每 0.5 秒 0.25 傷害,並使其減速)。升級延長毒雲時間。冷卻 16 秒。'},
   {id:'earth',name:'大地護盾(土)',type:'active',cost:300,cd:20,desc:'元素技能:升起岩盾,期間免疫傷害,並震暈周圍哨兵 1.5 秒。冷卻 20 秒。'},
@@ -1152,8 +1153,8 @@ var MODS=[
   {id:'railgun',name:'電磁砲',type:'active',cost:320,cd:30,desc:'朝前方 900 px 內發射貫穿光束,直線上所有哨兵(含 Boss)受到 6 發電擊的傷害。冷卻 30 秒。'}
 ];
 // 模組等級 1~3:各級數值與說明
-var MV={magnet:[92,115,140],radar:[900,1300,1800],solar:[0.4,0.7,1],express:[1.3,1.45,1.6],shield:[25,18,12],emp:[4,5.5,7],blink:[240,320,400],bumper:[0.4,0.3,0.2],recov:[10,16,22],gold:[1.5,1.75,2],nitro:[3,4,5],slow:[6,8,10],cell:[25,35,45],bounty:[2,2.5,3],rapid:[0.23,0.19,0.15],pierce:[2,3,4],siphon:[8,12,16],wide:[1.25,1.4,1.55],light:[1.08,1.12,1.16],lightA:[1.15,1.22,1.3],storm:[2,3,4],phase:[3,4,5],cargo:[1,2,3],lock:[34,26,18],jam:[2,3,4],armor:[0.85,0.75,0.65],crit:[20,30,40],slayer:[2,3,4],thrift:[0.9,0.85,0.8],overdrive:[5,7,9],railgun:[6,9,12],fire:[4,6,8],ice:[2.5,3.5,4.5],thunder:[3,4,5],earth:[3,4.5,6],wind:[260,340,420],poison:[5,7,9],alloy:[0.65,0.65,0.65],overclock:[0.8,0.8,0.8],scanner:[1.4,1.4,1.4],phoenix:[60,60,60]};
-var MVT={magnet:['觸發範圍(px)','magnet'],radar:['雷達距離(px)','radar'],solar:['每秒回電(%)','solar'],express:['分數與金幣倍率','express'],shield:['充能秒數','shield'],emp:['凍結秒數','emp'],blink:['瞬移距離(px)','blink'],bumper:['撞擊耗電倍率','bumper'],recov:['送達回電(%)','recov'],gold:['金幣倍率','gold'],nitro:['持續秒數','nitro'],slow:['減速秒數','slow'],cell:['回復電量(%)','cell'],bounty:['擊落獎勵倍率','bounty'],rapid:['電擊間隔(秒)','rapid'],pierce:['貫穿台數','pierce'],siphon:['擊落回電(%)','siphon'],wide:['視角倍率','wide'],light:['極速倍率','light'],storm:['電擊發數','storm'],phase:['無敵秒數','phase'],cargo:['載貨量 +','cargo'],lock:['被搶接觸範圍(px)','lock'],jam:['暈眩秒數','jam'],armor:['受傷倍率','armor'],crit:['暴擊機率(%)','crit'],slayer:['對 Boss 傷害倍率','slayer'],thrift:['耗電倍率','thrift'],overdrive:['持續秒數','overdrive'],railgun:['電擊發數','railgun'],fire:['灼燒秒數','fire'],ice:['冰凍秒數','ice'],thunder:['連鎖台數','thunder'],earth:['無敵秒數','earth'],wind:['擊退距離(px)','wind'],poison:['毒雲秒數','poison']};
+var MV={magnet:[92,115,140],radar:[900,1300,1800],solar:[0.4,0.7,1],express:[1.3,1.45,1.6],shield:[25,18,12],emp:[4,5.5,7],blink:[240,320,400],bumper:[0.4,0.3,0.2],recov:[10,16,22],gold:[1.5,1.75,2],nitro:[3,4,5],slow:[6,8,10],cell:[25,35,45],bounty:[2,2.5,3],rapid:[0.23,0.19,0.15],pierce:[2,3,4],siphon:[8,12,16],wide:[1.25,1.4,1.55],light:[1.08,1.12,1.16],lightA:[1.15,1.22,1.3],storm:[2,3,4],phase:[3,4,5],cargo:[1,2,3],lock:[34,26,18],jam:[2,3,4],armor:[0.85,0.75,0.65],crit:[20,30,40],slayer:[2,3,4],thrift:[0.9,0.85,0.8],overdrive:[5,7,9],railgun:[6,9,12],fire:[4,6,8],ice:[2.5,3.5,4.5],thunder:[3,4,5],earth:[3,4.5,6],wind:[260,340,420],ally:[12,16,20],poison:[5,7,9],alloy:[0.65,0.65,0.65],overclock:[0.8,0.8,0.8],scanner:[1.4,1.4,1.4],phoenix:[60,60,60]};
+var MVT={magnet:['觸發範圍(px)','magnet'],radar:['雷達距離(px)','radar'],solar:['每秒回電(%)','solar'],express:['分數與金幣倍率','express'],shield:['充能秒數','shield'],emp:['凍結秒數','emp'],blink:['瞬移距離(px)','blink'],bumper:['撞擊耗電倍率','bumper'],recov:['送達回電(%)','recov'],gold:['金幣倍率','gold'],nitro:['持續秒數','nitro'],slow:['減速秒數','slow'],cell:['回復電量(%)','cell'],bounty:['擊落獎勵倍率','bounty'],rapid:['電擊間隔(秒)','rapid'],pierce:['貫穿台數','pierce'],siphon:['擊落回電(%)','siphon'],wide:['視角倍率','wide'],light:['極速倍率','light'],storm:['電擊發數','storm'],phase:['無敵秒數','phase'],cargo:['載貨量 +','cargo'],lock:['被搶接觸範圍(px)','lock'],jam:['暈眩秒數','jam'],armor:['受傷倍率','armor'],crit:['暴擊機率(%)','crit'],slayer:['對 Boss 傷害倍率','slayer'],thrift:['耗電倍率','thrift'],overdrive:['持續秒數','overdrive'],railgun:['電擊發數','railgun'],fire:['灼燒秒數','fire'],ice:['冰凍秒數','ice'],thunder:['連鎖台數','thunder'],earth:['無敵秒數','earth'],wind:['擊退距離(px)','wind'],ally:['存在秒數','ally'],poison:['毒雲秒數','poison']};
 function ml(id){return Math.max(1,Math.min(3,(save.mlv[id]|0)||1));}
 function mv(k,id){return MV[k][ml(id||k)-1];}
 function mcd(id){var m=modDef(id);return m.cd*[1,0.88,0.76][ml(id)-1];}
@@ -1584,7 +1585,7 @@ function reset(){
   var s=inter(N>>1,N>>1);
   G={d:{x:s.x,y:s.y,vx:0,vy:0,ang:-Math.PI/2,spin:0},
      bat:stats().maxBat,st:stats(),dr:paintedDrone(),eq:TRN?(trainEq||[]).slice(0,12):save.equip.filter(function(id){return save.own[id]&&modDef(id);}).slice(0,save.slots),cd:[0,0,0,0,0,0,0,0,0,0,0,0],nitro:0,goal:((LV||TRN||ISLE||ARENA)?0:(RIV?(settings.goal||10):settings.goal)),rv:null,pstealCd:0,mis:{},fast:false,steals:0,bagCd:0,timeLim:!!(LV&&LV.time),timeLeft:(LV&&LV.time)||0,bolts:[],fireCd:0,kills:0,respawn:[],crates:[],pops:[],fx:[],mark:null,evt:null,actT:(TRN?6:22),acts:0,intro:RM?0:1.6,coinBump:0,gear:3,shieldReady:true,shieldT:0,coins:0,hull:100,score:0,deliv:0,time:0,inv:0,
-     carrying:false,target:null,cargo:[],pkgs:[],sentries:[],bbolts:[],clouds:[],boss:null,nextBoss:10,bossN:0,msg:'',msgT:0,over:false};
+     carrying:false,target:null,cargo:[],pkgs:[],sentries:[],bbolts:[],clouds:[],turrets:[],boss:null,nextBoss:10,bossN:0,msg:'',msgT:0,over:false};
   for(var pq=0;pq<((ISLE||ARENA)?0:3);pq++)spawnPkg(s.x,s.y);
   if(ISLE){G.pois=[{kind:'fish',x:2*CELL,y:2*CELL},{kind:'food',x:(N-2)*CELL,y:2*CELL},{kind:'fish',x:(N-2)*CELL,y:(N-2)*CELL},{kind:'food',x:2*CELL,y:(N-2)*CELL},{kind:'gacha',x:3*CELL,y:3*CELL},{kind:'gull',x:1*CELL,y:2*CELL},{kind:'race',x:1*CELL,y:4*CELL},{kind:'rest',x:1*CELL,y:3*CELL},{kind:'train',x:2*CELL,y:3*CELL},{kind:'patrol',x:3*CELL,y:1*CELL}].map(function(p){p.armed=true;p.dwell=0;return p;});G.spots=[[2,1],[4,1],[3,2],[4,3],[1,1],[3,4]].map(function(c){return {x:c[0]*CELL,y:c[1]*CELL,cd:0};});G.race=null;}
   if(ARENA){var as=inter(1,1),rs0=inter(N-1,N-1);G.d.x=as.x;G.d.y=as.y;
@@ -3238,6 +3239,10 @@ function useMod(i,ix,iy,len){
       cur={x:tse.x,y:tse.y};hn2++;hitSentry(tse,bi2,2);
     }
     beep(180,0.3,'square',0.07);shake=Math.max(shake,0.2);say(hn2?'連鎖閃電:擊中 '+hn2+' 台哨兵':'連鎖閃電已釋放(範圍內沒有哨兵)');
+  }else if(id==='ally'){
+    if(G.turrets.length>=3)G.turrets.shift();
+    var al=mv('ally');G.turrets.push({x:d.x,y:d.y,t:al,max:al,cd:0.3,lv:ml('ally')});
+    emit(d.x,d.y,24,COL.cyan,200,0.6,3);ring(d.x,d.y,COL.cyan,120,0.6);beep(520,0.15,'square',0.05);say('友軍哨兵就位,持續 '+al+' 秒');
   }else if(id==='wind'){
     var wn=0,wk=mv('wind');
     G.sentries.forEach(function(s){var wx=s.x-d.x,wy=s.y-d.y,wd=Math.hypot(wx,wy);if(wd<520){var u=wd>1?wx/wd:1,v=wd>1?wy/wd:0,k=wk*(1-wd/700);s.x=Math.max(20,Math.min(WS-20,s.x+u*k));s.y=Math.max(20,Math.min(WS-20,s.y+v*k));s.frz=Math.max(s.frz||0,0.9);wn++;}});
@@ -3282,13 +3287,23 @@ function useMod(i,ix,iy,len){
     d.vx=dx*340;d.vy=dy*340;
     beep(780,0.12,'square',0.04);
   }
-  var RG={wind:[COL.text,520],poison:[COL.green,230],fire:[COL.red,400],ice:[COL.cyan,420],thunder:[COL.amber,200],earth:[COL.green,300],emp:[COL.cyan,420],storm:[COL.amber,450],slow:[COL.amber,520],jam:[COL.cyan,520],nitro:[COL.amber,130],phase:[COL.cyan,130],cell:[COL.green,130],blink:[COL.cyan,90],phoenix:[COL.amber,260],overdrive:[COL.amber,130],railgun:[COL.cyan,110]}[id];
+  var RG={ally:[COL.cyan,380],wind:[COL.text,520],poison:[COL.green,230],fire:[COL.red,400],ice:[COL.cyan,420],thunder:[COL.amber,200],earth:[COL.green,300],emp:[COL.cyan,420],storm:[COL.amber,450],slow:[COL.amber,520],jam:[COL.cyan,520],nitro:[COL.amber,130],phase:[COL.cyan,130],cell:[COL.green,130],blink:[COL.cyan,90],phoenix:[COL.amber,260],overdrive:[COL.amber,130],railgun:[COL.cyan,110]}[id];
   if(RG){ring(d.x,d.y,RG[0],RG[1],id==='storm'||id==='emp'||id==='slow'||id==='jam'?0.7:0.5);}
   G.cd[i]=mcd(id);
 }
 
 // ---------- update ----------
 function updateSentries(dt,px,py){
+  for(var ti2=G.turrets.length-1;ti2>=0;ti2--){
+    var tu=G.turrets[ti2];tu.t-=dt;if(tu.t<=0){emit(tu.x,tu.y,14,COL.cyan,140,0.5,3);G.turrets.splice(ti2,1);continue;}
+    tu.cd-=dt;if(tu.cd>0)continue;
+    var tb=-1,tbd=380;
+    for(var tj=0;tj<G.sentries.length;tj++){var ts2=G.sentries[tj],tdd=Math.hypot(ts2.x-tu.x,ts2.y-tu.y);if(tdd<tbd){tbd=tdd;tb=tj;}}
+    if(tb<0)continue;
+    var tt=G.sentries[tb];tu.cd=Math.max(0.25,0.45-0.05*(tu.lv-1));tu.ang=Math.atan2(tt.y-tu.y,tt.x-tu.x);
+    for(var tp=0;tp<=10;tp++){var tu2=tp/10;particles.push({x:tu.x+(tt.x-tu.x)*tu2,y:tu.y+(tt.y-tu.y)*tu2,vx:0,vy:0,life:0.12,max:0.12,c:COL.cyan,s:3});}
+    hitSentry(tt,tb,1);beep(760,0.04,'square',0.025);
+  }
   for(var ck=G.clouds.length-1;ck>=0;ck--){
     var cl=G.clouds[ck];cl.t-=dt;if(cl.t<=0){G.clouds.splice(ck,1);continue;}
     if(Math.random()<dt*40){var ca=Math.random()*6.283,cr=Math.sqrt(Math.random())*cl.r;emit(cl.x+Math.cos(ca)*cr,cl.y+Math.sin(ca)*cr,1,Math.random()<0.5?COL.green:'#7a4dff',30,0.9,4);}
@@ -3578,6 +3593,16 @@ function drawWorld(vx0,vy0,vx1,vy1,cx,cy){
     ctx.fillStyle=COL.amber;ctx.fillRect(-14,-14,28,28);
     ctx.strokeStyle='#5a3b00';ctx.lineWidth=3;ctx.strokeRect(-14,-14,28,28);
     ctx.beginPath();ctx.moveTo(-14,0);ctx.lineTo(14,0);ctx.moveTo(0,-14);ctx.lineTo(0,14);ctx.stroke();
+    ctx.restore();
+  });
+  G.turrets.forEach(function(t){
+    var fade=Math.min(1,t.t/2);
+    ctx.save();ctx.translate(t.x,t.y);ctx.globalAlpha=fade;
+    ctx.strokeStyle=COL.cyan;ctx.globalAlpha=0.18*fade;ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,380,0,6.283);ctx.stroke();
+    ctx.globalAlpha=fade;ctx.fillStyle='#16233d';ctx.beginPath();ctx.arc(0,0,17,0,6.283);ctx.fill();
+    ctx.strokeStyle=COL.cyan;ctx.lineWidth=3;ctx.stroke();
+    ctx.rotate(t.ang||0);ctx.fillStyle=COL.cyan;ctx.fillRect(0,-4,24,8);ctx.rotate(-(t.ang||0));
+    ctx.strokeStyle=COL.cyan;ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,24,-Math.PI/2,-Math.PI/2+6.283*Math.max(0,t.t/t.max));ctx.stroke();
     ctx.restore();
   });
   G.crates.forEach(function(t){
@@ -4152,7 +4177,7 @@ function syncAll(){
     RU.crate.visible=R.cargo.length>0;RU.crate.scale.setScalar(1+0.3*(R.cargo.length-1));RU.shield.visible=false;
   }else if(rivalObj){dynGroup.remove(rivalObj);disposeObj(rivalObj);rivalObj=null;}
   // targets
-  var tl=[];G.pkgs.forEach(function(p){tl.push({x:p.x,y:p.y,drop:false});});G.cargo.forEach(function(p){tl.push({x:p.x,y:p.y,drop:true});});G.crates.forEach(function(p){tl.push({x:p.x,y:p.y,drop:false,col:p.boss?0xff7a1a:0xffe14a});});
+  var tl=[];G.pkgs.forEach(function(p){tl.push({x:p.x,y:p.y,drop:false});});G.cargo.forEach(function(p){tl.push({x:p.x,y:p.y,drop:true});});G.crates.forEach(function(p){tl.push({x:p.x,y:p.y,drop:false,col:p.boss?0xff7a1a:0xffe14a});});G.turrets.forEach(function(p){tl.push({x:p.x,y:p.y,drop:false,col:0x3de0ff});});
   while(tPool.length<tl.length){var tg3=mkTarget();scene.add(tg3);tPool.push(tg3);}
   var pulse=1+Math.sin(tAnim*5)*0.08;
   tPool.forEach(function(g,i){
@@ -4359,6 +4384,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v115',d:'2026-12-12',t:['新增「友軍哨兵」技能(主動模組,機庫商店買):在原地放下一座我方哨兵,自動攻擊 380px 內的敵方哨兵,存在 12 秒後自行消失;最多同時 3 座','升級可延長存在時間(12/16/20 秒)並加快射速;畫面上有射程圈與剩餘時間環']},
  {v:'v114',d:'2026-12-12',t:['拍照與相簿重新排版:照片改成拍立得風格(白邊框、下方標示模式、日期、分數與擊落數),相簿改成置中卡片 + 傾斜相片牆,放大檢視可上一張/下一張','相簿有空狀態提示;下載在支援的環境會直接存檔,否則可長按或右鍵另存']},
  {v:'v113',d:'2026-12-12',t:['無人機可以拍照:飛行中按畫面上方的「📷 拍照」或 M 鍵,會把當下畫面(含 3D 視角)拍成照片,附日期、模式與分數,並有快門閃光','大廳左下角新增「📷 相簿」:瀏覽、放大、刪除、下載照片;最多保留最近 12 張,存在瀏覽器裡(長按或右鍵圖片也可另存)']},
  {v:'v112',d:'2026-12-12',t:['新增 4 種機型(機庫商店「機型」分頁):裝甲型(450,碰撞耗電 -50%)、偵察型(380,極靈活)、節能型(520,耗電 -45%)、王牌型(900,全面強化)']},
