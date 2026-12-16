@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v120 · 2026-12-16</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v121 · 2026-12-16</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4384,6 +4384,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v121',d:'2026-12-16',t:['問答新增「年級」題庫:先做「國小四上」(國語生字字義、形近字、成語與讀音;數學大數、乘除、角度、單位)共 47 題,另保留「常識(通用)」','問答選單最上面可切換題庫,各題庫的星星、錯題本各自獨立,預設是國小四上','其他年級之後陸續補上']},
  {v:'v120',d:'2026-12-16',t:['問答小遊戲改成「闖關」樣式(仿國語闖關王):暖色介面、關卡選單、每關最多三顆星','共 5 個主題關卡 + 魔王關(10 題),體力 3 顆,答錯扣 1 顆,體力用完失敗;過關依剩餘體力給 1~3 星','新增「錯題本」與「錯題複習」,答錯的題目會被記下,複習答對後移除','過關獎勵金幣(星星進步有額外獎勵),三星送普通球,魔王關三星送 3 顆']},
  {v:'v119',d:'2026-12-16',t:['休閒島新增「❓ 問答」按鈕(在「馴獸」右邊):每輪 5 題選擇題,分科學、台灣、地理、歷史、無人機、常識、數學等 44 題,題目不會很快重複','答對一題 +10 金幣,連對額外加成;答對 3 題以上送 1 顆普通球,全對再加 30 金幣並送 2 顆普通球(可用在馴獸)','答完會顯示解說,並記錄累積答對題數']},
  {v:'v118',d:'2026-12-12',t:['休閒島新增「🎯 馴獸」按鈕(在島上飛行時,畫面上方「掛機」右邊):進入後像寶可夢一樣,野生生物會出現,點擊畫面把球丟過去,可先「電擊」降低體力提高成功率','3 種球:普通球、超級球、高級球(用金幣買,首次送 5 顆普通球);15 種生物分普通、稀有、超稀有、傳說四個稀有度,有圖鑑;第一次馴服會得到金幣獎勵','可指定一隻當夥伴,依稀有度增加休閒島賺到的金幣(+2% ~ +15%)']},
@@ -5873,7 +5874,7 @@ var QB=[
 ['數學','正六邊形的內角和是?',['540°','720°','900°','360°'],1,'(6-2)×180=720°。'],
 ['數學','一個直角三角形兩股長 3 和 4,斜邊是?',['5','6','7','4.5'],0,'3²+4²=5²。']
 ];
-var LV=[
+var GL=[
  {id:'l1',ic:'🔬',n:'第1關　科學小達人',d:'水・光・植物・人體',cats:['科學'],k:8},
  {id:'l2',ic:'🏔️',n:'第2關　台灣知多少',d:'玉山・日月潭・武嶺・板塊',cats:['台灣','單車'],k:8},
  {id:'l3',ic:'🌏',n:'第3關　地理與歷史',d:'世界各地・古今大事',cats:['地理','歷史'],k:8},
@@ -5881,22 +5882,86 @@ var LV=[
  {id:'l5',ic:'🧠',n:'第5關　常識與數學',d:'成語・節日・計算',cats:['常識','數學'],k:8},
  {id:'boss',ic:'👹',n:'魔王關　全部混合',d:'10題大挑戰,不能大意!',cats:null,k:10,boss:true}
 ];
+var G4=[
+['生字','「沾」字在「沾了一身泥巴」裡,意思最接近?',['染上、附著','丟掉','打開','跑步'],0,'「沾」有碰到、附著、染上的意思。'],
+['生字','下列哪一個詞語中的「薄」讀ㄅㄠˊ?',['薄紙','薄荷','妄自菲薄','薄命'],0,'薄紙(ㄅㄠˊ ㄓˇ)指很薄的紙;薄荷、菲薄、薄命的「薄」不讀ㄅㄠˊ。'],
+['生字','「甩」字的注音是?',['ㄕㄨㄞˇ','ㄕㄨㄞˋ','ㄗㄨㄛˇ','ㄏㄨㄞˇ'],0,'甩讀ㄕㄨㄞˇ,例如「甩手」。'],
+['生字','「烙印」的「烙」注音是?',['ㄌㄠˋ','ㄌㄨㄛˋ','ㄍㄜˊ','ㄌㄨˋ'],0,'烙讀ㄌㄠˋ,烙印、烙餅都是這個音。'],
+['生字','「醋」字的部首是?',['酉','西','艸','口'],0,'醋是酉部,和酒、醬一樣。'],
+['生字','「醬」字的部首是?',['酉','寸','爿','土'],0,'醬是酉部。'],
+['生字','「麵」字的部首是?',['麥','面','山','糸'],0,'麵(面)是麥部,和麥子有關。'],
+['生字','「濃郁」的「郁」注音是?',['ㄩˋ','ㄍㄨˋ','ㄩˊ','ㄩˇ'],0,'濃郁:香味或色彩很濃厚,郁讀ㄩˋ。'],
+['生字','「長壽」的「壽」意思是?',['長久的生命、年歲','很多的錢','很高的山','很快的速度'],0,'壽指生命、年歲;長壽就是活得久。'],
+['生字','「未來」的「未」意思是?',['還沒有','已經','常常','全部'],0,'未=還沒有,未來就是還沒到的日子。'],
+['生字','「木材」的「材」部首是?',['木','才','寸','巾'],0,'材是木部,木材指樹木製成的材料。'],
+['生字','「印」字的注音是?',['ㄧㄣˋ','ㄧㄥˋ','ㄧㄣˊ','ㄩㄣˋ'],0,'印讀ㄧㄣˋ,例如印章、印象。'],
+['形近字','寫完功課要記得在聯絡「__」上簽名。',['簿','薄','博','搏'],0,'聯絡簿的「簿」是竹字頭,和簿冊有關。'],
+['形近字','這張紙太「__」了,一寫就破。',['薄','簿','博','溥'],0,'薄(ㄅㄠˊ)是不厚的意思。'],
+['形近字','爸爸買了一些「__」料回來做櫃子。',['木材','木才','木財','木裁'],0,'木材:樹木製成的材料;「材」是木字旁。'],
+['形近字','弟弟是個音樂「__」,從小就會彈琴。',['天才','天材','天財','天裁'],0,'天才:天生的才能。'],
+['形近字','早餐我喝了一杯熱豆「__」。',['漿','醬','獎','槳'],0,'豆漿:黃豆磨成的飲料,是水字旁。'],
+['形近字','媽媽用草莓做了一瓶果「__」。',['醬','漿','獎','將'],0,'果醬:水果煮成的醬,是酉字旁。'],
+['形近字','哥哥比賽得到第一名,領了一座「__」盃。',['獎','醬','漿','槳'],0,'獎盃:給得勝者的獎勵。'],
+['形近字','考試時要細心,不要寫「__」字。',['錯','措','惜','借'],0,'錯字:寫錯的字,是金字旁加昔。'],
+['形近字','我們要「__」福,好好珍惜現在擁有的。',['惜','錯','措','昔'],0,'珍惜、惜福的「惜」是豎心旁,和心情有關。'],
+['形近字','事情發生得太突然,大家都「__」手不及。',['措','錯','惜','藉'],0,'措手不及:事情來得太快,來不及處理。'],
+['成語','「妄自菲薄」的意思是?',['毫無根據地看輕自己','很自大','努力學習','小心翼翼'],0,'妄自菲薄:隨意輕視自己,沒有自信。'],
+['成語','「妄自菲薄」的反義最接近下列哪一個?',['妄自尊大','虛心求教','不恥下問','自慚形穢'],0,'妄自尊大:過分看重自己。'],
+['成語','「沾沾自喜」的意思是?',['自以為不錯而得意','很傷心','不好意思','很努力'],0,'沾沾自喜:稍有成就就自己覺得很得意。'],
+['成語','小明考了一次一百分就「沾沾自喜」,不再複習。這樣做好嗎?',['不好,應該保持謙虛繼續努力','很好,可以驕傲','很好,不必念書','沒有關係'],0,'有一點成績就得意,容易退步,要保持謙虛。'],
+['成語','「妄自菲薄」的「菲」在這裡的注音是?',['ㄈㄟˇ','ㄈㄟ','ㄈㄟˊ','ㄅㄟˇ'],0,'妄自菲薄:ㄨㄤˋ ㄗˋ ㄈㄟˇ ㄅㄛˊ。'],
+['成語','「沾沾自喜」的「沾」注音是?',['ㄓㄢ','ㄓㄢˇ','ㄔㄢ','ㄓㄢˋ'],0,'沾沾自喜:ㄓㄢ ㄓㄢ ㄗˋ ㄒㄧˇ。'],
+['成語','「薄荷」的「薄」注音是?',['ㄅㄛˋ','ㄅㄠˊ','ㄅㄛˊ','ㄅㄠˇ'],0,'薄荷:ㄅㄛˋ ㄏㄜˊ,是一種清涼的植物。'],
+['成語','下列哪一個詞語和「謙虛」意思最接近?',['不自滿','自大','驕傲','得意'],0,'謙虛:不自滿,肯向別人學習。'],
+['大數','「五萬三千零二十」用阿拉伯數字寫是?',['53020','50320','53200','50302'],0,'五萬=50000,三千=3000,二十=20,合起來 53020。'],
+['大數','99999 再加 1 等於?',['100000','90000','99990','1000000'],0,'99999+1=100000,是十萬。'],
+['大數','「一億」是 1 後面有幾個 0?',['8','6','7','9'],0,'一億=100000000,有 8 個 0。'],
+['大數','在 38,640 這個數中,「8」在哪一個位置?',['千位','百位','萬位','十位'],0,'3 在萬位,8 在千位,6 在百位。'],
+['乘除','345 × 20 = ?',['6900','690','3450','7000'],0,'345×2=690,再乘10 → 6900。'],
+['乘除','600 ÷ 30 = ?',['20','2','200','30'],0,'60÷3=20,所以 600÷30=20。'],
+['乘除','78 ÷ 6 = ?',['13','12','14','16'],0,'6×13=78。'],
+['乘除','25 × 4 × 8 = ?',['800','400','1000','200'],0,'25×4=100,100×8=800。'],
+['乘除','(8 + 4) × 3 = ?',['36','20','28','32'],0,'先算括號 8+4=12,再 12×3=36。'],
+['乘除','一箱有 24 瓶牛奶,5 箱共有幾瓶?',['120','100','110','150'],0,'24×5=120。'],
+['角度','直角是幾度?',['90','180','45','60'],0,'直角=90 度。'],
+['角度','比直角小的角叫做?',['銳角','鈍角','平角','周角'],0,'小於90度:銳角;大於90度小於180度:鈍角。'],
+['角度','120 度的角是?',['鈍角','銳角','直角','平角'],0,'比 90 度大又小於 180 度,是鈍角。'],
+['角度','平角是幾度?',['180','90','360','270'],0,'平角=180 度,也就是一條直線。'],
+['角度','時鐘 3 點整,時針和分針的夾角是?',['直角','銳角','鈍角','平角'],0,'3 點整分針指 12、時針指 3,夾角 90 度。'],
+['單位','1 公里等於幾公尺?',['1000','100','10000','500'],0,'1公里=1000公尺。'],
+['單位','3 公里 400 公尺等於幾公尺?',['3400','340','30400','3040'],0,'3公里=3000公尺,再加 400 是 3400。'],
+['單位','2500 公尺等於幾公里幾公尺?',['2 公里 500 公尺','25 公里','2 公里 50 公尺','250 公里'],0,'2500=2000+500。'],
+['單位','從家到學校騎腳踏車 1500 公尺,來回共幾公尺?',['3000','1500','2000','4500'],0,'來回要乘2:1500×2=3000。']
+];
+var G4L=[
+ {id:'l1',ic:'🌱',n:'第1關　生字字義',d:'沾・薄・甩・印・烙・醋・壽・郁',cats:['生字'],k:8},
+ {id:'l2',ic:'🔍',n:'第2關　形近字大挑戰',d:'薄簿、材才、漿醬獎、措錯惜',cats:['形近字'],k:8},
+ {id:'l3',ic:'📜',n:'第3關　成語與讀音',d:'妄自菲薄・沾沾自喜・薄荷',cats:['成語'],k:8},
+ {id:'l4',ic:'🔢',n:'第4關　大數與乘除',d:'萬位・億・乘法・除法・四則',cats:['大數','乘除'],k:8},
+ {id:'l5',ic:'📐',n:'第5關　角度與單位',d:'直角・銳角・鈍角・公里公尺',cats:['角度','單位'],k:8},
+ {id:'boss',ic:'👹',n:'魔王關　全部混合',d:'10題大挑戰,不能大意!',cats:null,k:10,boss:true}
+];
+var BK={g4a:{n:'國小四上',qb:G4,lv:G4L},gen:{n:'常識(通用)',qb:QB,lv:GL}};
 var KEY='rotorrun.quiz2',MAXH=3;
-function ld(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}if(!o||typeof o!=='object')o={stars:{},wrong:{},total:0,right:0};o.stars=o.stars||{};o.wrong=o.wrong||{};return o;}
+function ld(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}if(!o||typeof o!=='object')o={stars:{},wrong:{},total:0,right:0,bank:'g4a'};if(!BK[o.bank])o.bank='g4a';o.stars=o.stars||{};o.wrong=o.wrong||{};return o;}
 var D=ld();function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
 var Q=null,openG=false,W=$('qW');
+function B(){return BK[D.bank]||BK.g4a;}
+function sk(id){return D.bank==='gen'?id:D.bank+'_'+id;}
+function wk(i){return D.bank==='gen'?String(i):D.bank+':'+i;}
 function R(){return window.__rotor;}
 function inIsle(){var r=R();return !!r&&r.state==='play'&&r.mode==='休閒島';}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function stars(n){return '⭐'.repeat(n)+'☆'.repeat(3-n);}
-function totalStars(){var s=0;for(var k in D.stars)s+=D.stars[k]|0;return s;}
-function wrongList(){return Object.keys(D.wrong).map(Number).filter(function(i){return QB[i];});}
+function totalStars(){var s=0;B().lv.forEach(function(l){s+=D.stars[sk(l.id)]|0;});return s;}
+function wrongList(){var p=D.bank==='gen'?'':D.bank+':';return Object.keys(D.wrong).filter(function(k){return p?k.indexOf(p)===0:/^\d+$/.test(k);}).map(function(k){return +k.slice(p.length);}).filter(function(i){return B().qb[i];});}
 function clear(){W.textContent='';}
 function menu(){
-  Q=null;clear();var hd=el('div','qHd');hd.appendChild(el('h2',null,'🎮 島嶼問答王'));hd.appendChild(el('div','qPill','⭐ '+totalStars()));var x=el('button','qX','離開');x.addEventListener('click',close);hd.appendChild(x);W.appendChild(hd);
-  W.appendChild(el('div','qSub','選一關開始挑戰!體力 ❤️ 有 '+MAXH+' 顆,答錯會扣 1 顆。'));
-  LV.forEach(function(lv){var b=el('button','qLv'+(lv.boss?' boss':''));b.type='button';b.appendChild(el('div','ic',lv.ic));var tx=el('div','tx');tx.appendChild(el('b',null,lv.n));tx.appendChild(el('small',null,lv.d));b.appendChild(tx);b.appendChild(el('div','st',stars(D.stars[lv.id]|0)));b.addEventListener('click',function(){play(lv,null);});W.appendChild(b);});
+  Q=null;clear();var hd=el('div','qHd');hd.appendChild(el('h2',null,'🎮 '+B().n+'闖關王'));hd.appendChild(el('div','qPill','⭐ '+totalStars()));var x=el('button','qX','離開');x.addEventListener('click',close);hd.appendChild(x);W.appendChild(hd);
+  var gr=el('div','qRow');gr.style.gridTemplateColumns='repeat(auto-fit,minmax(120px,1fr))';Object.keys(BK).forEach(function(k){var c=el('button','qX',BK[k].n);c.type='button';c.style.padding='10px';c.style.fontSize='16px';if(k===D.bank){c.style.borderColor='#f5a623';c.style.background='#fff3d6';c.style.color='#2b2b33';}c.addEventListener('click',function(){D.bank=k;sv();menu();});gr.appendChild(c);});W.appendChild(gr);
+  W.appendChild(el('div','qSub',BK[D.bank].n+' · 選一關開始挑戰!體力 ❤️ 有 '+MAXH+' 顆,答錯會扣 1 顆。(其他年級陸續新增)'));
+  B().lv.forEach(function(lv){var b=el('button','qLv'+(lv.boss?' boss':''));b.type='button';b.appendChild(el('div','ic',lv.ic));var tx=el('div','tx');tx.appendChild(el('b',null,lv.n));tx.appendChild(el('small',null,lv.d));b.appendChild(tx);b.appendChild(el('div','st',stars(D.stars[sk(lv.id)]|0)));b.addEventListener('click',function(){play(lv,null);});W.appendChild(b);});
   var row=el('div','qRow');var wl=wrongList();
   var r1=el('button','qBt');r1.type='button';r1.appendChild(el('span',null,'🔁'));r1.appendChild(el('div',null,'錯題複習'+(wl.length?'('+wl.length+')':'')));r1.disabled=!wl.length;r1.addEventListener('click',function(){play({id:'rev',ic:'🔁',n:'錯題複習',cats:null,k:8,review:true},wl);});
   var r2=el('button','qBt');r2.type='button';r2.appendChild(el('span',null,'📒'));r2.appendChild(el('div',null,'錯題本'));r2.addEventListener('click',notebook);
@@ -5904,13 +5969,13 @@ function menu(){
   W.appendChild(el('div','qFoot','累積答對 '+D.right+' / '+D.total+' 題 · 進度存在這個瀏覽器裡'));
 }
 function play(lv,ids){
-  var pool=ids||QB.map(function(_,i){return i;}).filter(function(i){return !lv.cats||lv.cats.indexOf(QB[i][0])>=0;});
+  var pool=ids||B().qb.map(function(_,i){return i;}).filter(function(i){return !lv.cats||lv.cats.indexOf(B().qb[i][0])>=0;});
   ids=shuf(pool).slice(0,lv.k);
   Q={lv:lv,ids:ids,i:0,ok:0,hearts:MAXH,lock:false,done:false};show();
 }
 function hearts(){return '❤️'.repeat(Q.hearts)+'🖤'.repeat(MAXH-Q.hearts);}
 function show(){
-  var q=QB[Q.ids[Q.i]];Q.cur=q;Q.lock=false;clear();
+  var q=B().qb[Q.ids[Q.i]];Q.cur=q;Q.lock=false;clear();
   var hd=el('div','qHd');var x=el('button','qX','✕');x.addEventListener('click',function(){menu();});hd.appendChild(x);
   var bar=el('div','qBar');var bi=el('i');bi.style.width=(Q.i/Q.ids.length*100)+'%';bar.appendChild(bi);hd.appendChild(bar);hd.appendChild(el('div','qHe',hearts()));W.appendChild(hd);
   var c=el('div','qCard');c.appendChild(el('div','qCat',Q.lv.n+' · 第 '+(Q.i+1)+' / '+Q.ids.length+' 題 · '+q[0]));c.appendChild(el('div','qQ',q[1]));W.appendChild(c);
@@ -5920,8 +5985,8 @@ function answer(oi,btn){
   if(Q.lock)return;Q.lock=true;var q=Q.cur,right=oi===q[3],id=Q.ids[Q.i];D.total++;
   Array.prototype.forEach.call($('qOpts').children,function(b){b.disabled=true;if(+b.dataset.o===q[3])b.classList.add('ok');});
   var fb;
-  if(right){Q.ok++;D.right++;delete D.wrong[id];btn.classList.add('ok');fb=el('div','qFb ok','✔ 答對了!'+q[4]);}
-  else{Q.hearts--;D.wrong[id]=1;btn.classList.add('bad');fb=el('div','qFb bad','✘ 答錯了。'+q[4]);var he=W.querySelector('.qHe');if(he)he.textContent=hearts();}
+  if(right){Q.ok++;D.right++;delete D.wrong[wk(id)];btn.classList.add('ok');fb=el('div','qFb ok','✔ 答對了!'+q[4]);}
+  else{Q.hearts--;D.wrong[wk(id)]=1;btn.classList.add('bad');fb=el('div','qFb bad','✘ 答錯了。'+q[4]);var he=W.querySelector('.qHe');if(he)he.textContent=hearts();}
   sv();W.appendChild(fb);
   var last=Q.i+1>=Q.ids.length,dead=Q.hearts<=0;
   var n=el('button','qGo',dead?'繼續':(last?'看結果':'下一題'));n.type='button';n.id='qNext';n.addEventListener('click',function(){if(dead)finish(false);else if(last)finish(true);else{Q.i++;show();}});W.appendChild(n);
@@ -5932,8 +5997,8 @@ function finish(win){
   if(!win){
     W.appendChild(el('div','qBig','💔'));W.appendChild(el('div','qTit','體力用完了'));W.appendChild(el('div','qTxt','答對 '+n+' / '+total+' 題,別氣餒,錯的題目已經放進錯題本,複習後再挑戰!'));
   }else{
-    var st=Math.max(1,Q.hearts),prev=D.stars[lv.id]|0,coin=0,ball=0;
-    if(!lv.review){if(st>prev)D.stars[lv.id]=st;coin=10+8*Q.hearts;if(lv.boss)coin*=2;if(st>prev)coin+=15*(st-prev);if(st===3)ball=lv.boss?3:1;}
+    var st=Math.max(1,Q.hearts),prev=D.stars[sk(lv.id)]|0,coin=0,ball=0;
+    if(!lv.review){if(st>prev)D.stars[sk(lv.id)]=st;coin=10+8*Q.hearts;if(lv.boss)coin*=2;if(st>prev)coin+=15*(st-prev);if(st===3)ball=lv.boss?3:1;}
     else coin=5*n;
     sv();if(window.__econ&&coin>0)window.__econ.add(coin);if(ball&&window.__beast)window.__beast.addBalls(ball);
     W.appendChild(el('div','qBig',lv.review?'📘':stars(st).replace(/☆/g,'☆')));
@@ -5949,13 +6014,13 @@ function notebook(){
   var wl=wrongList();
   if(!wl.length)W.appendChild(el('div','qTxt','目前沒有錯題,太厲害了!'));
   else{W.appendChild(el('div','qSub','共 '+wl.length+' 題,在「錯題複習」答對就會從這裡移除。'));
-    wl.forEach(function(i){var q=QB[i],c=el('div','qWr');c.appendChild(el('div','qCat',q[0]));c.appendChild(el('b',null,q[1]));var a=el('div');a.appendChild(document.createTextNode('正解:'));a.appendChild(el('em',null,q[2][q[3]]));c.appendChild(a);c.appendChild(el('div',null,q[4]));W.appendChild(c);});}
+    wl.forEach(function(i){var q=B().qb[i],c=el('div','qWr');c.appendChild(el('div','qCat',q[0]));c.appendChild(el('b',null,q[1]));var a=el('div');a.appendChild(document.createTextNode('正解:'));a.appendChild(el('em',null,q[2][q[3]]));c.appendChild(a);c.appendChild(el('div',null,q[4]));W.appendChild(c);});}
 }
 function open(){var r=R();if(!inIsle()||!r.G)return;r.G.inPoi=true;openG=true;$('quiz').hidden=false;menu();}
 function close(){openG=false;$('quiz').hidden=true;var r=R();if(r&&r.G)r.G.inPoi=false;Q=null;}
 $('quizBtn').addEventListener('click',function(e){e.stopPropagation();open();$('quizBtn').blur();});
 document.addEventListener('keydown',function(e){if(openG&&e.key==='Escape'){e.stopPropagation();if(Q&&!Q.done)menu();else if(W.querySelector('.qLv'))close();else menu();}},true);
 setInterval(function(){var r=R();$('quizBtn').hidden=!(inIsle()&&!openG&&!(r.G&&r.G.inPoi));if(openG&&!inIsle())close();},300);
-window.__quiz={get Q(){return Q;},get D(){return D;},bank:QB,open:open};
+window.__quiz={get Q(){return Q;},get D(){return D;},bank:QB,BK:BK,open:open};
 })();
 </script>
