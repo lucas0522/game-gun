@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v119 · 2026-12-16</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v120 · 2026-12-16</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4384,6 +4384,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v120',d:'2026-12-16',t:['問答小遊戲改成「闖關」樣式(仿國語闖關王):暖色介面、關卡選單、每關最多三顆星','共 5 個主題關卡 + 魔王關(10 題),體力 3 顆,答錯扣 1 顆,體力用完失敗;過關依剩餘體力給 1~3 星','新增「錯題本」與「錯題複習」,答錯的題目會被記下,複習答對後移除','過關獎勵金幣(星星進步有額外獎勵),三星送普通球,魔王關三星送 3 顆']},
  {v:'v119',d:'2026-12-16',t:['休閒島新增「❓ 問答」按鈕(在「馴獸」右邊):每輪 5 題選擇題,分科學、台灣、地理、歷史、無人機、常識、數學等 44 題,題目不會很快重複','答對一題 +10 金幣,連對額外加成;答對 3 題以上送 1 顆普通球,全對再加 30 金幣並送 2 顆普通球(可用在馴獸)','答完會顯示解說,並記錄累積答對題數']},
  {v:'v118',d:'2026-12-12',t:['休閒島新增「🎯 馴獸」按鈕(在島上飛行時,畫面上方「掛機」右邊):進入後像寶可夢一樣,野生生物會出現,點擊畫面把球丟過去,可先「電擊」降低體力提高成功率','3 種球:普通球、超級球、高級球(用金幣買,首次送 5 顆普通球);15 種生物分普通、稀有、超稀有、傳說四個稀有度,有圖鑑;第一次馴服會得到金幣獎勵','可指定一隻當夥伴,依稀有度增加休閒島賺到的金幣(+2% ~ +15%)']},
  {v:'v117',d:'2026-12-12',t:['新增「節慶限定小遊戲」:靠近節日(節日前 14 天到後 3 天)時,大廳右下角會出現節日按鈕,可玩 45 秒限定小遊戲,節日過後自動收起','目前收錄 9 個節日:聖誕節、跨年煙火、春節、元宵、情人節、端午、七夕、中秋、萬聖節;分成「接接樂」(移動無人機接禮物)與「點點樂」(點擊目標)兩種玩法','得分換金幣(每天前 5 次有獎勵,最多每次 400),並記錄各節日最高分']},
@@ -5777,34 +5778,55 @@ window.__beast={addBalls:function(n){D.balls.ball=(D.balls.ball|0)+n;sv();if(ope
 <style>
 #quizBtn{position:absolute;top:4px;left:calc(50% + 250px);z-index:3;font:700 calc(15px*var(--ui,1)) var(--display);color:#fff;background:rgba(110,70,160,.88);border:1px solid #d3a8ff;border-radius:4px;padding:2px 14px;cursor:pointer}
 #quizBtn[hidden]{display:none}
-#quiz{z-index:47;background:radial-gradient(ellipse at 50% 0%,#3a2a5a,#0b0814 70%);flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px;color:#e6edf7;font-family:'Noto Sans TC',sans-serif}
+#quiz{z-index:47;background:#fff8ec;color:#2b2b33;flex-direction:column;align-items:center;justify-content:flex-start;padding:16px 14px 28px;gap:12px;overflow:auto;font-family:'Noto Sans TC',sans-serif}
 #quiz[hidden]{display:none!important}
-#quiz .qTop{display:flex;width:min(720px,100%);align-items:center;gap:10px}
-#quiz .qTop h2{margin:0;flex:1;font:800 19px 'Noto Sans TC',sans-serif}
-#quiz .qTop span{font:700 13px 'Noto Sans TC',sans-serif;color:#ffd24a}
-#quiz button{position:static;font:700 14px 'Noto Sans TC',sans-serif;padding:10px 14px;border-radius:10px;border:2px solid #4a3a7a;background:#17102b;color:#e6edf7;cursor:pointer;text-align:left}
-#quiz button.pri{border-color:#ffd24a;background:#3a2a0c;color:#ffe08a;text-align:center}
-#quiz button.ok{border-color:#7dff9a;background:#12361f}
-#quiz button.bad{border-color:#ff6b7a;background:#3a1218}
-#quiz button:disabled{cursor:default}
-#quiz .qBox{width:min(720px,100%);background:#120c22;border:1px solid #4a3a7a;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
-#quiz .qCat{font:700 12px 'Noto Sans TC',sans-serif;color:#d3a8ff}
-#quiz .qQ{font:700 18px/1.5 'Noto Sans TC',sans-serif}
-#quiz .qOpts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(max-width:560px){#quiz .qOpts{grid-template-columns:1fr}}
-#quiz .qExp{min-height:22px;font:600 13.5px/1.5 'Noto Sans TC',sans-serif;color:#b8c4d8}
-#quiz .qBar{height:6px;background:#241a3e;border-radius:3px;overflow:hidden}
-#quiz .qBar i{display:block;height:100%;background:#d3a8ff;width:0;transition:width .3s}
+#quiz .qW{width:min(680px,100%);display:flex;flex-direction:column;gap:12px}
+#quiz .qHd{display:flex;align-items:center;gap:10px}
+#quiz .qHd h2{margin:0;flex:1;font:900 28px 'Noto Sans TC',sans-serif;color:#2b2b33}
+#quiz .qPill{background:#fff;border:2px solid #efe4cc;border-radius:999px;padding:6px 16px;font:800 20px 'Noto Sans TC',sans-serif;box-shadow:0 2px 0 #efe4cc}
+#quiz .qSub{font:600 16px 'Noto Sans TC',sans-serif;color:#5b5b66}
+#quiz .qX{border:2px solid #efe4cc;background:#fff;border-radius:12px;padding:6px 12px;font:700 14px 'Noto Sans TC',sans-serif;color:#5b5b66;cursor:pointer}
+#quiz .qLv{display:flex;align-items:center;gap:16px;background:#fff;border:2px solid #efe4cc;border-radius:22px;padding:16px 20px;box-shadow:0 5px 0 #efe4cc;cursor:pointer;text-align:left;width:100%;font-family:inherit;color:inherit}
+#quiz .qLv:active{transform:translateY(3px);box-shadow:0 2px 0 #efe4cc}
+#quiz .qLv.boss{border-color:#f08a4b}
+#quiz .qLv .ic{font-size:40px;width:56px;text-align:center}
+#quiz .qLv .tx{flex:1}
+#quiz .qLv .tx b{display:block;font:800 21px 'Noto Sans TC',sans-serif}
+#quiz .qLv .tx small{display:block;font:500 15px 'Noto Sans TC',sans-serif;color:#6b6b76;margin-top:4px}
+#quiz .qLv .st{font-size:26px;letter-spacing:2px;white-space:nowrap}
+#quiz .qRow{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+#quiz .qBt{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:2px solid #efe4cc;border-radius:22px;padding:16px 8px;box-shadow:0 5px 0 #efe4cc;cursor:pointer;font:800 16px 'Noto Sans TC',sans-serif;color:#2b2b33}
+#quiz .qBt span{font-size:30px}
+#quiz .qBt:disabled{opacity:.45;cursor:default}
+#quiz .qFoot{text-align:center;font:500 14px 'Noto Sans TC',sans-serif;color:#8a8a94;margin-top:6px}
+#quiz .qBar{height:10px;background:#efe4cc;border-radius:5px;overflow:hidden;flex:1}
+#quiz .qBar i{display:block;height:100%;background:#f5a623;width:0;transition:width .3s;border-radius:5px}
+#quiz .qHe{font-size:22px;letter-spacing:2px;white-space:nowrap}
+#quiz .qCard{background:#fff;border:2px solid #efe4cc;border-radius:22px;padding:22px 20px;box-shadow:0 5px 0 #efe4cc}
+#quiz .qCat{font:800 14px 'Noto Sans TC',sans-serif;color:#e07a2f;margin-bottom:8px}
+#quiz .qQ{font:800 24px/1.5 'Noto Sans TC',sans-serif}
+#quiz .qOpts{display:flex;flex-direction:column;gap:10px}
+#quiz .qO{background:#fff;border:2px solid #efe4cc;border-radius:18px;padding:14px 18px;box-shadow:0 4px 0 #efe4cc;font:700 19px 'Noto Sans TC',sans-serif;color:#2b2b33;cursor:pointer;text-align:left}
+#quiz .qO:disabled{cursor:default}
+#quiz .qO.ok{background:#e4f7e8;border-color:#4cc16a;box-shadow:0 4px 0 #4cc16a}
+#quiz .qO.bad{background:#fde8e8;border-color:#e86a6a;box-shadow:0 4px 0 #e86a6a}
+#quiz .qFb{border-radius:16px;padding:12px 16px;font:600 16px/1.6 'Noto Sans TC',sans-serif}
+#quiz .qFb.ok{background:#e4f7e8;color:#1f6b36}
+#quiz .qFb.bad{background:#fde8e8;color:#9b2c2c}
+#quiz .qGo{background:#f5a623;color:#fff;border:0;border-radius:18px;padding:14px;font:900 20px 'Noto Sans TC',sans-serif;box-shadow:0 5px 0 #c27d0c;cursor:pointer;width:100%}
+#quiz .qGo.alt{background:#fff;color:#2b2b33;border:2px solid #efe4cc;box-shadow:0 5px 0 #efe4cc}
+#quiz .qBig{text-align:center;font-size:56px;letter-spacing:6px}
+#quiz .qTit{text-align:center;font:900 28px 'Noto Sans TC',sans-serif}
+#quiz .qTxt{text-align:center;font:600 17px/1.7 'Noto Sans TC',sans-serif;color:#5b5b66}
+#quiz .qWr{background:#fff;border:2px solid #efe4cc;border-radius:18px;padding:14px 16px;font:600 15px/1.6 'Noto Sans TC',sans-serif}
+#quiz .qWr b{font:800 17px 'Noto Sans TC',sans-serif}
+#quiz .qWr em{font-style:normal;color:#1f8a43;font-weight:800}
 </style>
 <button id="quizBtn" type="button" hidden>❓ 問答</button>
-<div class="overlay" id="quiz" hidden>
-  <div class="qTop"><h2>❓ 島嶼問答</h2><span id="qSc"></span><button id="qExit" type="button">離開</button></div>
-  <div class="qBox"><div class="qBar"><i id="qProg"></i></div><div class="qCat" id="qCat"></div><div class="qQ" id="qQ"></div><div class="qOpts" id="qOpts"></div><div class="qExp" id="qExp"></div><button class="pri" id="qNext" type="button" hidden>下一題</button></div>
-</div>
+<div class="overlay" id="quiz" hidden><div class="qW" id="qW"></div></div>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
-// [分類, 題目, [選項], 正解index, 解說]
 var QB=[
 ['科學','水在標準大氣壓下幾度沸騰?',['80°C','100°C','120°C','90°C'],1,'標準大氣壓下水的沸點是 100°C。'],
 ['科學','太陽系中最大的行星是?',['土星','地球','木星','海王星'],2,'木星是太陽系最大的行星。'],
@@ -5851,63 +5873,89 @@ var QB=[
 ['數學','正六邊形的內角和是?',['540°','720°','900°','360°'],1,'(6-2)×180=720°。'],
 ['數學','一個直角三角形兩股長 3 和 4,斜邊是?',['5','6','7','4.5'],0,'3²+4²=5²。']
 ];
-var KEY='rotorrun.quiz',N=5;
-function ld(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}if(!o||typeof o!=='object')o={best:0,total:0,right:0,seen:{}};o.seen=o.seen||{};return o;}
+var LV=[
+ {id:'l1',ic:'🔬',n:'第1關　科學小達人',d:'水・光・植物・人體',cats:['科學'],k:8},
+ {id:'l2',ic:'🏔️',n:'第2關　台灣知多少',d:'玉山・日月潭・武嶺・板塊',cats:['台灣','單車'],k:8},
+ {id:'l3',ic:'🌏',n:'第3關　地理與歷史',d:'世界各地・古今大事',cats:['地理','歷史'],k:8},
+ {id:'l4',ic:'🚁',n:'第4關　無人機知識',d:'旋翼・GPS・電池・法規',cats:['無人機'],k:6},
+ {id:'l5',ic:'🧠',n:'第5關　常識與數學',d:'成語・節日・計算',cats:['常識','數學'],k:8},
+ {id:'boss',ic:'👹',n:'魔王關　全部混合',d:'10題大挑戰,不能大意!',cats:null,k:10,boss:true}
+];
+var KEY='rotorrun.quiz2',MAXH=3;
+function ld(){var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}if(!o||typeof o!=='object')o={stars:{},wrong:{},total:0,right:0};o.stars=o.stars||{};o.wrong=o.wrong||{};return o;}
 var D=ld();function sv(){try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}}
-var Q=null,openG=false;
+var Q=null,openG=false,W=$('qW');
 function R(){return window.__rotor;}
 function inIsle(){var r=R();return !!r&&r.state==='play'&&r.mode==='休閒島';}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function pickQs(){
-  var idx=QB.map(function(_,i){return i;}),fresh=idx.filter(function(i){return !D.seen[i];});
-  if(fresh.length<N){D.seen={};fresh=idx;}
-  return shuf(fresh).slice(0,N);
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function stars(n){return '⭐'.repeat(n)+'☆'.repeat(3-n);}
+function totalStars(){var s=0;for(var k in D.stars)s+=D.stars[k]|0;return s;}
+function wrongList(){return Object.keys(D.wrong).map(Number).filter(function(i){return QB[i];});}
+function clear(){W.textContent='';}
+function menu(){
+  Q=null;clear();var hd=el('div','qHd');hd.appendChild(el('h2',null,'🎮 島嶼問答王'));hd.appendChild(el('div','qPill','⭐ '+totalStars()));var x=el('button','qX','離開');x.addEventListener('click',close);hd.appendChild(x);W.appendChild(hd);
+  W.appendChild(el('div','qSub','選一關開始挑戰!體力 ❤️ 有 '+MAXH+' 顆,答錯會扣 1 顆。'));
+  LV.forEach(function(lv){var b=el('button','qLv'+(lv.boss?' boss':''));b.type='button';b.appendChild(el('div','ic',lv.ic));var tx=el('div','tx');tx.appendChild(el('b',null,lv.n));tx.appendChild(el('small',null,lv.d));b.appendChild(tx);b.appendChild(el('div','st',stars(D.stars[lv.id]|0)));b.addEventListener('click',function(){play(lv,null);});W.appendChild(b);});
+  var row=el('div','qRow');var wl=wrongList();
+  var r1=el('button','qBt');r1.type='button';r1.appendChild(el('span',null,'🔁'));r1.appendChild(el('div',null,'錯題複習'+(wl.length?'('+wl.length+')':'')));r1.disabled=!wl.length;r1.addEventListener('click',function(){play({id:'rev',ic:'🔁',n:'錯題複習',cats:null,k:8,review:true},wl);});
+  var r2=el('button','qBt');r2.type='button';r2.appendChild(el('span',null,'📒'));r2.appendChild(el('div',null,'錯題本'));r2.addEventListener('click',notebook);
+  row.appendChild(r1);row.appendChild(r2);W.appendChild(row);
+  W.appendChild(el('div','qFoot','累積答對 '+D.right+' / '+D.total+' 題 · 進度存在這個瀏覽器裡'));
 }
-function start(){
-  Q={ids:pickQs(),i:0,ok:0,lock:false,streak:0,earn:0};show();
+function play(lv,ids){
+  var pool=ids||QB.map(function(_,i){return i;}).filter(function(i){return !lv.cats||lv.cats.indexOf(QB[i][0])>=0;});
+  ids=shuf(pool).slice(0,lv.k);
+  Q={lv:lv,ids:ids,i:0,ok:0,hearts:MAXH,lock:false,done:false};show();
 }
+function hearts(){return '❤️'.repeat(Q.hearts)+'🖤'.repeat(MAXH-Q.hearts);}
 function show(){
-  var q=QB[Q.ids[Q.i]];Q.cur=q;Q.lock=false;
-  var order=shuf([0,1,2,3]);Q.order=order;
-  $('qCat').textContent=q[0]+' · 第 '+(Q.i+1)+' / '+N+' 題';
-  $('qQ').textContent=q[1];$('qExp').textContent='';$('qNext').hidden=true;
-  $('qProg').style.width=(Q.i/N*100)+'%';$('qSc').textContent='答對 '+Q.ok+' · 本輪獎勵 '+Q.earn+' 金幣';
-  var o=$('qOpts');o.textContent='';
-  order.forEach(function(oi){var b=document.createElement('button');b.type='button';b.textContent=q[2][oi];b.dataset.o=oi;b.addEventListener('click',function(){answer(oi,b);});o.appendChild(b);});
+  var q=QB[Q.ids[Q.i]];Q.cur=q;Q.lock=false;clear();
+  var hd=el('div','qHd');var x=el('button','qX','✕');x.addEventListener('click',function(){menu();});hd.appendChild(x);
+  var bar=el('div','qBar');var bi=el('i');bi.style.width=(Q.i/Q.ids.length*100)+'%';bar.appendChild(bi);hd.appendChild(bar);hd.appendChild(el('div','qHe',hearts()));W.appendChild(hd);
+  var c=el('div','qCard');c.appendChild(el('div','qCat',Q.lv.n+' · 第 '+(Q.i+1)+' / '+Q.ids.length+' 題 · '+q[0]));c.appendChild(el('div','qQ',q[1]));W.appendChild(c);
+  var o=el('div','qOpts');o.id='qOpts';shuf([0,1,2,3]).forEach(function(oi){var b=el('button','qO',q[2][oi]);b.type='button';b.dataset.o=oi;b.addEventListener('click',function(){answer(oi,b);});o.appendChild(b);});W.appendChild(o);
 }
 function answer(oi,btn){
-  if(Q.lock)return;Q.lock=true;var q=Q.cur,right=oi===q[3];
-  D.seen[Q.ids[Q.i]]=1;D.total++;
+  if(Q.lock)return;Q.lock=true;var q=Q.cur,right=oi===q[3],id=Q.ids[Q.i];D.total++;
   Array.prototype.forEach.call($('qOpts').children,function(b){b.disabled=true;if(+b.dataset.o===q[3])b.classList.add('ok');});
-  if(right){Q.ok++;Q.streak++;D.right++;var g=10+Math.min(Q.streak-1,4)*2;Q.earn+=g;btn.classList.add('ok');$('qExp').textContent='✔ 答對了!+'+g+' 金幣'+(Q.streak>1?'(連對 '+Q.streak+')':'')+'。'+q[4];}
-  else{Q.streak=0;btn.classList.add('bad');$('qExp').textContent='✘ 可惜。'+q[4];}
-  sv();$('qSc').textContent='答對 '+Q.ok+' · 本輪獎勵 '+Q.earn+' 金幣';
-  var n=$('qNext');n.hidden=false;n.textContent=Q.i+1>=N?'看結果':'下一題';
+  var fb;
+  if(right){Q.ok++;D.right++;delete D.wrong[id];btn.classList.add('ok');fb=el('div','qFb ok','✔ 答對了!'+q[4]);}
+  else{Q.hearts--;D.wrong[id]=1;btn.classList.add('bad');fb=el('div','qFb bad','✘ 答錯了。'+q[4]);var he=W.querySelector('.qHe');if(he)he.textContent=hearts();}
+  sv();W.appendChild(fb);
+  var last=Q.i+1>=Q.ids.length,dead=Q.hearts<=0;
+  var n=el('button','qGo',dead?'繼續':(last?'看結果':'下一題'));n.type='button';n.id='qNext';n.addEventListener('click',function(){if(dead)finish(false);else if(last)finish(true);else{Q.i++;show();}});W.appendChild(n);
+  try{n.scrollIntoView({block:'nearest'});}catch(e){}
 }
-function next(){
-  if(Q.i+1>=N){finish();return;}Q.i++;show();
+function finish(win){
+  clear();var lv=Q.lv,n=Q.ok,total=Q.ids.length;Q.done=true;
+  if(!win){
+    W.appendChild(el('div','qBig','💔'));W.appendChild(el('div','qTit','體力用完了'));W.appendChild(el('div','qTxt','答對 '+n+' / '+total+' 題,別氣餒,錯的題目已經放進錯題本,複習後再挑戰!'));
+  }else{
+    var st=Math.max(1,Q.hearts),prev=D.stars[lv.id]|0,coin=0,ball=0;
+    if(!lv.review){if(st>prev)D.stars[lv.id]=st;coin=10+8*Q.hearts;if(lv.boss)coin*=2;if(st>prev)coin+=15*(st-prev);if(st===3)ball=lv.boss?3:1;}
+    else coin=5*n;
+    sv();if(window.__econ&&coin>0)window.__econ.add(coin);if(ball&&window.__beast)window.__beast.addBalls(ball);
+    W.appendChild(el('div','qBig',lv.review?'📘':stars(st).replace(/☆/g,'☆')));
+    W.appendChild(el('div','qTit',lv.review?'複習完成!':'過關!'));
+    W.appendChild(el('div','qTxt','答對 '+n+' / '+total+' 題,剩下 '+Q.hearts+' 顆體力。'+(lv.review?'':(st>prev?'星星進步了!':''))+'\n獲得 '+coin+' 金幣'+(ball?',另得 '+ball+' 顆普通球(可用於馴獸)':'')+'。'));
+    W.lastChild.style.whiteSpace='pre-line';
+  }
+  var again=el('button','qGo',lv.review?'回選單':'再玩一次');again.type='button';again.addEventListener('click',function(){if(lv.review)menu();else play(lv,null);});W.appendChild(again);
+  if(!lv.review){var b=el('button','qGo alt','回選單');b.type='button';b.addEventListener('click',menu);W.appendChild(b);}
 }
-function finish(){
-  var perfect=Q.ok===N,bonus=0,ball=0;
-  if(perfect){bonus=30;ball=2;}else if(Q.ok>=3){ball=1;}
-  var total=Q.earn+bonus;
-  if(window.__econ&&total>0)window.__econ.add(total);
-  if(ball&&window.__beast)window.__beast.addBalls(ball);
-  if(Q.ok>D.best)D.best=Q.ok;sv();
-  $('qProg').style.width='100%';$('qCat').textContent='結算';$('qQ').textContent='答對 '+Q.ok+' / '+N+' 題'+(perfect?' 🏆 全對!':'');
-  $('qOpts').textContent='';
-  $('qExp').textContent='獲得 '+total+' 金幣'+(bonus?'(含全對獎勵 '+bonus+')':'')+(ball?',另得 '+ball+' 顆普通球(可用於馴獸)':'')+'。累積答對 '+D.right+' / '+D.total+' 題。';
-  var n=$('qNext');n.hidden=false;n.textContent='再玩一輪';n.onclick=function(){n.onclick=null;start();};
-  Q.done=true;
+function notebook(){
+  clear();var hd=el('div','qHd');hd.appendChild(el('h2',null,'📒 錯題本'));var x=el('button','qX','返回');x.addEventListener('click',menu);hd.appendChild(x);W.appendChild(hd);
+  var wl=wrongList();
+  if(!wl.length)W.appendChild(el('div','qTxt','目前沒有錯題,太厲害了!'));
+  else{W.appendChild(el('div','qSub','共 '+wl.length+' 題,在「錯題複習」答對就會從這裡移除。'));
+    wl.forEach(function(i){var q=QB[i],c=el('div','qWr');c.appendChild(el('div','qCat',q[0]));c.appendChild(el('b',null,q[1]));var a=el('div');a.appendChild(document.createTextNode('正解:'));a.appendChild(el('em',null,q[2][q[3]]));c.appendChild(a);c.appendChild(el('div',null,q[4]));W.appendChild(c);});}
 }
-$('qNext').addEventListener('click',function(){if(Q&&Q.done)return;next();});
-function open(){var r=R();if(!inIsle()||!r.G)return;r.G.inPoi=true;openG=true;$('quiz').hidden=false;$('qNext').onclick=null;start();}
+function open(){var r=R();if(!inIsle()||!r.G)return;r.G.inPoi=true;openG=true;$('quiz').hidden=false;menu();}
 function close(){openG=false;$('quiz').hidden=true;var r=R();if(r&&r.G)r.G.inPoi=false;Q=null;}
 $('quizBtn').addEventListener('click',function(e){e.stopPropagation();open();$('quizBtn').blur();});
-$('qExit').addEventListener('click',close);
-document.addEventListener('keydown',function(e){if(openG&&e.key==='Escape'){e.stopPropagation();close();}},true);
+document.addEventListener('keydown',function(e){if(openG&&e.key==='Escape'){e.stopPropagation();if(Q&&!Q.done)menu();else if(W.querySelector('.qLv'))close();else menu();}},true);
 setInterval(function(){var r=R();$('quizBtn').hidden=!(inIsle()&&!openG&&!(r.G&&r.G.inPoi));if(openG&&!inIsle())close();},300);
 window.__quiz={get Q(){return Q;},get D(){return D;},bank:QB,open:open};
 })();
 </script>
-
