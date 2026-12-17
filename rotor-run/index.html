@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v125 · 2026-12-17</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v126 · 2026-12-17</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4384,6 +4384,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v126',d:'2026-12-17',t:['修正問答內嵌版面:切到「國語闖關王」時不再露出「其他題庫」畫面,闖關王佔滿整個視窗']},
  {v:'v125',d:'2026-12-17',t:['休閒島「問答」改為內嵌「國語闖關王」:同一套選單(關卡、智慧複習、變化題、弱點加強、口說挑戰、學習報告、生字卡、錯題本)和闖關動畫,內容含第7~12課','每次闖關完成會依答對題數發放島上金幣(最多 120),三顆星通關再送 1 顆普通球','原本的題庫(國小五上、常識通用等)移到上方「其他題庫」分頁']},
  {v:'v124',d:'2026-12-17',t:['休閒島問答新增「四上第七課自修」題庫(內容來自 Google Drive 的「國語闖關題庫」第七課,共 184 題),並設為預設','8 個關卡:字義、辨字與改錯字、成語與讀音、語詞天地、句型與酉部字、課文理解、閱讀測驗、口說練習,另有魔王關','口說題可以打字或用麥克風回答,再看參考答案自評;自評答錯不扣體力,會放進錯題本','原本的「國小四上(康軒)」生字題庫、國小五上、常識通用都還在,可在選單最上面切換']},
  {v:'v123',d:'2026-12-16',t:['國小四上題庫改成對應康軒版國語第 1~12 課:每一課各一關,範圍是該課生字,題型有注音、部首、選字(形近字),共 450 多題','第七課保留原本的成語、字義題;數學另開兩關(大數與乘除、角度與單位);魔王關混合全部','題庫名稱改為「國小四上(康軒)」,舊的四上進度不會帶過來']},
@@ -5792,7 +5793,9 @@ window.__beast={addBalls:function(n){D.balls.ball=(D.balls.ball|0)+n;sv();if(ope
 #qTabs button.on{background:#ff7a3d;border-color:#ff7a3d;color:#fff}
 #qTabs #qtX{flex:0 0 72px}
 #qFrame{flex:1 1 auto;width:100%;border:0;background:#fff8ec;min-height:0}
-#qFrame[hidden]{display:none}
+#qFrame[hidden],#quiz .qW[hidden]{display:none!important}
+#quiz:not([hidden]){flex-direction:column;align-items:stretch;justify-content:flex-start}
+#quiz .qW{align-self:center;padding:0 12px 24px;box-sizing:border-box}
 #quiz .qHd{display:flex;align-items:center;gap:10px}
 #quiz .qHd h2{margin:0;flex:1;font:900 28px 'Noto Sans TC',sans-serif;color:#2b2b33}
 #quiz .qPill{background:#fff;border:2px solid #efe4cc;border-radius:999px;padding:6px 16px;font:800 20px 'Noto Sans TC',sans-serif;box-shadow:0 2px 0 #efe4cc}
