@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v128 · 2026-12-18</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v129 · 2026-12-18</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4384,6 +4384,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v129',d:'2026-12-18',t:['大廳新增 5 個隱藏彩蛋(共 6 個,提示不告訴你):經典秘技、鍵盤輸入單字、連點特定位置、夜貓子,每個首次發現有金幣獎勵','集滿全部彩蛋再送 100 金幣,並有慶祝動畫']},
  {v:'v128',d:'2026-12-18',t:['大廳新增隱藏彩蛋:連點標題「旋翼急送」5 下,當天右下角會出現「🥚 神秘彩蛋」小遊戲(點蛋、幸運草得分,別點炸彈),獎勵每天 5 次']},
  {v:'v127',d:'2026-12-17',t:['內嵌的國語闖關王同步為最新版(動畫預覽按鈕位置更新)']},
  {v:'v126',d:'2026-12-17',t:['修正問答內嵌版面:切到「國語闖關王」時不再露出「其他題庫」畫面,闖關王佔滿整個視窗']},
@@ -6102,5 +6103,51 @@ $('quizBtn').addEventListener('click',function(e){e.stopPropagation();open();$('
 document.addEventListener('keydown',function(e){if(openG&&e.key==='Escape'){e.stopPropagation();if(tab==='gy')close();else if(Q&&!Q.done)menu();else if(W.querySelector('.qLv'))close();else menu();}},true);
 setInterval(function(){var r=R();$('quizBtn').hidden=!(inIsle()&&!openG&&!(r.G&&r.G.inPoi));if(openG&&!inIsle())close();},300);
 window.__quiz={get Q(){return Q;},get D(){return D;},bank:QB,BK:BK,open:open};
+})();
+</script>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var KEY='rotorrun.eggs';
+var EGGS=[
+ {id:'title',n:'神秘彩蛋',h:'連點標題 5 下',r:0},
+ {id:'konami',n:'經典秘技',h:'在大廳依序按 ↑↑↓↓←→←→BA',r:50},
+ {id:'rotor',n:'旋轉旋翼',h:'在大廳用鍵盤打出 rotor',r:20},
+ {id:'ver',n:'開發者的話',h:'連點版本號 7 下',r:30},
+ {id:'name',n:'幫它取名',h:'連點無人機名稱 5 下',r:20},
+ {id:'night',n:'夜貓子',h:'凌晨 0~5 點進大廳',r:25}
+];
+function ld(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return{};}}
+function sv(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function lobby(){var m=$('menu');return m&&!m.hidden;}
+function toast(t){var el=document.createElement('div');el.textContent=t;
+  el.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#2b1a5c;color:#ffe08a;border:2px solid #ffd24a;padding:10px 18px;border-radius:99px;font:800 15px sans-serif;z-index:99999;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:92vw;text-align:center';
+  document.body.appendChild(el);setTimeout(function(){el.remove();},3200);}
+function rain(list,n){var f=document.createElement('div');f.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:99998;overflow:hidden';
+  for(var i=0;i<(n||30);i++){var s=document.createElement('span');s.textContent=list[i%list.length];
+    s.style.cssText='position:absolute;top:-40px;left:'+Math.random()*100+'%;font-size:'+(22+Math.random()*22)+'px;transition:transform '+(1.8+Math.random()*1.6)+'s linear,opacity .4s 2.4s;opacity:1';
+    f.appendChild(s);(function(s){setTimeout(function(){s.style.transform='translateY('+(innerHeight+90)+'px) rotate('+(Math.random()*720-360)+'deg)';s.style.opacity='0';},30+Math.random()*500);})(s);}
+  document.body.appendChild(f);setTimeout(function(){f.remove();},4200);}
+function found(id){var d=ld(),e=EGGS.filter(function(x){return x.id===id;})[0];if(!e)return;
+  var first=!d[id];
+  if(first){d[id]=Date.now();sv(d);if(e.r&&window.__econ)window.__econ.add(e.r);}
+  var cnt=Object.keys(d).length;
+  toast('🥚 '+(first?'發現彩蛋「'+e.n+'」!'+(e.r?' +'+e.r+' 金幣':''):'「'+e.n+'」已經找過了')+'  ('+cnt+'/'+EGGS.length+')');
+  if(first&&cnt===EGGS.length&&window.__econ){setTimeout(function(){window.__econ.add(100);toast('🏆 集滿全部彩蛋!+100 金幣');rain(['🥚','🌟','🎉','🐣'],50);},3300);}
+  return first;}
+var t1=document.querySelector('#menu .lbhead h1');
+if(t1){var n=0,t0=0;t1.addEventListener('click',function(){var now=Date.now();if(now-t0>3000)n=0;t0=now;n++;if(n>=5){n=0;var d=ld();if(!d.title){d.title=Date.now();sv(d);}}});}
+function multiTap(el,need,fn){if(!el)return;var n=0,t0=0;el.addEventListener('click',function(){var now=Date.now();if(now-t0>3000)n=0;t0=now;n++;if(n>=need){n=0;fn();}});}
+multiTap($('ver'),7,function(){found('ver');toast('👋 謝謝你一直陪它飛!——開發者');});
+multiTap($('lbDrone'),5,function(){found('name');rain(['🚁','💖'],18);});
+var K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'],ki=0,buf='';
+document.addEventListener('keydown',function(e){
+  if(!lobby())return;var k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(k===K[ki]){ki++;if(ki===K.length){ki=0;found('konami');rain(['🚁','🚁','⭐','🎮'],40);}}else ki=(k===K[0])?1:0;
+  if(e.key.length===1){buf=(buf+k).slice(-5);if(buf==='rotor'){buf='';found('rotor');var c=document.querySelector('#menu .card.lobby');if(c){c.style.transition='transform 1.2s ease-in-out';c.style.transform='rotate(360deg)';setTimeout(function(){c.style.transform='';setTimeout(function(){c.style.transition='';},1300);},1250);}}}
+});
+setInterval(function(){if(!lobby())return;var hr=new Date().getHours();if(hr<5&&!ld().night)found('night');},1500);
+window.__eggs={list:EGGS,get:ld,found:found};
 })();
 </script>
