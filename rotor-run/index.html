@@ -309,7 +309,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v127 · 2026-12-17</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v128 · 2026-12-18</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4384,6 +4384,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v128',d:'2026-12-18',t:['大廳新增隱藏彩蛋:連點標題「旋翼急送」5 下,當天右下角會出現「🥚 神秘彩蛋」小遊戲(點蛋、幸運草得分,別點炸彈),獎勵每天 5 次']},
  {v:'v127',d:'2026-12-17',t:['內嵌的國語闖關王同步為最新版(動畫預覽按鈕位置更新)']},
  {v:'v126',d:'2026-12-17',t:['修正問答內嵌版面:切到「國語闖關王」時不再露出「其他題庫」畫面,闖關王佔滿整個視窗']},
  {v:'v125',d:'2026-12-17',t:['休閒島「問答」改為內嵌「國語闖關王」:同一套選單(關卡、智慧複習、變化題、弱點加強、口說挑戰、學習報告、生字卡、錯題本)和闖關動畫,內容含第7~12課','每次闖關完成會依答對題數發放島上金幣(最多 120),三顆星通關再送 1 顆普通球','原本的題庫(國小五上、常識通用等)移到上方「其他題庫」分頁']},
@@ -5465,6 +5466,8 @@ upd();
 (function(){
 var $=function(i){return document.getElementById(i);};
 var LUN={cny:['2027-02-06','2028-01-26'],lantern:['2027-02-20','2028-02-09'],dragon:['2027-06-09','2028-05-28'],qixi:['2027-08-08','2028-08-26'],moon:['2027-09-15','2028-10-03']};
+var EGG={id:'egg',name:'神秘彩蛋',emoji:'🥚',mode:'pop',good:['🥚','🥚','🐣','🍀'],gold:'🌟',bad:['💣'],amb:'✨',bg:['#1b1240','#3a1a5c'],desc:'你發現了隱藏彩蛋!點擊彈出的蛋和幸運草,別點到炸彈。'};
+function eggOn(){try{return localStorage.getItem('rotorrun.egg')===dayKey();}catch(e){return false;}}
 var HOL=[
   {id:'xmas',name:'聖誕節',emoji:'🎄',md:[12,25],mode:'catch',good:['🎁','🎁','⭐','🍬'],gold:'🔔',bad:['🪨'],amb:'❄',bg:['#0e2a47','#143d2f'],desc:'移動無人機接住從天而降的禮物,別碰到煤炭!'},
   {id:'nye',name:'跨年煙火',emoji:'🎆',md:[12,31],mode:'pop',good:['🚀','🚀','🎇'],gold:'🎆',bad:['💣'],amb:'✨',bg:['#0a0f2a','#2a1040'],desc:'點擊升空的煙火讓它在夜空綻放,小心點到炸彈!'},
@@ -5482,7 +5485,8 @@ function active(){
   var t=today(),y=t.getFullYear(),out=[];
   HOL.forEach(function(h){[y-1,y,y+1].forEach(function(yy){var d=dateOf(h,yy);if(!d)return;var diff=Math.round((d-t)/86400000);if(diff>=-3&&diff<=14)out.push({h:h,diff:diff,date:d});});});
   out.sort(function(a,b){return Math.abs(a.diff)-Math.abs(b.diff);});
-  var seen={};return out.filter(function(o){if(seen[o.h.id])return false;seen[o.h.id]=1;return true;});
+  var seen={};var res=out.filter(function(o){if(seen[o.h.id])return false;seen[o.h.id]=1;return true;});
+  if(eggOn())res.push({h:EGG,diff:0,date:t});return res;
 }
 var SK='rotorrun.season';
 function ld(){try{return JSON.parse(localStorage.getItem(SK)||'{}')||{};}catch(e){return{};}}
@@ -5490,7 +5494,7 @@ function sv(o){try{localStorage.setItem(SK,JSON.stringify(o));}catch(e){}}
 function dayKey(){var t=today();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate();}
 var cv=$('sCv'),cx=cv.getContext('2d'),W=800,H=500;
 var G=null,raf=0,last=0,cur=null,keys={},px=400,tx=400;
-function dtext(o){return o.diff>0?'還有 '+o.diff+' 天':o.diff===0?'就是今天!':'剛過 '+(-o.diff)+' 天';}
+function dtext(o){if(o.h.id==='egg')return '今天限定';return o.diff>0?'還有 '+o.diff+' 天':o.diff===0?'就是今天!':'剛過 '+(-o.diff)+' 天';}
 function refreshBtn(){
   var a=active(),b=$('seasonBtn'),m=$('menu');
   b.hidden=!(a.length&&m&&!m.hidden&&$('season').hidden&&(!window.__td||!window.__td.active));
@@ -5502,7 +5506,7 @@ function showMenu(){
   active().forEach(function(o){
     var c=document.createElement('button');c.type='button';c.className='sCard';var best=(data[o.h.id]&&data[o.h.id].best)||0;
     c.innerHTML='<i></i><span><b></b><small></small></span>';c.firstChild.textContent=o.h.emoji;
-    c.querySelector('b').textContent=o.h.name+'限定:'+({catch:'接接樂',pop:'點點樂'})[o.h.mode]+'('+dtext(o)+')';
+    c.querySelector('b').textContent=o.h.name+(o.h.id==='egg'?':':'限定:')+({catch:'接接樂',pop:'點點樂'})[o.h.mode]+'('+dtext(o)+')';
     c.querySelector('small').textContent=o.h.desc+'  最高分 '+best;
     c.addEventListener('click',function(){start(o.h);});box.appendChild(c);
   });
@@ -5593,6 +5597,12 @@ $('sBack').addEventListener('click',function(){if(G||!cv.hidden){showMenu();}els
 $('sEndBack').addEventListener('click',function(){showMenu();});
 $('sAgain').addEventListener('click',function(){if(cur)start(cur);});
 setInterval(refreshBtn,400);refreshBtn();
+(function(){var h1=document.querySelector('#menu .lbhead h1'),n=0,t0=0;if(!h1)return;
+  h1.addEventListener('click',function(){var now=Date.now();if(now-t0>3000)n=0;t0=now;n++;
+    if(n>=5){n=0;var on=eggOn();if(!on){try{localStorage.setItem('rotorrun.egg',dayKey());}catch(e){}}
+      var el=document.createElement('div');el.textContent=on?'🥚 彩蛋今天已經打開囉,看右下角!':'🥚 你發現了彩蛋!右下角出現了新按鈕';
+      el.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%) scale(1);background:#2b1a5c;color:#ffe08a;border:2px solid #ffd24a;padding:10px 18px;border-radius:99px;font:800 15px sans-serif;z-index:99999;box-shadow:0 6px 24px rgba(0,0,0,.5)';
+      document.body.appendChild(el);setTimeout(function(){el.remove();},2800);refreshBtn();}});})();
 window.__season={active:function(){return active().map(function(o){return {id:o.h.id,diff:o.diff};});},start:function(id){HOL.forEach(function(h){if(h.id===id){$('season').hidden=false;start(h);}});},get G(){return G;},finishNow:function(){if(G)G.t=0;}};
 })();
 </script>
