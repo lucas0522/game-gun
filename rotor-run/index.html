@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v133 · 2026-12-24</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v134 · 2026-12-24</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -1101,7 +1101,16 @@ try{var sv=JSON.parse(localStorage.getItem('rotorrun.save')||'null');if(sv&&type
   if(sv.fish&&typeof sv.fish==='object'){['sm','md','lg','gd'].forEach(function(k){save.fish[k]=Math.max(0,Math.min(99,sv.fish[k]|0));});}
   if(sv.fg&&typeof sv.fg==='object'){['rod','line','bait','luck','auto'].forEach(function(k){save.fg[k]=Math.max(0,Math.min(5,sv.fg[k]|0));});}
   if(sv.meal&&typeof sv.meal==='object'){['food','drink'].forEach(function(k){var m=mealDef(sv.meal[k]);save.meal[k]=(m&&m.type===k)?m.id:'';});}}}catch(e){}
-function persist(){if(save.coins>COIN_MAX)save.coins=COIN_MAX;if(TRN)return;try{localStorage.setItem('rotorrun.save',JSON.stringify(save));}catch(e){}}
+var SAVE_STALE=false;
+function persist(){if(save.coins>COIN_MAX)save.coins=COIN_MAX;if(TRN||SAVE_STALE)return;try{localStorage.setItem('rotorrun.save',JSON.stringify(save));}catch(e){}}
+// 多分頁保護:別的分頁更新了存檔時,這個分頁不再用舊資料覆蓋
+window.addEventListener('storage',function(e){
+  if(e.key!=='rotorrun.save'||e.newValue===null||e.storageArea!==localStorage)return;
+  SAVE_STALE=true;
+  var show=function(t){try{var el=document.createElement('div');el.textContent=t;el.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#7a1f2b;color:#fff;padding:10px 18px;border-radius:12px;font:700 15px sans-serif;z-index:99999;max-width:92vw;text-align:center';document.body.appendChild(el);}catch(x){}};
+  if(typeof state!=='undefined'&&state==='play'){show('⚠ 另一個分頁更新了存檔。這個分頁不會再存檔,請結束這局後重新整理頁面');}
+  else location.reload();
+});
 var UP=[
   {id:'battery',name:'大容量電池',desc:'每級 +15% 電池容量',base:120},
   {id:'motors',name:'節能馬達',desc:'每級 -8% 耗電',base:100},
@@ -4421,6 +4430,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v134',d:'2026-12-24',t:['存檔保護:如果同時開了好幾個分頁/視窗,舊的分頁不會再用過期資料覆蓋新的存檔(偵測到其他分頁改過存檔會自動重新載入)']},
  {v:'v133',d:'2026-12-24',t:['修正:合成或解鎖的裝備(傳說神甲、合金護甲、鳳凰核心等)現在也會出現在「機庫商店 → 改裝」分頁,可以直接裝備(原本只有大廳點無人機進機庫才看得到)','合成工坊的已擁有項目會提示到哪裡裝備']},
  {v:'v132',d:'2026-12-24',t:['正常快遞模式新增禁飛區與限飛邊界:地圖上有紅色圈起來的禁飛區(每張圖 2~3 個),地圖四周也有一圈限飛帶','進入後電量每秒多流失 5%、速度變慢,畫面會閃紅並出現警告;取貨與送貨點不會出現在禁飛區內','休閒島、訓練、關卡、對戰模式不受影響']},
  {v:'v131',d:'2026-12-23',t:['問答「其他題庫」新增「國小三下」:字詞辨正、成語、修辭、詞語與標點、注音與部首、數學,共 56 題,6 關加魔王關']},
