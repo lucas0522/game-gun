@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v132 · 2026-12-24</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v133 · 2026-12-24</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -1814,14 +1814,14 @@ function crCan(r){if(r.gate)return gateOk();for(var k in r.need)if((save.mat[k]|
 function crOwned(r){return r.kind==='mod'?!!save.own[r.id]:r.kind==='gun'?!!(save.gOwn&&save.gOwn[r.id]):false;}
 function renderCraft(msg){
   var box=document.getElementById('crList');box.innerHTML='';document.getElementById('crScrap').textContent=save.mat.scrap;
-  document.getElementById('crInfo').textContent=msg||('零件 '+save.mat.scrap+' · 晶片 '+save.mat.chip+'。擊落哨兵掉零件,打倒 Boss 掉晶片。合成的裝備到「改裝」裝上,武器到武器店選用。');
+  document.getElementById('crInfo').textContent=msg||('零件 '+save.mat.scrap+' · 晶片 '+save.mat.chip+'。擊落哨兵掉零件,打倒 Boss 掉晶片。合成的裝備到「改裝」分頁(或大廳點無人機進機庫)裝上,武器到武器店選用。');
   CRAFT.forEach(function(r){
     var def=r.kind==='mod'?modDef(r.id):r.kind==='gun'?GUNS.filter(function(x){return x.id===r.id;})[0]:null;
     var name=def?def.name:r.name,desc=def?def.desc:r.desc,owned=crOwned(r);
     var it=document.createElement('div');it.className='item';
     var h=document.createElement('h3');h.textContent=name+(owned?'  ✓ 已擁有':'');
     var p=document.createElement('p');p.textContent=desc+'  ·  需要:'+crNeedTxt(r);
-    var b=document.createElement('button');b.type='button';b.className='buy';b.textContent=owned?(r.gate?'已解鎖':'已合成'):(r.gate?'解鎖':'合成');b.disabled=owned||!crCan(r);
+    var b=document.createElement('button');b.type='button';b.className='buy';b.textContent=owned?(r.gate?'已解鎖':'已合成'):(r.gate?'解鎖':'合成');if(owned&&r.kind==='mod')p.textContent+='  ·  到「改裝」分頁或機庫裝備';if(owned&&r.kind==='gun')p.textContent+='  ·  到武器店選用';b.disabled=owned||!crCan(r);
     b.addEventListener('click',function(){
       if(owned||!crCan(r))return;
       for(var k in r.need)save.mat[k]-=r.need[k];if(r.bag)for(var bb in r.bag)save.bag[bb]-=r.bag[bb];
@@ -2653,7 +2653,7 @@ function renderMods(){
   var box=document.getElementById('items');box.innerHTML='';
   MODS.forEach(function(m){
     if(m===MODS[0])addSlotRow();
-    if(m.craft)return;
+    if(m.craft&&!save.own[m.id])return;
     var owned=!!save.own[m.id],eq=save.equip.indexOf(m.id)>=0;
     var it=document.createElement('div');it.className='item';
     var h=document.createElement('h3');h.textContent=m.name;
@@ -4421,6 +4421,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v133',d:'2026-12-24',t:['修正:合成或解鎖的裝備(傳說神甲、合金護甲、鳳凰核心等)現在也會出現在「機庫商店 → 改裝」分頁,可以直接裝備(原本只有大廳點無人機進機庫才看得到)','合成工坊的已擁有項目會提示到哪裡裝備']},
  {v:'v132',d:'2026-12-24',t:['正常快遞模式新增禁飛區與限飛邊界:地圖上有紅色圈起來的禁飛區(每張圖 2~3 個),地圖四周也有一圈限飛帶','進入後電量每秒多流失 5%、速度變慢,畫面會閃紅並出現警告;取貨與送貨點不會出現在禁飛區內','休閒島、訓練、關卡、對戰模式不受影響']},
  {v:'v131',d:'2026-12-23',t:['問答「其他題庫」新增「國小三下」:字詞辨正、成語、修辭、詞語與標點、注音與部首、數學,共 56 題,6 關加魔王關']},
  {v:'v130',d:'2026-12-21',t:['新增傳說級武器「終焉光炮」(一次 4 發、秒傷約 180)與傳說裝備「傳說神甲」(電量 +25%、耗電 -15%、碰撞傷害 -40%、金幣與分數 +40% 等)','解鎖條件:金幣 9999、等級 Lv.10、零件 999、晶片 999、能量方塊 99、能量電池 99、超級電芯 99 全部滿級;到「機庫商店 → 合成裝備」解鎖,解鎖不消耗材料']},
