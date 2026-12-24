@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>旋翼急送</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Rajdhani:wght@600;700&display=swap">
@@ -309,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v131 · 2026-12-23</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v132 · 2026-12-24</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -1570,10 +1571,23 @@ function refreshPLF(){var lv=1;try{if(window.__ach)lv=window.__ach.level();}catc
 function stats(){var dr=droneDef(save.drone);return{accMul:dr.acc,maxBat:100*(1+0.15*lv('battery'))*dr.bat*mfx('bat'),drainMul:mfx('drain')*(1-0.08*lv('motors'))*dr.drain*(LV?LV.drain:DIFFS[settings.diff].drain)*PLF.drain,speedMul:(1+0.06*lv('thrust'))*dr.spd*mfx('spd')*(hasP('turbo')?1.06:1),dmgMul:mfx('dmg')*(1-0.12*lv('armor'))*dr.dmg*(LV?LV.dmg:DIFFS[settings.diff].dmg),boostMul:(1-0.12*lv('boost'))*mfx('boost'),chargeMul:1+0.25*lv('charger')};}
 
 function inter(i,j){return{x:i*CELL,y:j*CELL};}
+function normalMode(){return !LV&&!RIV&&!TRN&&!ISLE&&!ARENA;}
+var NF_EDGE=140;
+function mkNF(){var r=mkRng((MAP.seed^0x5bd1)+N),cnt=Math.max(2,Math.round(N/3)),out=[],tries=0,c=N>>1;
+  while(out.length<cnt&&tries++<300){var i=2+Math.floor(r()*(N-3)),j=2+Math.floor(r()*(N-3));
+    if(Math.abs(i-c)<=1&&Math.abs(j-c)<=1)continue;var p=inter(i,j);
+    if(chargers.some(function(q){return q.x===p.x&&q.y===p.y;}))continue;
+    if(out.some(function(z){return Math.hypot(z.x-p.x,z.y-p.y)<CELL*2.5;}))continue;
+    out.push({x:p.x,y:p.y,r:190});}
+  return out;}
+function nfAt(x,y){if(!G||!G.nf||!G.nf.length&&!normalMode())return '';
+  for(var k=0;k<G.nf.length;k++){var z=G.nf[k];if(Math.hypot(x-z.x,y-z.y)<z.r)return '禁飛區';}
+  if(x<NF_EDGE||y<NF_EDGE||x>WS-NF_EDGE||y>WS-NF_EDGE)return '限飛邊界';return '';}
 function pickSpot(minD,fx,fy){
   for(var n=0;n<60;n++){
     var i=1+Math.floor(Math.random()*(N-1)),j=1+Math.floor(Math.random()*(N-1));
     var p=inter(i,j);
+    if(G&&G.nf&&G.nf.some(function(z){return z.x===p.x&&z.y===p.y;}))continue;
     if(Math.hypot(p.x-fx,p.y-fy)<minD)continue;
     var onCharger=chargers.some(function(c){return c.x===p.x&&c.y===p.y;});
     if(onCharger)continue;
@@ -1591,6 +1605,7 @@ function reset(){
   G={d:{x:s.x,y:s.y,vx:0,vy:0,ang:-Math.PI/2,spin:0},
      bat:stats().maxBat,st:stats(),dr:paintedDrone(),eq:TRN?(trainEq||[]).slice(0,12):save.equip.filter(function(id){return save.own[id]&&modDef(id);}).slice(0,save.slots),cd:[0,0,0,0,0,0,0,0,0,0,0,0],nitro:0,goal:((LV||TRN||ISLE||ARENA)?0:(RIV?(settings.goal||10):settings.goal)),rv:null,pstealCd:0,mis:{},fast:false,steals:0,bagCd:0,timeLim:!!(LV&&LV.time),timeLeft:(LV&&LV.time)||0,bolts:[],fireCd:0,kills:0,respawn:[],crates:[],pops:[],fx:[],mark:null,evt:null,actT:(TRN?6:22),acts:0,intro:RM?0:1.6,coinBump:0,gear:3,shieldReady:true,shieldT:0,coins:0,hull:100,score:0,deliv:0,time:0,inv:0,
      carrying:false,target:null,cargo:[],pkgs:[],sentries:[],bbolts:[],clouds:[],turrets:[],boss:null,nextBoss:10,bossN:0,msg:'',msgT:0,over:false};
+  G.nf=normalMode()?mkNF():[];
   for(var pq=0;pq<((ISLE||ARENA)?0:3);pq++)spawnPkg(s.x,s.y);
   if(ISLE){G.pois=[{kind:'fish',x:2*CELL,y:2*CELL},{kind:'food',x:(N-2)*CELL,y:2*CELL},{kind:'fish',x:(N-2)*CELL,y:(N-2)*CELL},{kind:'food',x:2*CELL,y:(N-2)*CELL},{kind:'gacha',x:3*CELL,y:3*CELL},{kind:'gull',x:1*CELL,y:2*CELL},{kind:'race',x:1*CELL,y:4*CELL},{kind:'rest',x:1*CELL,y:3*CELL},{kind:'train',x:2*CELL,y:3*CELL},{kind:'patrol',x:3*CELL,y:1*CELL}].map(function(p){p.armed=true;p.dwell=0;return p;});G.spots=[[2,1],[4,1],[3,2],[4,3],[1,1],[3,4]].map(function(c){return {x:c[0]*CELL,y:c[1]*CELL,cd:0};});G.race=null;}
   if(ARENA){var as=inter(1,1),rs0=inter(N-1,N-1);G.d.x=as.x;G.d.y=as.y;
@@ -3391,6 +3406,11 @@ function update(dt){
     if(d.y<R){d.y=R;d.vy=Math.abs(d.vy)*0.4;}
     if(d.y>WS-R){d.y=WS-R;d.vy=-Math.abs(d.vy)*0.4;}
 
+    // 禁飛區與限飛邊界(只在正常快遞模式)
+    if(normalMode()&&G.nf){var nfl=nfAt(d.x,d.y);
+      if(nfl){G.bat-=G.st.maxBat*0.05*dt;var sl=1-Math.min(1,dt*1.3);d.vx*=sl;d.vy*=sl;G.flash=Math.max(G.flash||0,0.22);
+        if(!G.nfIn){G.nfIn=true;say('⚠ 進入'+nfl+'!電量快速流失、速度變慢,請立刻離開');beep(220,0.22,'sawtooth',0.05);}}
+      else G.nfIn=false;}
     // buildings
     for(var bi=0;bi<buildings.length;bi++){
       var b=buildings[bi];
@@ -3573,6 +3593,11 @@ function drawIsleSea(vx0,vy0,vx1,vy1){
 function drawWorld(vx0,vy0,vx1,vy1,cx,cy){
   var gx0=Math.max(0,vx0),gy0=Math.max(0,vy0),gx1=Math.min(WS,vx1),gy1=Math.min(WS,vy1);
   if(gx1>gx0&&gy1>gy0){var gk=groundCv.width/WS;ctx.drawImage(groundCv,gx0*gk,gy0*gk,(gx1-gx0)*gk,(gy1-gy0)*gk,gx0,gy0,gx1-gx0,gy1-gy0);}
+  if(G&&G.nf&&normalMode()){var nt=performance.now()/1000;
+    ctx.save();ctx.fillStyle='rgba(255,60,70,0.10)';ctx.fillRect(0,0,WS,NF_EDGE);ctx.fillRect(0,WS-NF_EDGE,WS,NF_EDGE);ctx.fillRect(0,NF_EDGE,NF_EDGE,WS-2*NF_EDGE);ctx.fillRect(WS-NF_EDGE,NF_EDGE,NF_EDGE,WS-2*NF_EDGE);
+    ctx.setLineDash([22,14]);ctx.lineDashOffset=-nt*24;ctx.lineWidth=3;ctx.strokeStyle='rgba(255,90,100,.75)';ctx.strokeRect(NF_EDGE,NF_EDGE,WS-2*NF_EDGE,WS-2*NF_EDGE);
+    G.nf.forEach(function(z){ctx.beginPath();ctx.arc(z.x,z.y,z.r,0,6.2832);ctx.fillStyle='rgba(255,60,70,'+(0.15+0.05*Math.sin(nt*3)).toFixed(3)+')';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='rgba(255,90,100,.92)';ctx.stroke();});
+    ctx.setLineDash([]);ctx.font='700 22px sans-serif';ctx.textAlign='center';ctx.fillStyle='rgba(255,150,158,.96)';G.nf.forEach(function(z){ctx.fillText('🚫 禁飛區',z.x,z.y+8);});ctx.restore();}
   // ambient traffic
   CARS.forEach(function(cr){
     var p=carPose(cr);if(p.x<vx0-50||p.x>vx1+50||p.y<vy0-50||p.y>vy1+50)return;
@@ -4396,6 +4421,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v132',d:'2026-12-24',t:['正常快遞模式新增禁飛區與限飛邊界:地圖上有紅色圈起來的禁飛區(每張圖 2~3 個),地圖四周也有一圈限飛帶','進入後電量每秒多流失 5%、速度變慢,畫面會閃紅並出現警告;取貨與送貨點不會出現在禁飛區內','休閒島、訓練、關卡、對戰模式不受影響']},
  {v:'v131',d:'2026-12-23',t:['問答「其他題庫」新增「國小三下」:字詞辨正、成語、修辭、詞語與標點、注音與部首、數學,共 56 題,6 關加魔王關']},
  {v:'v130',d:'2026-12-21',t:['新增傳說級武器「終焉光炮」(一次 4 發、秒傷約 180)與傳說裝備「傳說神甲」(電量 +25%、耗電 -15%、碰撞傷害 -40%、金幣與分數 +40% 等)','解鎖條件:金幣 9999、等級 Lv.10、零件 999、晶片 999、能量方塊 99、能量電池 99、超級電芯 99 全部滿級;到「機庫商店 → 合成裝備」解鎖,解鎖不消耗材料']},
  {v:'v129',d:'2026-12-18',t:['大廳新增 5 個隱藏彩蛋(共 6 個,提示不告訴你):經典秘技、鍵盤輸入單字、連點特定位置、夜貓子,每個首次發現有金幣獎勵','集滿全部彩蛋再送 100 金幣,並有慶祝動畫']},
@@ -6167,3 +6193,5 @@ setInterval(function(){if(!lobby())return;var hr=new Date().getHours();if(hr<5&&
 window.__eggs={list:EGGS,get:ld,found:found};
 })();
 </script>
+
+</body></html>
