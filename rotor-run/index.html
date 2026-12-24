@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v134 · 2026-12-24</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v135 · 2026-12-24</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4430,6 +4430,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v135',d:'2026-12-24',t:['新增雲端存檔:在 Claude 裡登入後,進度(存檔、成就、彩蛋、馴獸、問答、國語闖關王)會自動同步到你帳號底下的私人資料,換瀏覽器或裝置也能接續','版本號旁邊的「☁」顯示同步狀態,點一下可立即同步;兩邊存檔不同時會讓你選擇保留哪一份','不在 Claude 裡開(例如 GitHub 版本)時維持只存本機']},
  {v:'v134',d:'2026-12-24',t:['存檔保護:如果同時開了好幾個分頁/視窗,舊的分頁不會再用過期資料覆蓋新的存檔(偵測到其他分頁改過存檔會自動重新載入)']},
  {v:'v133',d:'2026-12-24',t:['修正:合成或解鎖的裝備(傳說神甲、合金護甲、鳳凰核心等)現在也會出現在「機庫商店 → 改裝」分頁,可以直接裝備(原本只有大廳點無人機進機庫才看得到)','合成工坊的已擁有項目會提示到哪裡裝備']},
  {v:'v132',d:'2026-12-24',t:['正常快遞模式新增禁飛區與限飛邊界:地圖上有紅色圈起來的禁飛區(每張圖 2~3 個),地圖四周也有一圈限飛帶','進入後電量每秒多流失 5%、速度變慢,畫面會閃紅並出現警告;取貨與送貨點不會出現在禁飛區內','休閒島、訓練、關卡、對戰模式不受影響']},
@@ -6206,3 +6207,75 @@ window.__eggs={list:EGGS,get:ld,found:found};
 </script>
 
 </body></html>
+<script>
+(function(){
+var PFX='rotorrun.',SKIP={'rotorrun.photos':1,'rotorrun.seenver':1,'rotorrun.egg':1,'rotorrun.cloudmeta':1};
+var EXTRA=['guoyu7-game-v2','guoyu-les'];
+var META='rotorrun.cloudmeta';
+var ls=window.localStorage,rawSet=Storage.prototype.setItem,rawRemove=Storage.prototype.removeItem;
+function syncKey(k){return !!k&&!SKIP[k]&&(k.indexOf(PFX)===0||EXTRA.indexOf(k)>=0);}
+function meta(){try{return JSON.parse(ls.getItem(META)||'{}')||{};}catch(e){return{};}}
+function setMeta(m){try{rawSet.call(ls,META,JSON.stringify(m));}catch(e){}}
+var st={mode:'local',text:'☁ 僅本機',last:0},pushing=false,dirty=false,timer=0,lastPushed='',doc=null,applying=false;
+// 偵測本機變動
+window.addEventListener('storage',function(e){if(e.storageArea===ls&&!applying&&syncKey(e.key)){var m=meta();m.t=Date.now();setMeta(m);dirty=true;sched();}});
+Storage.prototype.setItem=function(k,v){rawSet.apply(this,arguments);if(this===ls&&!applying&&syncKey(k)){var m=meta();m.t=Date.now();setMeta(m);dirty=true;sched();}};
+function snapshot(){var o={};for(var i=0;i<ls.length;i++){var k=ls.key(i);if(syncKey(k))o[k]=ls.getItem(k);}return o;}
+function summary(o){var s={};try{s=JSON.parse(o['rotorrun.save']||'{}');}catch(e){}var ach=0;try{ach=Object.keys((JSON.parse(o['rotorrun.ach']||'{}').U)||{}).length;}catch(e){}
+  return '金幣 '+(s.coins|0)+' · 零件 '+((s.mat&&s.mat.scrap)|0)+' · 晶片 '+((s.mat&&s.mat.chip)|0)+' · 成就 '+ach;}
+function fmt(t){if(!t)return '無';var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+function show(){var b=document.getElementById('cloudBtn');if(b)b.textContent=st.text;}
+function toast(t){var el=document.createElement('div');el.textContent=t;el.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#1d3b2f;color:#cfffe6;border:2px solid #4ad295;padding:9px 16px;border-radius:12px;font:700 14px sans-serif;z-index:99999;max-width:92vw;text-align:center';document.body.appendChild(el);setTimeout(function(){el.remove();},3000);}
+function sched(){if(!doc||timer)return;timer=setTimeout(function(){timer=0;push();},5000);}
+async function push(force){
+  if(!doc||pushing)return;var data=snapshot(),str=JSON.stringify(data);
+  if(!force&&str===lastPushed){dirty=false;return;}
+  pushing=true;st.text='☁ 同步中…';show();
+  try{var m=meta();var t=m.t||Date.now();await doc.set({v:1,t:t,data:data});lastPushed=str;m.sync=t;m.cloudT=t;setMeta(m);dirty=false;st={mode:'cloud',text:'☁ 已同步 '+fmt(Date.now()).split(' ')[1],last:Date.now()};}
+  catch(e){st.text='☁ 同步失敗,稍後重試';clearTimeout(timer);timer=setTimeout(function(){timer=0;push();},30000);}
+  pushing=false;show();}
+function applyCloud(d){applying=true;try{var data=d.data||{};
+  for(var i=ls.length-1;i>=0;i--){var k=ls.key(i);if(syncKey(k)&&!(k in data))rawRemove.call(ls,k);}
+  Object.keys(data).forEach(function(k){if(syncKey(k))rawSet.call(ls,k,data[k]);});
+  setMeta({t:d.t,sync:d.t,cloudT:d.t});}finally{applying=false;}
+  location.reload();}
+function choose(cloudDoc,localData){return new Promise(function(res){
+  var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px';
+  var box=document.createElement('div');box.style.cssText='background:#16202e;color:#e8f0ff;border:2px solid #4ad295;border-radius:14px;padding:18px;max-width:440px;width:100%;font:15px/1.6 sans-serif';
+  box.innerHTML='<b style="font-size:18px">☁ 發現兩份不同的存檔</b><p style="margin:8px 0">請選擇要保留哪一份(沒選的那份會被覆蓋):</p>';
+  function row(title,time,sum,act,col){var b=document.createElement('button');b.type='button';b.style.cssText='display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border-radius:10px;border:2px solid '+col+';background:#0e1520;color:#fff;font:inherit;cursor:pointer';b.innerHTML='<b>'+title+'</b><br><small>最後更新 '+time+'<br>'+sum+'</small>';b.addEventListener('click',function(){ov.remove();res(act);});box.appendChild(b);}
+  row('☁ 雲端存檔',fmt(cloudDoc.t),summary(cloudDoc.data||{}),'cloud','#4ad295');
+  row('💻 這個瀏覽器的存檔',fmt(meta().t),summary(localData),'local','#ffb347');
+  var sk=document.createElement('button');sk.type='button';sk.textContent='先不處理(這次不同步)';sk.style.cssText='margin-top:6px;background:none;border:0;color:#9db0cc;font:inherit;text-decoration:underline;cursor:pointer';sk.addEventListener('click',function(){ov.remove();res('skip');});box.appendChild(sk);
+  ov.appendChild(box);document.body.appendChild(ov);});}
+async function init(){
+  if(!window.claude||!window.claude.use)return;
+  var db=null,user=null;try{db=await window.claude.use('db');user=await window.claude.use('user');}catch(e){}
+  if(!db||!user){st.text='☁ 僅本機(未登入)';show();return;}
+  var id=null;try{id=await user.id();}catch(e){}
+  if(!id){st.text='☁ 僅本機(未登入)';show();return;}
+  st.text='☁ 連線中…';show();
+  var d=db.doc('data/users/'+id+'/save'),snap;
+  try{snap=await d.get();}catch(e){st.text='☁ 雲端讀取失敗,使用本機存檔';show();return;}
+  doc=d;var local=snapshot(),hasLocal=!!local['rotorrun.save'],m=meta();
+  if(!snap.exists){ if(hasLocal){await push(true);if(st.mode==='cloud')toast('☁ 已把存檔備份到雲端');}else{st={mode:'cloud',text:'☁ 雲端已連線',last:0};show();} return; }
+  var c=snap.data();
+  if(!hasLocal){applyCloud(c);return;}
+  var localChanged=(m.t||0)>(m.sync||0)||!m.sync;
+  if(JSON.stringify(c.data)===JSON.stringify(local)){lastPushed=JSON.stringify(local);var mm=meta();mm.sync=c.t;mm.cloudT=c.t;mm.t=mm.t||c.t;setMeta(mm);st={mode:'cloud',text:'☁ 已同步',last:Date.now()};show();return;}
+  if((c.t||0)>(m.cloudT||0)&&!localChanged){toast('☁ 載入雲端較新的存檔…');applyCloud(c);return;}
+  if((c.t||0)<=(m.cloudT||0)&&localChanged){await push(true);return;}
+  var pick=await choose(c,local);
+  if(pick==='cloud')applyCloud(c);
+  else if(pick==='local'){var m2=meta();m2.t=Date.now();setMeta(m2);await push(true);}
+  else{doc=null;st.text='☁ 已暫停同步(本次)';show();}
+}
+function mountBtn(){var v=document.querySelector('.ver');if(!v||document.getElementById('cloudBtn'))return;
+  var b=document.createElement('button');b.type='button';b.id='cloudBtn';b.className='verlink';b.textContent=st.text;b.title='雲端存檔狀態(點擊立即同步)';
+  b.addEventListener('click',function(){if(doc)push(true);});v.appendChild(b);}
+mountBtn();
+document.addEventListener('visibilitychange',function(){if(document.hidden&&dirty&&doc)push();});
+window.__cloud={state:function(){return st;},push:push,init:init};
+init();
+})();
+</script>
