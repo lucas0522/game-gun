@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v135 · 2026-12-24</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v136 · 2026-12-24</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4430,6 +4430,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v136',d:'2026-12-24',t:['修正雲端存檔一直顯示「僅本機」:改成等雲端功能就緒後再連線(最多等約 18 秒),點「☁」按鈕可重新連線','狀態文字更明確:連線中、已同步、僅本機(未登入)、僅本機(找不到雲端功能)']},
  {v:'v135',d:'2026-12-24',t:['新增雲端存檔:在 Claude 裡登入後,進度(存檔、成就、彩蛋、馴獸、問答、國語闖關王)會自動同步到你帳號底下的私人資料,換瀏覽器或裝置也能接續','版本號旁邊的「☁」顯示同步狀態,點一下可立即同步;兩邊存檔不同時會讓你選擇保留哪一份','不在 Claude 裡開(例如 GitHub 版本)時維持只存本機']},
  {v:'v134',d:'2026-12-24',t:['存檔保護:如果同時開了好幾個分頁/視窗,舊的分頁不會再用過期資料覆蓋新的存檔(偵測到其他分頁改過存檔會自動重新載入)']},
  {v:'v133',d:'2026-12-24',t:['修正:合成或解鎖的裝備(傳說神甲、合金護甲、鳳凰核心等)現在也會出現在「機庫商店 → 改裝」分頁,可以直接裝備(原本只有大廳點無人機進機庫才看得到)','合成工坊的已擁有項目會提示到哪裡裝備']},
@@ -6248,9 +6249,13 @@ function choose(cloudDoc,localData){return new Promise(function(res){
   row('💻 這個瀏覽器的存檔',fmt(meta().t),summary(localData),'local','#ffb347');
   var sk=document.createElement('button');sk.type='button';sk.textContent='先不處理(這次不同步)';sk.style.cssText='margin-top:6px;background:none;border:0;color:#9db0cc;font:inherit;text-decoration:underline;cursor:pointer';sk.addEventListener('click',function(){ov.remove();res('skip');});box.appendChild(sk);
   ov.appendChild(box);document.body.appendChild(ov);});}
+var initing=false,tries=0;
+function waitInit(){tries=0;(function poll(){if(window.claude&&window.claude.use){init();return;}if(++tries>60){st.text='☁ 僅本機(找不到雲端功能)';show();return;}st.text='☁ 連線中…';show();setTimeout(poll,300);})();}
 async function init(){
+  if(initing||doc)return;initing=true;try{await init2();}finally{initing=false;}}
+async function init2(){
   if(!window.claude||!window.claude.use)return;
-  var db=null,user=null;try{db=await window.claude.use('db');user=await window.claude.use('user');}catch(e){}
+  var db=null,user=null;try{db=await window.claude.use('db');}catch(e){}try{user=await window.claude.use('user');}catch(e){}
   if(!db||!user){st.text='☁ 僅本機(未登入)';show();return;}
   var id=null;try{id=await user.id();}catch(e){}
   if(!id){st.text='☁ 僅本機(未登入)';show();return;}
@@ -6272,10 +6277,10 @@ async function init(){
 }
 function mountBtn(){var v=document.querySelector('.ver');if(!v||document.getElementById('cloudBtn'))return;
   var b=document.createElement('button');b.type='button';b.id='cloudBtn';b.className='verlink';b.textContent=st.text;b.title='雲端存檔狀態(點擊立即同步)';
-  b.addEventListener('click',function(){if(doc)push(true);});v.appendChild(b);}
+  b.addEventListener('click',function(){if(doc)push(true);else waitInit();});v.appendChild(b);}
 mountBtn();
 document.addEventListener('visibilitychange',function(){if(document.hidden&&dirty&&doc)push();});
 window.__cloud={state:function(){return st;},push:push,init:init};
-init();
+waitInit();
 })();
 </script>
