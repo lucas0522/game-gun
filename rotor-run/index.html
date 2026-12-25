@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v141 · 2026-12-25</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v142 · 2026-12-25</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -1095,13 +1095,15 @@ function applyUi(){var r=document.documentElement.style;r.setProperty('--ui',Str
 applyUi();
 var save={mat:{scrap:0,chip:0},gOwn:{},coins:0,lv:{},own:{},equip:[],drone:'std',paint:'',gun:'bolt',dOwn:{std:true},partners:[],pOwn:{},slots:2,map:'night',camp:[],mlv:{},bag:{cube:0,pack:0,core:0},fish:{sm:0,md:0,lg:0,gd:0},fg:{rod:0,line:0,bait:0,luck:0,auto:0},meal:{food:'',drink:''}};
 var COIN_MAX=9999,SENT_MAX=12;
-try{var sv=JSON.parse(localStorage.getItem('rotorrun.save')||'null');if(sv&&typeof sv==='object'){save.coins=Math.min(COIN_MAX,sv.coins|0);save.gOwn=(sv.gOwn&&typeof sv.gOwn==='object')?sv.gOwn:{};save.mat={scrap:Math.max(0,Math.min(999,(sv.mat&&sv.mat.scrap)|0)),chip:Math.max(0,Math.min(999,(sv.mat&&sv.mat.chip)|0))};save.lv=sv.lv||{};save.own=sv.own||{};save.equip=Array.isArray(sv.equip)?sv.equip:[];save.drone=typeof sv.drone==='string'?sv.drone:'std';save.gun=(typeof sv.gun==='string')?sv.gun:'bolt';save.paint=(typeof sv.paint==='string'&&/^#[0-9a-fA-F]{6}$/.test(sv.paint))?sv.paint:'';save.dOwn=sv.dOwn||{};save.dOwn.std=true;save.pOwn=(sv.pOwn&&typeof sv.pOwn==='object')?sv.pOwn:{};save.partners=Array.isArray(sv.partners)?sv.partners.filter(function(x){return typeof x==='string';}):((typeof sv.partner==='string'&&sv.partner)?[sv.partner]:[]);save.slots=Math.max(2,Math.min(12,(sv.slots|0)||2));save.map=MAP.id;save.camp=Array.isArray(sv.camp)?sv.camp.map(function(x){return x|0;}):[];save.mlv=(sv.mlv&&typeof sv.mlv==='object')?sv.mlv:{};save.wear=Math.max(0,Math.min(85,sv.wear|0));
+try{var sv=JSON.parse(localStorage.getItem('rotorrun.save')||'null');if(sv&&typeof sv==='object'){save.coins=Math.min(COIN_MAX,sv.coins|0);save.gOwn=(sv.gOwn&&typeof sv.gOwn==='object')?sv.gOwn:{};save.mat={scrap:Math.max(0,Math.min(999,(sv.mat&&sv.mat.scrap)|0)),chip:Math.max(0,Math.min(999,(sv.mat&&sv.mat.chip)|0))};save.lv=sv.lv||{};save.own=sv.own||{};save.equip=Array.isArray(sv.equip)?sv.equip:[];save.drone=typeof sv.drone==='string'?sv.drone:'std';save.gun=(typeof sv.gun==='string')?sv.gun:'bolt';save.paint=(typeof sv.paint==='string'&&/^#[0-9a-fA-F]{6}$/.test(sv.paint))?sv.paint:'';save.dOwn=sv.dOwn||{};save.dOwn.std=true;save.pOwn=(sv.pOwn&&typeof sv.pOwn==='object')?sv.pOwn:{};save.partners=Array.isArray(sv.partners)?sv.partners.filter(function(x){return typeof x==='string';}):((typeof sv.partner==='string'&&sv.partner)?[sv.partner]:[]);save.slots=Math.max(2,Math.min(12,(sv.slots|0)||2));save.map=MAP.id;save.camp=Array.isArray(sv.camp)?sv.camp.map(function(x){return x|0;}):[];save.mlv=(sv.mlv&&typeof sv.mlv==='object')?sv.mlv:{};save.wear=Math.max(0,Math.min(85,sv.wear|0));save.rep=Math.max(0,Math.min(5,sv.rep|0));
   (function(){var rf=0,lc=save.lv.charger|0;for(var q=0;q<lc;q++)rf+=Math.round(80*Math.pow(1.7,q));if(save.own.coil)rf+=160;if(save.mlv.coil)rf+=(save.mlv.coil>=2?144:0)+(save.mlv.coil>=3?240:0);
     if(lc||save.own.coil||save.mlv.coil){save.coins=Math.min(COIN_MAX,save.coins+(rf));delete save.lv.charger;delete save.own.coil;delete save.mlv.coil;save.equip=save.equip.filter(function(x){return x!=='coil';});try{localStorage.setItem('rotorrun.save',JSON.stringify(save));}catch(e){}}})();if(sv.bag&&typeof sv.bag==='object'){['cube','pack','core'].forEach(function(k){save.bag[k]=Math.max(0,Math.min(99,sv.bag[k]|0));});}
   if(sv.fish&&typeof sv.fish==='object'){['sm','md','lg','gd'].forEach(function(k){save.fish[k]=Math.max(0,Math.min(99,sv.fish[k]|0));});}
   if(sv.fg&&typeof sv.fg==='object'){['rod','line','bait','luck','auto'].forEach(function(k){save.fg[k]=Math.max(0,Math.min(5,sv.fg[k]|0));});}
   if(sv.meal&&typeof sv.meal==='object'){['food','drink'].forEach(function(k){var m=mealDef(sv.meal[k]);save.meal[k]=(m&&m.type===k)?m.id:'';});}}}catch(e){}
 var SAVE_STALE=false;
+var REPR=[3,2.6,2.2,1.8,1.4,1],REPUP=[200,400,700,1100,1600];
+function repCost(p){return Math.ceil(p*REPR[Math.max(0,Math.min(5,save.rep|0))]);}
 function persist(){if(save.coins>COIN_MAX)save.coins=COIN_MAX;if(TRN||SAVE_STALE)return;try{localStorage.setItem('rotorrun.save',JSON.stringify(save));}catch(e){}}
 // 多分頁保護:別的分頁更新了存檔時,這個分頁不再用舊資料覆蓋
 window.addEventListener('storage',function(e){
@@ -1782,7 +1784,7 @@ function endGame(reason){
   if(TEAM&&!TEAM.sq&&G&&G.ar&&G.ar.pw<2&&G.ar.nw<2&&reason.indexOf('房主')<0&&reason.indexOf('連線')<0){TEAM.sq=1;if(TEAM.host)window.__mpNet.bcast({k:'tend'});else window.__mpNet.sendTo(TEAM.hostId,{k:'tq'});}
   paused=false;pauseEl.hidden=true;quitEl.hidden=true;
   if(ISLE){document.getElementById('homeBtn').click();return;}
-  if(!TRN&&G&&normalMode()&&!G.ar){var hl=G.hull>0?Math.round(G.hull):0;var nw=hl>0?100-hl:60;nw=Math.max(0,Math.min(85,nw));save.wear=nw;persist();if(nw>=10)reason+=(reason?'　':'')+'(機身損壞 '+nw+'%,維修費 '+nw*3+' 金幣)';}
+  if(!TRN&&G&&normalMode()&&!G.ar){var hl=G.hull>0?Math.round(G.hull):0;var nw=hl>0?100-hl+Math.round((G.dmgAcc||0)*0.7):60;nw=Math.max(0,Math.min(85,nw));save.wear=nw;persist();if(nw>=10)reason+=(reason?'　':'')+'(機身損壞 '+nw+'%,維修費 '+repCost(nw)+' 金幣)';}
   state='over';G.over=true;boostEl.classList.remove('show');fireEl.classList.remove('show');gearEl.classList.remove('show');bUp();joy.active=false;
   if(TRN){save.coins=G.c0;reason='訓練結束';}
   else if(save.meal.food||save.meal.drink){save.meal={food:'',drink:''};persist();}
@@ -2632,14 +2634,20 @@ function renderShop(){
   if(shopTab==='drone'){renderDrones();return;}
   document.getElementById('coinBal').textContent=save.coins;
   var box=document.getElementById('items');box.innerHTML='';
-  (function(){var w=Math.max(0,Math.min(85,save.wear|0)),c=w*3;
-    var it=document.createElement('div');it.className='item';
-    var h=document.createElement('h3');h.textContent='🔧 維修機身';
-    var p=document.createElement('p');p.textContent=w>0?'目前損壞 '+w+'%,下次快遞會以 '+(100-w)+'% 機身出發。每 1% 損壞 3 金幣。':'機身完好,不需要維修。(只有正常快遞模式會累積損壞)';
-    var b=document.createElement('button');b.type='button';b.className='buy';b.textContent=w>0?String(c):'完好';
-    b.disabled=w<=0||save.coins<c;
-    b.addEventListener('click',function(){var w2=Math.max(0,Math.min(85,save.wear|0)),c2=w2*3;if(w2<=0||save.coins<c2)return;save.coins-=c2;save.wear=0;persist();beep(660,0.1,'triangle',0.05);renderShop();});
-    it.appendChild(h);it.appendChild(b);it.appendChild(p);box.appendChild(it);})();
+  (function(){
+    function mk(title,desc,label,dis,fn,pipsN){var it=document.createElement('div');it.className='item';
+      var h=document.createElement('h3');h.textContent=title;var p=document.createElement('p');p.textContent=desc;
+      var b=document.createElement('button');b.type='button';b.className='buy';b.textContent=label;b.disabled=dis;b.addEventListener('click',function(){if(!b.disabled)fn();});
+      it.appendChild(h);it.appendChild(b);it.appendChild(p);
+      if(pipsN!=null){var pips=document.createElement('div');pips.className='pips';for(var i=0;i<5;i++){var s=document.createElement('span');s.className='pip'+(i<pipsN?' on':'');pips.appendChild(s);}it.appendChild(pips);}
+      box.appendChild(it);}
+    var w=Math.max(0,Math.min(85,save.wear|0)),rl=Math.max(0,Math.min(5,save.rep|0)),rate=REPR[rl];
+    var cAll=repCost(w),p10=Math.min(10,w),c10=repCost(p10);
+    mk('🔧 全部維修',w>0?'目前損壞 '+w+'%,下次快遞會以 '+(100-w)+'% 機身出發。現在每修 1% 約 '+rate+' 金幣。':'機身完好,不需要維修。(只有正常快遞模式會累積損壞)',w>0?String(cAll):'完好',w<=0||save.coins<cAll,function(){var w2=Math.max(0,Math.min(85,save.wear|0)),c2=repCost(w2);if(w2<=0||save.coins<c2)return;save.coins-=c2;save.wear=0;persist();beep(660,0.1,'triangle',0.05);renderShop();});
+    mk('🩹 修復 10%',w>0?'只修 '+p10+'%,花費 '+c10+' 金幣。':'機身完好。',w>0?String(c10):'完好',w<=0||save.coins<c10,function(){var w2=Math.max(0,Math.min(85,save.wear|0)),pp=Math.min(10,w2),c2=repCost(pp);if(w2<=0||save.coins<c2)return;save.coins-=c2;save.wear=w2-pp;persist();beep(660,0.1,'triangle',0.05);renderShop();});
+    var up=rl>=5?0:REPUP[rl];
+    mk('🛠 維修工坊 Lv'+rl+'/5',rl>=5?'已滿級:每修 1% 只要 '+rate+' 金幣。':'升級後每修 1% 從 '+rate+' 降到 '+REPR[rl+1]+' 金幣。',rl>=5?'已滿級':String(up),rl>=5||save.coins<up,function(){var l2=Math.max(0,Math.min(5,save.rep|0));if(l2>=5||save.coins<REPUP[l2])return;save.coins-=REPUP[l2];save.rep=l2+1;persist();beep(660,0.1,'triangle',0.05);renderShop();},rl);
+  })();
   UP.forEach(function(u){
     var l=lv(u.id),maxed=l>=5,c=cost(u);
     var it=document.createElement('div');it.className='item';
@@ -3236,7 +3244,7 @@ function hurt(a){
   if(has('armor'))a*=mv('armor');
   if(ruleOff('dmg'))return false;
   if(has('shield')&&G.shieldReady){G.shieldReady=false;G.shieldT=mv('shield');emit(G.d.x,G.d.y,24,COL.cyan,260,0.6,3);beep(900,0.18,'triangle',0.06);say('護盾擋下了一次攻擊');pop('護盾!',COL.cyan,G.d.x,G.d.y,0);ring(G.d.x,G.d.y,COL.cyan,120,0.5);return false;}
-  G.bat=Math.max(0,G.bat-a*0.6*(hasP('shield')?0.8:1));G.flash=0.6;pop('-'+(Math.round(a*6)/10)+'% 電量',COL.red,G.d.x,G.d.y,0);return true;
+  var lossB=a*0.6*(hasP('shield')?0.8:1);if(normalMode()&&G.st.maxBat>0)G.dmgAcc=(G.dmgAcc||0)+Math.min(G.bat,lossB)/G.st.maxBat*100;G.bat=Math.max(0,G.bat-lossB);G.flash=0.6;pop('-'+(Math.round(a*6)/10)+'% 電量',COL.red,G.d.x,G.d.y,0);return true;
 }
 function blocked(x,y){
   if(x<R||x>WS-R||y<R||y>WS-R)return true;
@@ -4440,6 +4448,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v142',d:'2026-12-25',t:['新增「🛠 維修工坊」升級(5 級):每修 1% 損壞的金幣從 3 一路降到 1(升級費 200/400/700/1100/1600)','維修分成「全部維修」與「修復 10%」兩個按鈕']},
  {v:'v141',d:'2026-12-25',t:['新增「撞擊與損壞」(只有正常快遞模式):機身損壞會累積到下一趟,出發時的機身值 = 100% − 損壞;機身被打爆也會留下 60% 損壞','在機庫商店「升級」分頁最上面可以花金幣維修(每 1% 損壞 3 金幣,最高損壞 85%,至少還能以 15% 機身出發)']},
  {v:'v140',d:'2026-12-25',t:['修正答題解鎖：完成關數後回到首頁會看不到「開始玩遊戲」按鈕，現在首頁的進度框也會出現按鈕','解鎖進度改為保留：重新載入不會歸零，成功解鎖或時間到重新計算後才清除']},
  {v:'v139',d:'2026-12-25',t:['修正國語題庫：「堤」依教育部國語辭典應唸ㄊㄧˊ（原誤為ㄉㄧ），「築堤」同步改為ㄓㄨˊ ㄊㄧˊ']},
