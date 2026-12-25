@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v143 · 2026-12-25</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v144 · 2026-12-25</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4448,6 +4448,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v144',d:'2026-12-25',t:['修正倒數計時不動:重新整理頁面後(還在解鎖時間內、沒有再跳出解鎖畫面時)計時器沒有啟動;並改用遊戲自己的「飛行時間」計算,暫停、選單、問答時不會倒數']},
  {v:'v143',d:'2026-12-25',t:['倒數計時改成畫面上方中間的大字(原本是底部小字,被操作說明列擋住),最後 60 秒會紅色閃爍']},
  {v:'v142',d:'2026-12-25',t:['新增「🛠 維修工坊」升級(5 級):每修 1% 損壞的金幣從 3 一路降到 1(升級費 200/400/700/1100/1600)','維修分成「全部維修」與「修復 10%」兩個按鈕']},
  {v:'v141',d:'2026-12-25',t:['新增「撞擊與損壞」(只有正常快遞模式):機身損壞會累積到下一趟,出發時的機身值 = 100% − 損壞;機身被打爆也會留下 60% 損壞','在機庫商店「升級」分頁最上面可以花金幣維修(每 1% 損壞 3 金幣,最高損壞 85%,至少還能以 15% 機身出發)']},
@@ -6354,15 +6355,22 @@ window.addEventListener('message',function(e){
 });
 // ---- 計時:只算「正在遊玩」
 function quizOpen(){var q=$('quiz');return !!q&&!q.hidden;}
-function playing(){var r=R();return cfg.on&&ov&&ov.hidden&&!document.hidden&&r.state==='play'&&!r.paused&&!quizOpen();}
+function playing(){var r=R();return cfg.on&&(!ov||ov.hidden)&&!document.hidden&&r.state==='play'&&!r.paused&&!quizOpen();}
 function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
 function upd(){
   var r=R();if(!cfg.on||(ov&&!ov.hidden)){chip.hidden=true;return;}
   chip.hidden=!(r.state==='play');chip.textContent='⏱ 剩餘遊玩時間 '+fmt(cfg.remain);chip.className=cfg.remain<=60?'low':'';}
+var gRef=null,gT=0;
 setInterval(function(){
   if(!cfg.on)return;
   if(!document.hidden)cfg.last=Date.now();
-  if(playing()){cfg.remain-=1;if(cfg.remain<=0){cfg.remain=0;save();upd();openGate('time');return;}}
+  var r=R(),g=r.G;
+  // 以遊戲自己的「飛行時間」為準:遊戲有在跑才會增加,暫停/選單/問答時不會增加
+  if(g&&g!==gRef){gRef=g;gT=g.time||0;}
+  if((!ov||ov.hidden)&&r.state==='play'&&g&&g===gRef){
+    var dt=(g.time||0)-gT;gT=g.time||0;
+    if(dt>0&&dt<5){cfg.remain-=dt;if(cfg.remain<=0){cfg.remain=0;save();upd();openGate('time');return;}}
+  }else if(g&&g===gRef){gT=g.time||0;}
   if(Date.now()-lastSave>5000){lastSave=Date.now();save();}
   upd();},1000);
 // ---- 進入遊戲時
