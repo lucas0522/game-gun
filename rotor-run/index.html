@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v142 · 2026-12-25</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v143 · 2026-12-25</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4448,6 +4448,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v143',d:'2026-12-25',t:['倒數計時改成畫面上方中間的大字(原本是底部小字,被操作說明列擋住),最後 60 秒會紅色閃爍']},
  {v:'v142',d:'2026-12-25',t:['新增「🛠 維修工坊」升級(5 級):每修 1% 損壞的金幣從 3 一路降到 1(升級費 200/400/700/1100/1600)','維修分成「全部維修」與「修復 10%」兩個按鈕']},
  {v:'v141',d:'2026-12-25',t:['新增「撞擊與損壞」(只有正常快遞模式):機身損壞會累積到下一趟,出發時的機身值 = 100% − 損壞;機身被打爆也會留下 60% 損壞','在機庫商店「升級」分頁最上面可以花金幣維修(每 1% 損壞 3 金幣,最高損壞 85%,至少還能以 15% 機身出發)']},
  {v:'v140',d:'2026-12-25',t:['修正答題解鎖：完成關數後回到首頁會看不到「開始玩遊戲」按鈕，現在首頁的進度框也會出現按鈕','解鎖進度改為保留：重新載入不會歸零，成功解鎖或時間到重新計算後才清除']},
@@ -6324,7 +6325,7 @@ var st=document.createElement('style');st.textContent=
 '#gateBar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#2b2b33;color:#fff;font:700 15px sans-serif;flex:0 0 auto}'+
 '#gateBar b{flex:1}#gateBar button{background:none;border:1px solid #888;color:#ddd;border-radius:8px;padding:4px 10px;font:13px sans-serif;cursor:pointer}'+
 '#gateFrame{flex:1 1 auto;border:0;width:100%;min-height:0;background:#fff8ec}'+
-'#gateChip{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:90;background:rgba(20,28,40,.82);color:#cfe9ff;border:1px solid rgba(120,200,255,.5);border-radius:99px;padding:3px 12px;font:700 13px sans-serif;pointer-events:none}#gateChip[hidden]{display:none}#gateChip.low{color:#ffd0d0;border-color:#ff7a7a}'+
+'#gateChip{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:90;background:rgba(20,28,40,.88);color:#cfe9ff;border:2px solid rgba(120,200,255,.7);border-radius:99px;padding:5px 18px;font:800 22px/1.2 sans-serif;letter-spacing:1px;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.5)}#gateChip[hidden]{display:none}#gateChip.low{color:#ffd0d0;border-color:#ff7a7a;animation:gchip 1s infinite}@keyframes gchip{50%{background:rgba(120,20,20,.9)}}'+
 '#gatePanel{position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:14px}#gatePanel[hidden]{display:none}'+
 '#gatePanel .box{background:#16202e;color:#e8f0ff;border:2px solid #4ad295;border-radius:14px;padding:16px;max-width:420px;width:100%;font:15px/1.6 sans-serif;max-height:92vh;overflow:auto}'+
 '#gatePanel label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}#gatePanel select,#gatePanel input{background:#0e1520;color:#fff;border:1px solid #4a6a8a;border-radius:8px;padding:5px 8px;font:inherit}'+
@@ -6357,7 +6358,7 @@ function playing(){var r=R();return cfg.on&&ov&&ov.hidden&&!document.hidden&&r.s
 function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
 function upd(){
   var r=R();if(!cfg.on||(ov&&!ov.hidden)){chip.hidden=true;return;}
-  chip.hidden=!(r.state==='play');chip.textContent='⏱ 剩 '+fmt(cfg.remain);chip.className=cfg.remain<=60?'low':'';}
+  chip.hidden=!(r.state==='play');chip.textContent='⏱ 剩餘遊玩時間 '+fmt(cfg.remain);chip.className=cfg.remain<=60?'low':'';}
 setInterval(function(){
   if(!cfg.on)return;
   if(!document.hidden)cfg.last=Date.now();
