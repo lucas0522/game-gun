@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v144 · 2026-12-25</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v145 · 2026-12-26</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -1060,6 +1060,7 @@ var fireHeld=false,fireEl=document.getElementById('fire'),gearEl=document.getEle
 var paused=false,quitEl=document.getElementById('quit'),pauseEl=document.getElementById('pause');
 var bagRect=null,slotRects=[],modPress=[false,false,false,false,false,false,false,false,false,false,false,false];
 var G,keys={},joy={active:false,id:-1,ox:0,oy:0,x:0,y:0},boostHeld=false;
+var MAIM=false,aimMx=0,aimMy=0,aimAng=0;
 var particles=[],cam={x:WS/2,y:WS/2},shake=0,tAnim=0,audio=null;
 var bestScore=0;
 try{bestScore=parseInt(localStorage.getItem('rotorrun.best')||'0',10)||0;}catch(e){}
@@ -1668,6 +1669,8 @@ cv.addEventListener('pointerdown',function(e){
   var rc=cv.getBoundingClientRect(),px=e.clientX-rc.left,py=e.clientY-rc.top;
   if(state==='play'&&bagRect&&px>=bagRect.x&&px<=bagRect.x+bagRect.w&&py>=bagRect.y&&py<=bagRect.y+bagRect.h){useBag();return;}
   for(var q=0;q<slotRects.length;q++){var sr=slotRects[q];if(sr&&px>=sr.x&&px<=sr.x+sr.w&&py>=sr.y&&py<=sr.y+sr.h){modPress[q]=true;return;}}
+  if(ARENA&&e.pointerType==='mouse'){MAIM=true;aimMx=px;aimMy=py;if(e.button===0){fireHeld=true;try{cv.setPointerCapture(e.pointerId);}catch(_){}}return;}
+  if(ARENA&&e.pointerType!=='mouse')MAIM=false;
   if(joy.active)return;
   joy.active=true;joy.id=e.pointerId;joy.ox=e.clientX;joy.oy=e.clientY;joy.x=0;joy.y=0;
   try{cv.setPointerCapture(e.pointerId);}catch(_){}
@@ -1678,7 +1681,9 @@ cv.addEventListener('pointermove',function(e){
   if(l>1){dx/=l;dy/=l;}
   joy.x=dx;joy.y=dy;
 });
-function endJoy(e){if(joy.active&&e.pointerId===joy.id){joy.active=false;joy.x=0;joy.y=0;}}
+function endJoy(e){if(e.pointerType==='mouse'&&ARENA&&MAIM){fireHeld=false;return;}if(joy.active&&e.pointerId===joy.id){joy.active=false;joy.x=0;joy.y=0;}}
+cv.addEventListener('pointermove',function(e){if(ARENA&&e.pointerType==='mouse'){var rc=cv.getBoundingClientRect();aimMx=e.clientX-rc.left;aimMy=e.clientY-rc.top;MAIM=true;}});
+cv.addEventListener('contextmenu',function(e){if(ARENA)e.preventDefault();});
 cv.addEventListener('pointerup',endJoy);
 cv.addEventListener('pointercancel',endJoy);
 boostEl.addEventListener('pointerdown',function(e){boostHeld=true;boostEl.classList.add('on');try{boostEl.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();});
@@ -3424,7 +3429,9 @@ function update(dt){
     if(!RM&&sp>260&&Math.random()<0.6)emit(d.x-d.vx/sp*18,d.y-d.vy/sp*18,1,G.dr.col,30,0.35,2);
     if(sp>vmax){var f=1-Math.min(1,dt*6);var ns=vmax+(sp-vmax)*f;d.vx*=ns/sp;d.vy*=ns/sp;sp=ns;}
     d.x+=d.vx*dt;d.y+=d.vy*dt;
-    if(sp>40){var ta=Math.atan2(d.vy,d.vx),da=Math.atan2(Math.sin(ta-d.ang),Math.cos(ta-d.ang));d.ang+=da*Math.min(1,dt*5);}
+    if(!ARENA)MAIM=false;
+    if(MAIM){var dsp=worldToScreen(d.x,d.y,0);if(dsp){aimAng=Math.atan2(aimMy-dsp.y,aimMx-dsp.x);var da2=Math.atan2(Math.sin(aimAng-d.ang),Math.cos(aimAng-d.ang));d.ang+=da2*Math.min(1,dt*20);}}
+    else if(sp>40){var ta=Math.atan2(d.vy,d.vx),da=Math.atan2(Math.sin(ta-d.ang),Math.cos(ta-d.ang));d.ang+=da*Math.min(1,dt*5);}
     d.spin+=dt*(40+sp*0.05);
 
     // world bounds
@@ -3527,10 +3534,10 @@ function update(dt){
     for(var pp=G.pops.length-1;pp>=0;pp--){G.pops[pp].life-=dt;if(G.pops[pp].life<=0)G.pops.splice(pp,1);}
     if(keys.j&&ruleOff('shoot')&&G.time-ruleMsgT>2.5){ruleMsgT=G.time;say('本房間在此模式禁止發射子彈');}
     if((keys.j||fireHeld||(AUTO.on&&G.sentries.some(function(s0){return Math.hypot(s0.x-d.x,s0.y-d.y)<480;})))&&G.fireCd<=0&&G.bat>1&&!ruleOff('shoot')){
-      var fx=Math.cos(d.ang),fy=Math.sin(d.ang),tgt=null,tdist=560;
+      var fx=Math.cos(MAIM?aimAng:d.ang),fy=Math.sin(MAIM?aimAng:d.ang),tgt=null,tdist=560;
       G.sentries.forEach(function(se2){var dd2=Math.hypot(se2.x-d.x,se2.y-d.y);if(dd2<tdist){tdist=dd2;tgt=se2;}});
       if(G.rv&&G.rv.stun<=0){var rd=Math.hypot(G.rv.x-d.x,G.rv.y-d.y);if(rd<tdist&&rd<420){tdist=rd;tgt=G.rv;}}
-      if(tgt){var ax=tgt.x-d.x,ay=tgt.y-d.y,al2=Math.hypot(ax,ay)||1;fx=ax/al2;fy=ay/al2;}
+      if(tgt&&!MAIM){var ax=tgt.x-d.x,ay=tgt.y-d.y,al2=Math.hypot(ax,ay)||1;fx=ax/al2;fy=ay/al2;}
       if(G.ar||ATK){
         var gn=gunDef(),ba=Math.atan2(fy,fx);
         for(var gi=0;gi<gn.n;gi++){
@@ -4313,6 +4320,7 @@ function worldToScreen(x,y,h){
   return{x:(_pv.x*0.5+0.5)*W,y:(-_pv.y*0.5+0.5)*H};
 }
 function drawExtras(){
+  if(MAIM&&ARENA&&G&&state==='play'){var ds0=worldToScreen(G.d.x,G.d.y,0);if(ds0){ctx.save();ctx.setTransform(1,0,0,1,0,0);var k0=dpr||1;ctx.strokeStyle='rgba(120,230,255,.55)';ctx.lineWidth=1.5*k0;ctx.setLineDash([6*k0,6*k0]);ctx.beginPath();ctx.moveTo(ds0.x*k0,ds0.y*k0);ctx.lineTo(aimMx*k0,aimMy*k0);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle='#ff5a5a';ctx.lineWidth=2*k0;ctx.beginPath();ctx.arc(aimMx*k0,aimMy*k0,11*k0,0,Math.PI*2);ctx.moveTo((aimMx-17)*k0,aimMy*k0);ctx.lineTo((aimMx-6)*k0,aimMy*k0);ctx.moveTo((aimMx+6)*k0,aimMy*k0);ctx.lineTo((aimMx+17)*k0,aimMy*k0);ctx.moveTo(aimMx*k0,(aimMy-17)*k0);ctx.lineTo(aimMx*k0,(aimMy-6)*k0);ctx.moveTo(aimMx*k0,(aimMy+6)*k0);ctx.lineTo(aimMx*k0,(aimMy+17)*k0);ctx.stroke();ctx.restore();}}
   var d=G.d,pl=parseInt(getComputedStyle(document.body).paddingLeft)||16;
   if(G.flash>0){
     var fg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.25,W/2,H/2,Math.max(W,H)*0.75);
@@ -4448,6 +4456,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v145',d:'2026-12-26',t:['競技場(對 AI、單挑、雙打)改成滑鼠瞄準的射擊視角:WASD 移動,無人機一直面向滑鼠,左鍵(或 J)開火,畫面有準星與瞄準線;關閉自動鎖定','手機/觸控操作維持原樣']},
  {v:'v144',d:'2026-12-25',t:['修正倒數計時不動:重新整理頁面後(還在解鎖時間內、沒有再跳出解鎖畫面時)計時器沒有啟動;並改用遊戲自己的「飛行時間」計算,暫停、選單、問答時不會倒數']},
  {v:'v143',d:'2026-12-25',t:['倒數計時改成畫面上方中間的大字(原本是底部小字,被操作說明列擋住),最後 60 秒會紅色閃爍']},
  {v:'v142',d:'2026-12-25',t:['新增「🛠 維修工坊」升級(5 級):每修 1% 損壞的金幣從 3 一路降到 1(升級費 200/400/700/1100/1600)','維修分成「全部維修」與「修復 10%」兩個按鈕']},
