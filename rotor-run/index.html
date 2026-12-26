@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v146 · 2026-12-26</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v147 · 2026-12-26</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4346,7 +4346,7 @@ function drawArenaHud(){
     if(!ready){ctx.fillStyle='rgba(120,160,200,.25)';ctx.fillRect(x,by,bw*(1-cd/n[2]),38*k);}
     ctx.strokeStyle=ready?'#4ad295':'#556';ctx.lineWidth=2*k;ctx.strokeRect(x,by,bw,38*k);ctx.textAlign='center';ctx.fillStyle=ready?'#e8f1ff':'#8a98ad';ctx.font='700 '+(13*k)+'px sans-serif';ctx.fillText(n[0]+' '+n[1],x+bw/2,by+13*k);ctx.font=(12*k)+'px sans-serif';ctx.fillText(ready?'就緒':cd.toFixed(1)+'s',x+bw/2,by+28*k);});
   // 計分板
-  if(keys.Tab){var rows=[];if(TEAM){tmFighters().forEach(function(f){rows.push([f.name||'玩家',f.team===TEAM.fs[TEAM.me].team?'我方':'敵方',Math.round(Math.max(0,f.id===TEAM.me?G.hull:f.hp))]);});rows.sort(function(a,b){return a[1]<b[1]?-1:1;});}
+  if(keys.Tab||window.__sbOn){var rows=[];if(TEAM){tmFighters().forEach(function(f){rows.push([f.name||'玩家',f.team===TEAM.fs[TEAM.me].team?'我方':'敵方',Math.round(Math.max(0,f.id===TEAM.me?G.hull:f.hp))]);});rows.sort(function(a,b){return a[1]<b[1]?-1:1;});}
     else{rows=[['你','—',Math.round(Math.max(0,G.hull))],[DUEL?'對手':'AI 對手','—',Math.round(Math.max(0,G.rv.hp))]];}
     var bw2=340*k,bh=(86+rows.length*26)*k,x0=(W*k-bw2)/2,y0=(H*k-bh)/2;ctx.fillStyle='rgba(8,13,23,.88)';ctx.fillRect(x0,y0,bw2,bh);ctx.strokeStyle='#4ad295';ctx.lineWidth=2*k;ctx.strokeRect(x0,y0,bw2,bh);
     ctx.textAlign='center';ctx.fillStyle='#e8f1ff';ctx.font='800 '+(16*k)+'px sans-serif';ctx.fillText('計分板　回合 '+G.ar.round+'　'+G.ar.pw+' : '+G.ar.nw,W*k/2,y0+20*k);
@@ -4493,6 +4493,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v147',d:'2026-12-26',t:['競技場上方新增「📊 計分板」按鈕,點一下開/關計分板(原本只有按住 Tab,在 Claude 頁面可能被瀏覽器吃掉)']},
  {v:'v146',d:'2026-12-26',t:['競技場新增:擊殺提示(右側)、命中標記、按住 Tab 的計分板','競技場專屬技能:Z 閃避衝刺(4 秒冷卻,0.3 秒無敵)、X 護盾(2.5 秒擋傷害,14 秒冷卻)、H 修復(+30 機身,22 秒冷卻);畫面下方有冷卻列']},
  {v:'v145',d:'2026-12-26',t:['競技場(對 AI、單挑、雙打)改成滑鼠瞄準的射擊視角:WASD 移動,無人機一直面向滑鼠,左鍵(或 J)開火,畫面有準星與瞄準線;關閉自動鎖定','手機/觸控操作維持原樣']},
  {v:'v144',d:'2026-12-25',t:['修正倒數計時不動:重新整理頁面後(還在解鎖時間內、沒有再跳出解鎖畫面時)計時器沒有啟動;並改用遊戲自己的「飛行時間」計算,暫停、選單、問答時不會倒數']},
@@ -6456,5 +6457,15 @@ function showSettings(){
 var sb=$('setBack');if(sb&&!$('gateSetBtn')){var row=document.createElement('div');row.className='srow';row.innerHTML='<div class="slab"><b>家長設定</b><small>答題解鎖、遊玩時間(需家長密碼)。</small></div><div class="sctl"><button type="button" id="gateSetBtn" class="go" style="padding:6px 12px">開啟</button></div>';sb.parentNode.insertBefore(row,sb);$('gateSetBtn').addEventListener('click',openPanel);}
 window.__gate={cfg:function(){return cfg;},open:openGate,close:closeGate,save:save};
 boot();
+})();
+</script>
+
+<script>
+(function(){
+var b=document.createElement('button');b.id='sbBtn';b.type='button';b.textContent='📊 計分板';b.hidden=true;
+b.style.cssText='position:fixed;top:4px;left:calc(50% + 52px);z-index:5;font:700 15px sans-serif;letter-spacing:.1em;color:#9db0cc;background:rgba(8,13,23,.7);border:1px solid #34456a;border-radius:4px;padding:2px 14px;cursor:pointer';
+document.body.appendChild(b);
+b.addEventListener('click',function(){window.__sbOn=!window.__sbOn;b.style.color=window.__sbOn?'#7dffb0':'#9db0cc';b.blur();});
+setInterval(function(){var r=window.__rotor||{},ar=/競技場|單挑|雙打/.test(r.mode||'')&&r.state==='play';b.hidden=!ar;if(!ar&&window.__sbOn){window.__sbOn=false;b.style.color='#9db0cc';}},300);
 })();
 </script>
