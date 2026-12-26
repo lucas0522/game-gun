@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v147 · 2026-12-26</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v148 · 2026-12-26</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -1096,7 +1096,7 @@ function applyUi(){var r=document.documentElement.style;r.setProperty('--ui',Str
 applyUi();
 var save={mat:{scrap:0,chip:0},gOwn:{},coins:0,lv:{},own:{},equip:[],drone:'std',paint:'',gun:'bolt',dOwn:{std:true},partners:[],pOwn:{},slots:2,map:'night',camp:[],mlv:{},bag:{cube:0,pack:0,core:0},fish:{sm:0,md:0,lg:0,gd:0},fg:{rod:0,line:0,bait:0,luck:0,auto:0},meal:{food:'',drink:''}};
 var COIN_MAX=9999,SENT_MAX=12;
-try{var sv=JSON.parse(localStorage.getItem('rotorrun.save')||'null');if(sv&&typeof sv==='object'){save.coins=Math.min(COIN_MAX,sv.coins|0);save.gOwn=(sv.gOwn&&typeof sv.gOwn==='object')?sv.gOwn:{};save.mat={scrap:Math.max(0,Math.min(999,(sv.mat&&sv.mat.scrap)|0)),chip:Math.max(0,Math.min(999,(sv.mat&&sv.mat.chip)|0))};save.lv=sv.lv||{};save.own=sv.own||{};save.equip=Array.isArray(sv.equip)?sv.equip:[];save.drone=typeof sv.drone==='string'?sv.drone:'std';save.gun=(typeof sv.gun==='string')?sv.gun:'bolt';save.paint=(typeof sv.paint==='string'&&/^#[0-9a-fA-F]{6}$/.test(sv.paint))?sv.paint:'';save.dOwn=sv.dOwn||{};save.dOwn.std=true;save.pOwn=(sv.pOwn&&typeof sv.pOwn==='object')?sv.pOwn:{};save.partners=Array.isArray(sv.partners)?sv.partners.filter(function(x){return typeof x==='string';}):((typeof sv.partner==='string'&&sv.partner)?[sv.partner]:[]);save.slots=Math.max(2,Math.min(12,(sv.slots|0)||2));save.map=MAP.id;save.camp=Array.isArray(sv.camp)?sv.camp.map(function(x){return x|0;}):[];save.mlv=(sv.mlv&&typeof sv.mlv==='object')?sv.mlv:{};save.wear=Math.max(0,Math.min(85,sv.wear|0));save.rep=Math.max(0,Math.min(5,sv.rep|0));
+try{var sv=JSON.parse(localStorage.getItem('rotorrun.save')||'null');if(sv&&typeof sv==='object'){save.coins=Math.min(COIN_MAX,sv.coins|0);save.gOwn=(sv.gOwn&&typeof sv.gOwn==='object')?sv.gOwn:{};save.mat={scrap:Math.max(0,Math.min(999,(sv.mat&&sv.mat.scrap)|0)),chip:Math.max(0,Math.min(999,(sv.mat&&sv.mat.chip)|0))};save.lv=sv.lv||{};save.own=sv.own||{};save.equip=Array.isArray(sv.equip)?sv.equip:[];save.drone=typeof sv.drone==='string'?sv.drone:'std';save.gun=(typeof sv.gun==='string')?sv.gun:'bolt';save.paint=(typeof sv.paint==='string'&&/^#[0-9a-fA-F]{6}$/.test(sv.paint))?sv.paint:'';save.dOwn=sv.dOwn||{};save.dOwn.std=true;save.pOwn=(sv.pOwn&&typeof sv.pOwn==='object')?sv.pOwn:{};save.partners=Array.isArray(sv.partners)?sv.partners.filter(function(x){return typeof x==='string';}):((typeof sv.partner==='string'&&sv.partner)?[sv.partner]:[]);save.slots=Math.max(2,Math.min(12,(sv.slots|0)||2));save.map=MAP.id;save.camp=Array.isArray(sv.camp)?sv.camp.map(function(x){return x|0;}):[];save.mlv=(sv.mlv&&typeof sv.mlv==='object')?sv.mlv:{};save.wear=Math.max(0,Math.min(85,sv.wear|0));save.rep=Math.max(0,Math.min(5,sv.rep|0));save.squad=Array.isArray(sv.squad)?sv.squad.filter(function(s){return typeof s==='string';}).slice(0,2):[];
   (function(){var rf=0,lc=save.lv.charger|0;for(var q=0;q<lc;q++)rf+=Math.round(80*Math.pow(1.7,q));if(save.own.coil)rf+=160;if(save.mlv.coil)rf+=(save.mlv.coil>=2?144:0)+(save.mlv.coil>=3?240:0);
     if(lc||save.own.coil||save.mlv.coil){save.coins=Math.min(COIN_MAX,save.coins+(rf));delete save.lv.charger;delete save.own.coil;delete save.mlv.coil;save.equip=save.equip.filter(function(x){return x!=='coil';});try{localStorage.setItem('rotorrun.save',JSON.stringify(save));}catch(e){}}})();if(sv.bag&&typeof sv.bag==='object'){['cube','pack','core'].forEach(function(k){save.bag[k]=Math.max(0,Math.min(99,sv.bag[k]|0));});}
   if(sv.fish&&typeof sv.fish==='object'){['sm','md','lg','gd'].forEach(function(k){save.fish[k]=Math.max(0,Math.min(99,sv.fish[k]|0));});}
@@ -1452,7 +1452,20 @@ function gunOwned(id){return id==='bolt'||!!(save.gOwn&&save.gOwn[id]);}
 var MATS=[{id:'scrap',name:'零件'},{id:'chip',name:'晶片'}];
 function addMat(id,n){save.mat[id]=Math.min(999,(save.mat[id]|0)+n);}
 function gunDef(){for(var i=0;i<GUNS.length;i++)if(GUNS[i].id===save.gun&&gunOwned(GUNS[i].id))return GUNS[i];return GUNS[0];}
-function paintedDrone(){var b=droneDef(save.drone);if(!save.paint)return b;var o={};for(var k in b)o[k]=b[k];o.col=save.paint;return o;}
+var ACTD=null;function curDId(){return ACTD||save.drone;}
+window.__droneName=function(id){for(var i=0;i<DRONES.length;i++)if(DRONES[i].id===id)return{n:DRONES[i].name,c:DRONES[i].col};return{n:id,c:'#9db0cc'};};
+function paintedDrone(){var b=droneDef(curDId());if(!save.paint||curDId()!==save.drone)return b;var o={};for(var k in b)o[k]=b[k];o.col=save.paint;return o;}
+function statsFor(id){var o=ACTD;ACTD=id;var s=stats();ACTD=o;return s;}
+function squadInit(){var ids=[save.drone];(save.squad||[]).forEach(function(id){if(ids.length<3&&ids.indexOf(id)<0&&save.dOwn[id])ids.push(id);});
+  G.sq=ids.map(function(id,i){var mb=statsFor(id).maxBat;return{id:id,max:mb,bat:i===0?G.bat:mb,hull:i===0?G.hull:100};});G.si=0;G.swCd=0;}
+function squadDo(i,why){
+  var c=G.sq[G.si],t=G.sq[i];c.bat=G.bat;c.hull=G.hull;
+  G.si=i;ACTD=t.id;G.st=stats();G.dr=paintedDrone();G.bat=Math.min(t.bat,G.st.maxBat);G.hull=t.hull;G.swCd=1.2;
+  emit(G.d.x,G.d.y,18,G.dr.col,240,0.5,3);ring(G.d.x,G.d.y,G.dr.col,110,0.6);beep(760,0.1,'triangle',0.05);pop((why||'換機')+':'+G.dr.name,G.dr.col,G.d.x,G.d.y,0);
+}
+function swDrone(i){if(!G||state!=='play'||!G.sq||i===G.si||i<0||i>=G.sq.length||G.swCd>0||paused)return false;var t=G.sq[i];if(t.hull<=5||t.bat<=3)return false;squadDo(i);return true;}
+function squadRescue(){if(!G||!G.sq||G.sq.length<2)return false;var n=G.sq.length;G.sq[G.si].bat=G.bat;G.sq[G.si].hull=G.hull;
+  for(var k=1;k<n;k++){var j=(G.si+k)%n,t=G.sq[j];if(t.hull>5&&t.bat>3){G.sq[G.si].hull=Math.min(G.sq[G.si].hull,G.hull);squadDo(j,'自動換機');return true;}}return false;}
 function droneDef(id){for(var i=0;i<DRONES.length;i++)if(DRONES[i].id===id&&(save.dOwn[id]||id==='std'))return DRONES[i];return DRONES[0];}
 function modDef(id){for(var i=0;i<MODS.length;i++)if(MODS[i].id===id)return MODS[i];return null;}
 function has(id){return !!G&&G.eq.indexOf(id)>=0;}
@@ -1580,7 +1593,7 @@ function autoInput(d){
 }
 var PLF={sent:1,drain:1,count:0};
 function refreshPLF(){var lv=1;try{if(window.__ach)lv=window.__ach.level();}catch(e){}if(TRN||ISLE||!settings.lvdiff)lv=1;var tm=hasP('tutor')?0.7:1;PLF={sent:1+0.05*(lv-1)*tm,drain:1+0.04*(lv-1)*tm,count:Math.floor((lv-1)*tm/3)};}
-function stats(){var dr=droneDef(save.drone);return{accMul:dr.acc,maxBat:100*(1+0.15*lv('battery'))*dr.bat*mfx('bat'),drainMul:mfx('drain')*(1-0.08*lv('motors'))*dr.drain*(LV?LV.drain:DIFFS[settings.diff].drain)*PLF.drain,speedMul:(1+0.06*lv('thrust'))*dr.spd*mfx('spd')*(hasP('turbo')?1.06:1),dmgMul:mfx('dmg')*(1-0.12*lv('armor'))*dr.dmg*(LV?LV.dmg:DIFFS[settings.diff].dmg),boostMul:(1-0.12*lv('boost'))*mfx('boost'),chargeMul:1+0.25*lv('charger')};}
+function stats(){var dr=droneDef(curDId());return{accMul:dr.acc,maxBat:100*(1+0.15*lv('battery'))*dr.bat*mfx('bat'),drainMul:mfx('drain')*(1-0.08*lv('motors'))*dr.drain*(LV?LV.drain:DIFFS[settings.diff].drain)*PLF.drain,speedMul:(1+0.06*lv('thrust'))*dr.spd*mfx('spd')*(hasP('turbo')?1.06:1),dmgMul:mfx('dmg')*(1-0.12*lv('armor'))*dr.dmg*(LV?LV.dmg:DIFFS[settings.diff].dmg),boostMul:(1-0.12*lv('boost'))*mfx('boost'),chargeMul:1+0.25*lv('charger')};}
 
 function inter(i,j){return{x:i*CELL,y:j*CELL};}
 function normalMode(){return !LV&&!RIV&&!TRN&&!ISLE&&!ARENA;}
@@ -1614,11 +1627,13 @@ function newSentry(avoidX,avoidY){
 }
 function reset(){
   var s=inter(N>>1,N>>1);
+  ACTD=null;
   G={d:{x:s.x,y:s.y,vx:0,vy:0,ang:-Math.PI/2,spin:0},
      bat:stats().maxBat,st:stats(),dr:paintedDrone(),eq:TRN?(trainEq||[]).slice(0,12):save.equip.filter(function(id){return save.own[id]&&modDef(id);}).slice(0,save.slots),cd:[0,0,0,0,0,0,0,0,0,0,0,0],nitro:0,goal:((LV||TRN||ISLE||ARENA)?0:(RIV?(settings.goal||10):settings.goal)),rv:null,pstealCd:0,mis:{},fast:false,steals:0,bagCd:0,timeLim:!!(LV&&LV.time),timeLeft:(LV&&LV.time)||0,bolts:[],fireCd:0,kills:0,respawn:[],crates:[],pops:[],fx:[],mark:null,evt:null,actT:(TRN?6:22),acts:0,intro:RM?0:1.6,coinBump:0,gear:3,shieldReady:true,shieldT:0,coins:0,hull:100,score:0,deliv:0,time:0,inv:0,
      carrying:false,target:null,cargo:[],pkgs:[],sentries:[],bbolts:[],clouds:[],turrets:[],boss:null,nextBoss:10,bossN:0,msg:'',msgT:0,over:false};
   G.nf=normalMode()?mkNF():[];
   if(normalMode()){var w0=Math.max(0,Math.min(85,save.wear|0));if(w0>0){G.hull=100-w0;G.wear0=w0;setTimeout(function(){if(G&&!G.over)say('機身受損 '+w0+'%,到機庫可以維修');},600);}}
+  squadInit();
   for(var pq=0;pq<((ISLE||ARENA)?0:3);pq++)spawnPkg(s.x,s.y);
   if(ISLE){G.pois=[{kind:'fish',x:2*CELL,y:2*CELL},{kind:'food',x:(N-2)*CELL,y:2*CELL},{kind:'fish',x:(N-2)*CELL,y:(N-2)*CELL},{kind:'food',x:2*CELL,y:(N-2)*CELL},{kind:'gacha',x:3*CELL,y:3*CELL},{kind:'gull',x:1*CELL,y:2*CELL},{kind:'race',x:1*CELL,y:4*CELL},{kind:'rest',x:1*CELL,y:3*CELL},{kind:'train',x:2*CELL,y:3*CELL},{kind:'patrol',x:3*CELL,y:1*CELL}].map(function(p){p.armed=true;p.dwell=0;return p;});G.spots=[[2,1],[4,1],[3,2],[4,3],[1,1],[3,4]].map(function(c){return {x:c[0]*CELL,y:c[1]*CELL,cd:0};});G.race=null;}
   if(ARENA){var as=inter(1,1),rs0=inter(N-1,N-1);G.d.x=as.x;G.d.y=as.y;
@@ -1652,7 +1667,7 @@ window.addEventListener('keydown',function(e){
   var k=kn(e);keys[k]=true;
   if(state==='play'&&(k==='Escape'||k==='p')&&!e.repeat)setPause(!paused);
   if(state==='play'&&!e.repeat){var qi=k.length===1?'qerftcvnyuio'.indexOf(k):-1;if(qi>=0)modPress[qi]=true;
-    if(k>='1'&&k<='5'&&k.length===1)setGear(parseInt(k,10));
+    if(k>='1'&&k<='3'&&k.length===1)swDrone(parseInt(k,10)-1);
     if(k==='b')useBag();
     if(k==='g')actPress=true;
     if(k==='h'&&state==='play'&&!ARENA&&!(G&&G.inPoi))setAuto(!AUTO.on);
@@ -2770,13 +2785,18 @@ function renderDrones(){
       b.setAttribute('aria-label','購買'+dd.name+','+dd.cost+' 金幣');
       b.addEventListener('click',function(){
         if(save.dOwn[dd.id]||save.coins<dd.cost)return;
-        save.coins-=dd.cost;save.dOwn[dd.id]=true;save.drone=dd.id;persist();beep(660,0.1,'triangle',0.05);renderShop();
+        save.coins-=dd.cost;save.dOwn[dd.id]=true;save.drone=dd.id;save.squad=(save.squad||[]).filter(function(x){return x!==dd.id;});persist();beep(660,0.1,'triangle',0.05);renderShop();
       });
     }else{
       b.textContent=sel?'使用中':'選用';b.disabled=sel;
       b.setAttribute('aria-label','選用'+dd.name);
-      b.addEventListener('click',function(){save.drone=dd.id;persist();beep(500,0.06,'triangle',0.04);renderShop();});
+      b.addEventListener('click',function(){save.drone=dd.id;save.squad=(save.squad||[]).filter(function(x){return x!==dd.id;});persist();beep(500,0.06,'triangle',0.04);renderShop();});
     }
+    if(owned&&!sel){var sq0=(save.squad||[]).filter(function(x){return save.dOwn[x]&&x!==save.drone;}),inS=sq0.indexOf(dd.id)>=0,full=sq0.length>=2;
+      var sb=document.createElement('button');sb.type='button';sb.className='buy'+(inS?' on':'');sb.style.marginTop='6px';sb.textContent=inS?'移出編隊':'加入編隊';sb.disabled=!inS&&full;
+      sb.addEventListener('click',function(){var s2=(save.squad||[]).filter(function(x){return save.dOwn[x]&&x!==save.drone;});var ix=s2.indexOf(dd.id);if(ix>=0)s2.splice(ix,1);else if(s2.length<2)s2.push(dd.id);save.squad=s2;persist();beep(500,0.06,'triangle',0.04);renderShop();});
+      it.appendChild(sb);}
+    if(sel){var tg2=document.createElement('span');tg2.className='tag';tg2.style.marginLeft='6px';tg2.textContent='主力機(編隊 '+(1+(save.squad||[]).filter(function(x){return save.dOwn[x]&&x!==save.drone;}).length)+'/3)';tg.appendChild(tg2);}
     it.appendChild(h);it.appendChild(b);it.appendChild(p);it.appendChild(tg);
     box.appendChild(it);
   });
@@ -2946,13 +2966,14 @@ function arRoundEnd(playerWon){
 }
 function arNext(){
   var ar=G.ar,a=inter(1,1),b=inter(N-1,N-1);if(DUEL&&DUEL.side===1){var tq=a;a=b;b=tq;}
+  if(G.sq)G.sq.forEach(function(s){s.hull=100;});
   ar.round++;ar.cd=1.8;ar.end=0;G.hull=100;G.rv.hp=100;G.d.x=a.x;G.d.y=a.y;G.d.vx=0;G.d.vy=0;G.rv.x=b.x;G.rv.y=b.y;G.bolts.length=0;G.rbolts.length=0;
   if(TEAM){tmReset();var msp2=tmSpawn(TEAM.fs[TEAM.me]);G.d.x=msp2.x;G.d.y=msp2.y;a=msp2;}
   say('第 '+ar.round+' 回合!');ring(a.x,a.y,ACC,200,0.8);
 }
 function duelStep(dt){
   var ar=G.ar,d=G.d,r=G.rv;r.spin+=dt*30;DUEL.t+=dt;
-  if(G.hull<=0&&ar.end<=0)arRoundEnd(false);
+  if(G.hull<=0&&ar.end<=0&&!squadRescue())arRoundEnd(false);
   if(r.hp<=0&&ar.end<=0&&ar.cd<=0)arRoundEnd(true);
   if(r.tx!==undefined){var f=Math.min(1,dt*14);r.x+=(r.tx-r.x)*f;r.y+=(r.ty-r.y)*f;}
   DUEL.sendT-=dt;if(DUEL.sendT<=0){DUEL.sendT=0.05;duelSend({k:'st',x:Math.round(d.x),y:Math.round(d.y),a:Math.round(d.ang*100)/100,hp:Math.round(G.hull),r:ar.round});}
@@ -3095,7 +3116,7 @@ window.__duel={
 function arenaStep(dt){
   var ar=G.ar,d=G.d,r=G.rv,df={sent:DIFFS[settings.diff].sent*PLF.sent};
   r.spin+=dt*30;
-  if(G.hull<=0&&ar.end<=0)arRoundEnd(false);
+  if(G.hull<=0&&ar.end<=0&&!squadRescue())arRoundEnd(false);
   if(ar.end>0){if(ar.end<90){ar.end-=dt;if(ar.end<=0)arNext();}return;}
   if(ar.cd>0){ar.cd-=dt;return;}
   // repair packs
@@ -3540,6 +3561,7 @@ function update(dt){
         emit(d.x,d.y,22,COL.red,260,0.7,3);beep(90,0.3,'sawtooth',0.07);
       }
     }
+    if(G.sq){G.swCd=Math.max(0,G.swCd-dt);G.sq.forEach(function(s,ix){if(ix!==G.si){s.bat=Math.min(s.max,s.bat+4*dt);s.hull=Math.min(100,s.hull+0.6*dt);}});}
     G.fireCd=Math.max(0,G.fireCd-dt);G.flash=Math.max(0,(G.flash||0)-dt);G.phase=Math.max(0,(G.phase||0)-dt);G.coinBump=Math.max(0,(G.coinBump||0)-dt*2);
     if(G.intro>0)G.intro-=dt;
     for(var fi=G.fx.length-1;fi>=0;fi--){G.fx[fi].life-=dt;if(G.fx[fi].life<=0)G.fx.splice(fi,1);}
@@ -3575,8 +3597,8 @@ function update(dt){
     }
     for(var rj=G.respawn.length-1;rj>=0;rj--){G.respawn[rj]-=dt;if(G.respawn[rj]<=0){G.respawn.splice(rj,1);if(G.sentries.length<SENT_MAX)G.sentries.push(newSentry(d.x,d.y));}}
     G.msgT=Math.max(0,G.msgT-dt);
-    if(G.bat<=0){G.bat=0;endGame('電量耗盡');}
-    else if(G.hull<=0&&!G.ar){G.hull=0;emit(d.x,d.y,50,COL.amber,300,1,3);endGame('機身損毀');}
+    if(G.bat<=0){G.bat=0;if(!squadRescue())endGame('電量耗盡');}
+    else if(G.hull<=0&&!G.ar){G.hull=0;if(!squadRescue()){emit(d.x,d.y,50,COL.amber,300,1,3);endGame('機身損毀');}}
   }else{
     // menu / over: let the city keep moving
     updateSentries(dt,d.x,d.y);
@@ -4486,13 +4508,14 @@ catch(e){setInterval(bgTick,500);}
 resize();
 init3D();applyView();
 requestAnimationFrame(function(t){last=t;frame(t);});
-window.__rotor={get G(){return G;},get state(){return state;},get key(){return MAP.id+(ISLE?'i':ARENA?'a':TRN?'t':LV?'l'+campIdx:'');},get mode(){return ATK?'獵殺':ARENA?(TEAM?'雙打':DUEL?'單挑':'競技場'):ISLE?'休閒島':TRN?'訓練場':LV?'闖關':RIV?'對戰':MAP.name;},start:startGame,setPause:setPause,get paused(){return paused;}};
+window.__rotor={get G(){return G;},get state(){return state;},get key(){return MAP.id+(ISLE?'i':ARENA?'a':TRN?'t':LV?'l'+campIdx:'');},get mode(){return ATK?'獵殺':ARENA?(TEAM?'雙打':DUEL?'單挑':'競技場'):ISLE?'休閒島':TRN?'訓練場':LV?'闖關':RIV?'對戰':MAP.name;},start:startGame,swap:swDrone,setPause:setPause,get paused(){return paused;}};
 })();
 </script>
 
 <script>
 (function(){
 var LOG=[
+ {v:'v148',d:'2026-12-26',t:['新增「多機編隊」:機庫商店的機體分頁可以把已擁有的機體「加入編隊」(最多 3 隻,含主力機)','遊戲中按數字鍵 1/2/3 或點右下角的機體卡片換機;每隻機體各自有電量與機身,沒上場的會慢慢回復(電量每秒 +4、機身每秒 +0.6)','主力機沒電或被打爆時,自動換上下一隻;全部都不行才算失敗。競技場每回合機身重置','數字鍵不再是檔位,升降檔只用 Z / X(競技場裡 Z/X 是技能,換檔請用畫面上的按鈕)']},
  {v:'v147',d:'2026-12-26',t:['競技場上方新增「📊 計分板」按鈕,點一下開/關計分板(原本只有按住 Tab,在 Claude 頁面可能被瀏覽器吃掉)']},
  {v:'v146',d:'2026-12-26',t:['競技場新增:擊殺提示(右側)、命中標記、按住 Tab 的計分板','競技場專屬技能:Z 閃避衝刺(4 秒冷卻,0.3 秒無敵)、X 護盾(2.5 秒擋傷害,14 秒冷卻)、H 修復(+30 機身,22 秒冷卻);畫面下方有冷卻列']},
  {v:'v145',d:'2026-12-26',t:['競技場(對 AI、單挑、雙打)改成滑鼠瞄準的射擊視角:WASD 移動,無人機一直面向滑鼠,左鍵(或 J)開火,畫面有準星與瞄準線;關閉自動鎖定','手機/觸控操作維持原樣']},
@@ -6467,5 +6490,30 @@ b.style.cssText='position:fixed;top:4px;left:calc(50% + 52px);z-index:5;font:700
 document.body.appendChild(b);
 b.addEventListener('click',function(){window.__sbOn=!window.__sbOn;b.style.color=window.__sbOn?'#7dffb0':'#9db0cc';b.blur();});
 setInterval(function(){var r=window.__rotor||{},ar=/競技場|單挑|雙打/.test(r.mode||'')&&r.state==='play';b.hidden=!ar;if(!ar&&window.__sbOn){window.__sbOn=false;b.style.color='#9db0cc';}},300);
+})();
+</script>
+
+<script>
+(function(){
+var bar=document.createElement('div');bar.id='sqBar';bar.hidden=true;
+bar.style.cssText='position:fixed;right:10px;bottom:92px;z-index:6;display:flex;flex-direction:column;gap:6px;font:700 13px sans-serif';
+document.body.appendChild(bar);var sig='';
+function draw(){
+  var r=window.__rotor||{},G=r.G;
+  if(!(G&&G.sq&&G.sq.length>1&&r.state==='play')){bar.hidden=true;sig='';return;}
+  bar.hidden=false;
+  var rows=G.sq.map(function(s,i){var live=i===G.si,bat=Math.round(live?G.bat:s.bat),mx=live?G.st.maxBat:s.max,pc=Math.round(bat/mx*100),hl=Math.round(live?G.hull:s.hull);return{i:i,id:s.id,live:live,pc:pc,hl:hl,dead:hl<=0||pc<=0};});
+  var s2=rows.map(function(x){return [x.id,x.live,x.pc,x.hl,G.swCd>0].join(',');}).join('|');if(s2===sig)return;sig=s2;
+  bar.innerHTML='';
+  rows.forEach(function(x){
+    var d=window.__droneName&&window.__droneName(x.id)||{n:x.id,c:'#9db0cc'};
+    var b=document.createElement('button');b.type='button';
+    b.style.cssText='min-width:132px;text-align:left;padding:6px 10px;border-radius:8px;cursor:pointer;color:'+(x.dead?'#778':'#e8f1ff')+';background:rgba(8,13,23,'+(x.live?'.92':'.72')+');border:2px solid '+(x.live?d.c:'#34456a')+';opacity:'+(x.dead?.55:1);
+    b.innerHTML='<span style="color:'+d.c+'">'+(x.i+1)+' '+d.n+(x.live?' ●':'')+'</span><br><span style="font-weight:500;font-size:12px">⚡'+x.pc+'%　♥'+x.hl+'</span>';
+    b.addEventListener('click',function(e){e.stopPropagation();r.swap(x.i);b.blur();});
+    b.addEventListener('pointerdown',function(e){e.stopPropagation();});
+    bar.appendChild(b);});
+}
+setInterval(draw,150);
 })();
 </script>
