@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v151 · 2026-12-28</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v152 · 2026-12-28</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -1649,7 +1649,7 @@ function newSentry(avoidX,avoidY){
   return{x:p.x,y:p.y,i:i,j:j,ti:i,tj:j,pi:-1,pj:-1,speed:130+Math.random()*60,dummy:TRN};
 }
 function reset(){
-  var s=inter(N>>1,N>>1);
+  var s=ISLE?inter(5,3):inter(N>>1,N>>1);
   ACTD=null;
   G={d:{x:s.x,y:s.y,vx:0,vy:0,ang:-Math.PI/2,spin:0},
      bat:stats().maxBat,st:stats(),dr:paintedDrone(),eq:TRN?(trainEq||[]).slice(0,12):save.equip.filter(function(id){return save.own[id]&&modDef(id);}).slice(0,save.slots),cd:[0,0,0,0,0,0,0,0,0,0,0,0],nitro:0,goal:((LV||TRN||ISLE||ARENA)?0:(RIV?(settings.goal||10):settings.goal)),rv:null,pstealCd:0,mis:{},fast:false,steals:0,bagCd:0,timeLim:!!(LV&&LV.time),timeLeft:(LV&&LV.time)||0,bolts:[],fireCd:0,kills:0,respawn:[],crates:[],pops:[],fx:[],mark:null,evt:null,actT:(TRN?6:22),acts:0,intro:RM?0:1.6,coinBump:0,gear:3,shieldReady:true,shieldT:0,coins:0,hull:100,score:0,deliv:0,time:0,inv:0,
@@ -4545,6 +4545,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v152',d:'2026-12-28',t:['修正休閒島:進島時無人機不再出生在扭蛋機正上方而一進去就自動扭蛋,改成出生在島的東側空地']},
  {v:'v151',d:'2026-12-28',t:['雲端存檔不再自動跳出授權詢問(在側邊預覽裡這個詢問顯示不出來,會出現「此成品向您提出了一個無法在這裡顯示的問題」);尚未授權時改成右上版本旁顯示「☁ 點此啟用雲端存檔」,按下去才會詢問']},
  {v:'v150',d:'2026-12-27',t:['新增「大招」:每隻機體各有自己的大招(標準:電磁脈衝、疾風:疾風狂襲、重型:重裝壁壘、幽影:幽影分身、裝甲:震地波、偵察:閃電鏈、節能:能量灌注、王牌:王牌軌道炮)','能量條靠打中哨兵/對手、送貨累積,也會緩慢自然充能;充滿後按 K、Shift+Space 或點右下角的大招鈕發動,所有模式通用']},
  {v:'v149',d:'2026-12-26',t:['「加入編隊」按鈕也加到首頁的「機庫」(換機體、塗裝的畫面)裡:每隻已擁有的機體下面都有,主力機會顯示目前編隊數']},
