@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v158 · 2027-01-02</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v159 · 2027-01-02</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -4639,6 +4639,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v159',d:'2027-01-02',t:['馴獸新增 14 種生物,圖鑑共 29 種:蝸牛、刺蝟、瓢蟲、水獺、火鶴、蝴蝶、野狼、鯊魚、孔雀、大象、老鷹、藍鯨','新增最高稀有度「神話」:星環獸 🪐、彗星獸 ☄️(很難遇到也很難抓),夥伴加成 +25% 島上金幣,首次馴服獎勵 1200 金幣']},
  {v:'v158',d:'2027-01-02',t:['新增「材質包」:設定裡可以換畫面風格——像素方塊、霓虹合成波、黑白漫畫、粉彩糖果(預設是原本樣子)','材質包會改變街道、建築、地面顏色與整體色調,所有地圖都適用,選擇會被記住']},
  {v:'v157',d:'2027-01-02',t:['休閒島新增隱藏的「神秘傳送門」:靠近才會浮現(地圖和導航箭頭都看不到),進去會直接傳送到 🌌 星環軌道開始一局快遞','傳送門需要先解鎖星環軌道(總共送達 50 件),沒解鎖時只會提示進度','傳送只影響這一局,不會改掉你選的地圖']},
  {v:'v156',d:'2027-01-02',t:['新世界「🌌 星環軌道」:總共送達 50 件包裹後解鎖(地圖選單會顯示進度)','星環軌道:哨兵更多、金幣 ×1.6;街上散落星晶(藍色小、金色大)可以撿來賺金幣,每累積 10 顆給一個能量方塊','不定時落下隕石:先出現紅色警告圈,1.7 秒後爆炸,圈內會受傷','解鎖時會跳出提示']},
@@ -6056,12 +6057,17 @@ window.__season={open:open,active:function(){return active().map(function(o){ret
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);};
-var RAR=[['普通','#b8c4d8',0.02],['稀有','#6aa8ff',0.04],['超稀有','#c084fc',0.08],['傳說','#ffd24a',0.15]];
+var RAR=[['普通','#b8c4d8',0.02],['稀有','#6aa8ff',0.04],['超稀有','#c084fc',0.08],['傳說','#ffd24a',0.15],['神話','#ff6ad5',0.25]];
 var SP=[
  ['squirrel','松鼠','🐿️',0,.62,22],['frog','青蛙','🐸',0,.6,20],['rabbit','兔子','🐰',0,.55,20],['crab','螃蟹','🦀',0,.52,18],['turtle','海龜','🐢',0,.5,18],
  ['fox','狐狸','🦊',1,.36,9],['owl','貓頭鷹','🦉',1,.34,9],['penguin','企鵝','🐧',1,.34,8],['chameleon','變色龍','🦎',1,.32,8],
  ['octopus','章魚','🐙',2,.2,4],['unicorn','獨角獸','🦄',2,.15,3],['dragon','小龍','🐉',2,.13,3],
- ['rex','暴龍','🦖',3,.07,1],['sauro','長頸龍','🦕',3,.08,1],['drake','神龍','🐲',3,.06,1]
+ ['rex','暴龍','🦖',3,.07,1],['sauro','長頸龍','🦕',3,.08,1],['drake','神龍','🐲',3,.06,1],
+ ['snail','蝸牛','🐌',0,.62,20],['hedgehog','刺蝟','🦔',0,.55,18],['ladybug','瓢蟲','🐞',0,.6,18],
+ ['otter','水獺','🦦',1,.34,9],['flamingo','火鶴','🦩',1,.32,8],['butterfly','蝴蝶','🦋',1,.34,9],['wolf','野狼','🐺',1,.3,7],
+ ['shark','鯊魚','🦈',2,.18,4],['peacock','孔雀','🦚',2,.18,3],['elephant','大象','🐘',2,.16,3],
+ ['eagle','老鷹','🦅',3,.08,1],['whale','藍鯨','🐋',3,.07,1],
+ ['ring','星環獸','🪐',4,.04,0.4],['comet','彗星獸','☄️',4,.05,0.4]
 ];
 var BALLS=[['ball','普通球',1,20],['great','超級球',1.6,50],['ultra','高級球',2.5,120]];
 var KEY='rotorrun.beasts';
@@ -6125,7 +6131,7 @@ function loop(ts){
         else if(S.sh>=3){S.st='caught';S.t0=0;}}}
     if(S.st==='broke'){S.t0+=dt;if(S.t0>0.6){var fl=0.15+S.sp[3]*0.06;if(Math.random()<fl){S.st='fled';msg(S.sp[1]+' 掙脫後逃走了…');}else{S.st='wild';S.stun=0.6;msg(S.sp[1]+' 掙脫了!再丟一次吧。');}renderBar();}}
     if(S.st==='caught'){S.t0+=dt;if(S.t0>0.5){S.st='done';var id=S.sp[0],first=!D.dex[id];D.dex[id]=(D.dex[id]|0)+1;sv();
-      var bonus=0;if(first){bonus=[30,80,200,500][S.sp[3]];if(window.__econ)window.__econ.add(bonus);if(!D.pet){D.pet=id;sv();applyBonus();}}
+      var bonus=0;if(first){bonus=[30,80,200,500,1200][S.sp[3]];if(window.__econ)window.__econ.add(bonus);if(!D.pet){D.pet=id;sv();applyBonus();}}
       msg('🎉 馴服了 '+S.sp[1]+'!'+(first?'(新發現,獎勵 '+bonus+' 金幣'+(D.pet===id?',並成為你的夥伴':'')+')':'(已有 '+D.dex[id]+' 隻)'));renderBar();
       for(var i=0;i<30;i++)S.fx.push({x:S.x,y:S.y,vx:(Math.random()-0.5)*420,vy:(Math.random()-0.9)*420,life:0.9,max:0.9,c:i%2?'#ffd24a':'#7dff9a'});}}
     for(var i2=S.fx.length-1;i2>=0;i2--){var f=S.fx[i2];f.life-=dt;if(f.life<=0){S.fx.splice(i2,1);continue;}f.x+=f.vx*dt;f.y+=f.vy*dt;}
