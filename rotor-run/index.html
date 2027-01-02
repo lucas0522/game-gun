@@ -310,7 +310,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
 <div class="overlay" id="menu">
   <i class="lbfx" style="left:6%;animation-delay:0.0s;animation-duration:9s"></i><i class="lbfx" style="left:15%;animation-delay:2.2s;animation-duration:11s"></i><i class="lbfx" style="left:24%;animation-delay:5.1s;animation-duration:8s"></i><i class="lbfx" style="left:33%;animation-delay:1.3s;animation-duration:10s"></i><i class="lbfx" style="left:42%;animation-delay:6.4s;animation-duration:12s"></i><i class="lbfx" style="left:51%;animation-delay:3.2s;animation-duration:9s"></i><i class="lbfx" style="left:60%;animation-delay:7.7s;animation-duration:11s"></i><i class="lbfx" style="left:69%;animation-delay:0.8s;animation-duration:8s"></i><i class="lbfx" style="left:78%;animation-delay:4.4s;animation-duration:10s"></i><i class="lbfx" style="left:86%;animation-delay:6.9s;animation-duration:9s"></i><i class="lbfx" style="left:93%;animation-delay:2.9s;animation-duration:12s"></i><i class="lbfx" style="left:11%;animation-delay:8.3s;animation-duration:10s"></i>
   <div class="card lobby">
-    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v157 · 2027-01-02</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
+    <div class="lbhead"><h1>旋翼<span>急送</span><small class="ver"><span id="ver">v158 · 2027-01-02</span><span class="lvb" id="lvb"></span><button type="button" class="verlink" id="verLog">更新內容</button></small></h1><div class="coins"><span id="lbCoins">0</span><small>金幣</small></div></div>
     <div class="lbhero">
       <canvas id="lbCv" width="240" height="170" role="button" tabindex="0" aria-label="改裝無人機" style="cursor:pointer"></canvas>
       <div class="lbinfo">
@@ -408,6 +408,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--cyan);flex:none}
   <div class="card">
     <div class="shophead"><h1>遊戲<span>設定</span></h1></div>
     <div class="srow"><div class="slab"><b>音量</b><small>音效大小,拉到 0 就是靜音。</small></div><div class="sctl"><input type="range" id="sVol" min="0" max="100" step="5" aria-label="音量"><span id="sVolV">50%</span></div></div>
+    <div class="srow"><div class="slab"><b>材質包</b><small id="sPackD"></small></div><div class="seg" id="sPack" style="flex-wrap:wrap"></div></div>
     <div class="srow"><div class="slab"><b>視角距離</b><small>數字越大看得越遠,最近可到 30%。</small></div><div class="sctl"><input type="range" id="sZoom" min="30" max="180" step="5" aria-label="視角距離"><span id="sZoomV">100%</span></div></div>
     <div class="srow"><div class="slab"><b>難度</b><small>影響耗電、撞擊代價與哨兵速度,下次出勤生效。</small></div><div class="seg" id="sDiff"><button type="button" data-diff="easy">簡單</button><button type="button" data-diff="normal">普通</button><button type="button" data-diff="hard">困難</button></div></div>
     <div class="srow"><label class="slab" for="sLvDiff"><b>等級難度加成</b><small>開啟時,玩家等級越高,哨兵與對手越快、耗電越多、哨兵越多;關閉後只看上面的難度,下次出勤生效。</small></label><input type="checkbox" id="sLvDiff"></div>
@@ -956,12 +957,32 @@ var CMK='rotorrun.cmaps',CBASE=['night','town','metro','harbor'];
 function mkCustom(o){
   var base=null;for(var i=0;i<MAPS.length;i++)if(MAPS[i].id===o.base)base=MAPS[i];if(!base||base.hide)base=MAPS[0];
   var n=Math.max(4,Math.min(10,o.N|0)),cells=String(o.cells||'');if(cells.length!==n*n)cells=new Array(n*n+1).join('1');
-  return {id:String(o.id).slice(0,24),name:String(o.name||'自製地圖').slice(0,12),desc:'自製地圖'+(o.room?'(房主提供)':''),N:n,seed:(o.seed|0)||777,skip:0,sent:Math.max(0,Math.min(5,o.sent|0)),th:base.th,custom:true,room:!!o.room,base:base.id,cells:cells};
+  return {id:String(o.id).slice(0,24),name:String(o.name||'自製地圖').slice(0,12),desc:'自製地圖'+(o.room?'(房主提供)':''),N:n,seed:(o.seed|0)||777,skip:0,sent:Math.max(0,Math.min(5,o.sent|0)),th:base.th0||base.th,custom:true,room:!!o.room,base:base.id,cells:cells};
 }
 function saveCustom(){try{localStorage.setItem(CMK,JSON.stringify(MAPS.filter(function(m){return m.custom&&!m.room;}).map(function(m){return {id:m.id,name:m.name,N:m.N,seed:m.seed,sent:m.sent,base:m.base,cells:m.cells};})));}catch(e){}}
 try{(JSON.parse(localStorage.getItem(CMK)||'[]')||[]).slice(0,20).forEach(function(o){if(o&&o.id)MAPS.push(mkCustom(o));});}catch(e){}
 var MAP=MAPS[0];
 try{var sv0=JSON.parse(localStorage.getItem('rotorrun.save')||'null');if(sv0&&sv0.map)for(var mm=0;mm<MAPS.length;mm++)if(MAPS[mm].id===sv0.map)MAP=MAPS[mm];}catch(e){}
+var PACKS={
+  def:{n:'預設',d:'原本的夜城風格。',css:''},
+  pix:{n:'像素方塊',d:'草地、磚塊、金色道路,地面顆粒放大成方塊。',css:'saturate(1.1) contrast(1.05)',
+    th:{street:'#6b6f76',lane:'#f2d05a',lot:'#5fae3b',roofA:'#b5653a',roofB:'#d9824e',wallA:'#7a4a2a',wallB:'#9b6236',edge:'#3b2a1a',vent:'#8a8f98',win:'#fff3a0',grain:8},sea:'#2b7fd4'},
+  neon:{n:'霓虹合成波',d:'紫黑夜空配洋紅與青色霓虹。',css:'saturate(1.3) contrast(1.05)',
+    th:{street:'#14082a',lane:'#ff2fb3',lot:'#0b0418',roofA:'#3a0f6b',roofB:'#7a1fa8',wallA:'#1a0a36',wallB:'#2b1055',edge:'#00f0ff',vent:'#ff2fb3',win:'#ff9af0'},sea:'#2a0a5a'},
+  comic:{n:'黑白漫畫',d:'高對比黑白,像漫畫分鏡。',css:'grayscale(1) contrast(1.3)',
+    th:{street:'#2a2a2a',lane:'#d8d8d8',lot:'#151515',roofA:'#555555',roofB:'#8a8a8a',wallA:'#1c1c1c',wallB:'#3a3a3a',edge:'#ffffff',vent:'#aaaaaa',win:'#ffffff'},sea:'#444444'},
+  candy:{n:'粉彩糖果',d:'明亮柔和的粉彩色,像糖果城市。',css:'saturate(1.15) brightness(1.1)',
+    th:{street:'#b9a6d6',lane:'#fff1a8',lot:'#ffd1e3',roofA:'#8fd8c8',roofB:'#ffb3c7',wallA:'#9c86c4',wallB:'#b8a4e0',edge:'#ff7fb0',vent:'#ffd36e',win:'#fffbd0'},sea:'#7fd3f0'}
+};
+var PACKID='def';
+try{var _ps=JSON.parse(localStorage.getItem('rotorrun.settings')||'null');if(_ps&&PACKS[_ps.pack])PACKID=_ps.pack;}catch(e){}
+function packApply(id){
+  if(!PACKS[id])id='def';PACKID=id;var pk=PACKS[id];
+  MAPS.forEach(function(m){if(!m.th0)m.th0=m.th;
+    if(pk.th){var t=Object.assign({},m.th0,pk.th);if(m.th0.sea)t.sea=pk.sea||m.th0.sea;else delete t.sea;m.th=t;}else m.th=m.th0;});
+  var css=pk.css||'';cv.style.filter=css;var gl=document.getElementById('gl');if(gl)gl.style.filter=css;
+}
+packApply(PACKID);
 var buildings=[];
 function genCity(){
   buildings.length=0;N=MAP.N;WS=N*CELL;var rnd=mkRng(MAP.seed);
@@ -1012,7 +1033,8 @@ function genGround(){
   var S=3072,k=S/WS,c=document.createElement('canvas');c.width=c.height=S;var g=c.getContext('2d'),r=mkRng(MAP.seed*3+11),th=MAP.th;
   g.fillStyle=th.street;g.fillRect(0,0,S,S);
   // asphalt grain
-  for(var i=0;i<110000;i++){g.fillStyle=r()<0.5?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.10)';g.fillRect(r()*S,r()*S,1+r()*2,1+r()*2);}
+  if(th.grain){var gq=th.grain;for(var i0=0;i0<16000;i0++){g.fillStyle=r()<0.5?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.13)';g.fillRect(Math.floor(r()*S/gq)*gq,Math.floor(r()*S/gq)*gq,gq,gq);}}
+  else for(var i=0;i<110000;i++){g.fillStyle=r()<0.5?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.10)';g.fillRect(r()*S,r()*S,1+r()*2,1+r()*2);}
   if(MAP.id==='nova'){for(var sq=0;sq<2600;sq++){g.fillStyle=r()<0.15?'rgba(255,230,150,0.85)':'rgba(170,210,255,'+(0.2+r()*0.5)+')';var ss=r()<0.05?3:1.5;g.fillRect(r()*S,r()*S,ss,ss);}}
   // tire wear bands along each road
   g.fillStyle='rgba(0,0,0,0.10)';
@@ -1079,6 +1101,7 @@ try{var ss=JSON.parse(localStorage.getItem('rotorrun.settings')||'null');if(ss&&
   if(ss.ui===1.3)settings.ui=1.3;
   if(['#3de0ff','#9dff6b','#b48cff','#ff8a65','#ff7ad9'].indexOf(ss.acc)>=0)settings.acc=ss.acc;
   if(ss.view==='2d'||ss.view==='3d')settings.view=ss.view;
+  if(typeof ss.pack==='string'&&PACKS[ss.pack])settings.pack=ss.pack;
   if(ss.lvdiff===false)settings.lvdiff=false;if(ss.brake===false)settings.brake=false;if(ss.shake===false)settings.shake=false;if(ss.hq===false)settings.hq=false;
 }}catch(e){}
 function saveSettings(){try{localStorage.setItem('rotorrun.settings',JSON.stringify(settings));}catch(e){}}
@@ -2667,6 +2690,13 @@ function syncUi(){
 document.querySelectorAll('#sUi button').forEach(function(b){b.addEventListener('click',function(){settings.ui=parseFloat(b.getAttribute('data-ui'));saveSettings();applyUi();syncUi();});});
 document.querySelectorAll('#sAcc button').forEach(function(b){b.addEventListener('click',function(){settings.acc=b.getAttribute('data-acc');saveSettings();applyUi();syncUi();});});
 function applyView(){var g=document.getElementById('gl');if(g)g.style.display=settings.view==='2d'?'none':'';}
+function syncPack(){
+  var box=document.getElementById('sPack');if(!box)return;
+  if(!box.children.length)Object.keys(PACKS).forEach(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('data-pack',k);b.textContent=PACKS[k].n;
+    b.addEventListener('click',function(){settings.pack=k;saveSettings();packApply(k);genGround();if(renderer)buildCity3D();syncPack();});box.appendChild(b);});
+  for(var i=0;i<box.children.length;i++){var on=box.children[i].getAttribute('data-pack')===PACKID;box.children[i].classList.toggle('on',on);box.children[i].setAttribute('aria-pressed',on?'true':'false');}
+  document.getElementById('sPackD').textContent=PACKS[PACKID].d;
+}
 function syncView(){
   var vs=document.querySelectorAll('#sView button');
   for(var i=0;i<vs.length;i++){var on=vs[i].getAttribute('data-view')===settings.view;vs[i].classList.toggle('on',on);vs[i].setAttribute('aria-pressed',on?'true':'false');}
@@ -2677,7 +2707,7 @@ function syncGoal(){
   for(var i=0;i<gs.length;i++){var on=(gs[i].getAttribute('data-goal')|0)===settings.goal;gs[i].classList.toggle('on',on);gs[i].setAttribute('aria-pressed',on?'true':'false');}
 }
 document.querySelectorAll('#sGoal button').forEach(function(b){b.addEventListener('click',function(){settings.goal=b.getAttribute('data-goal')|0;saveSettings();syncGoal();});});
-function openSet(from){setFrom=from;from.hidden=true;setP.hidden=false;syncSet();syncGoal();syncView();syncUi();document.getElementById('setBack').focus();}
+function openSet(from){setFrom=from;from.hidden=true;setP.hidden=false;syncPack();syncSet();syncGoal();syncView();syncUi();document.getElementById('setBack').focus();}
 document.getElementById('setBtn').addEventListener('click',function(){openSet(menu);});
 document.getElementById('setBtn2').addEventListener('click',function(){openSet(over);});
 document.getElementById('setBack').addEventListener('click',function(){setP.hidden=true;setFrom.hidden=false;});
@@ -4609,6 +4639,7 @@ window.__rotor={get G(){return G;},get state(){return state;},get key(){return M
 <script>
 (function(){
 var LOG=[
+ {v:'v158',d:'2027-01-02',t:['新增「材質包」:設定裡可以換畫面風格——像素方塊、霓虹合成波、黑白漫畫、粉彩糖果(預設是原本樣子)','材質包會改變街道、建築、地面顏色與整體色調,所有地圖都適用,選擇會被記住']},
  {v:'v157',d:'2027-01-02',t:['休閒島新增隱藏的「神秘傳送門」:靠近才會浮現(地圖和導航箭頭都看不到),進去會直接傳送到 🌌 星環軌道開始一局快遞','傳送門需要先解鎖星環軌道(總共送達 50 件),沒解鎖時只會提示進度','傳送只影響這一局,不會改掉你選的地圖']},
  {v:'v156',d:'2027-01-02',t:['新世界「🌌 星環軌道」:總共送達 50 件包裹後解鎖(地圖選單會顯示進度)','星環軌道:哨兵更多、金幣 ×1.6;街上散落星晶(藍色小、金色大)可以撿來賺金幣,每累積 10 顆給一個能量方塊','不定時落下隕石:先出現紅色警告圈,1.7 秒後爆炸,圈內會受傷','解鎖時會跳出提示']},
  {v:'v155',d:'2026-12-31',t:['節慶小遊戲恢復原本版本(主選單的節慶按鈕回來)','方塊版(挖掘/放置/方塊怪/愚人節惡作劇)改成只在休閒島的「節慶方塊屋」玩,而且隨時可玩、全部節慶都能選']},
